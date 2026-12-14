@@ -1,0 +1,66 @@
+# Dependencias y gestores de paquetes
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+
+# Builds y artefactos de Vite / TypeScript
+dist/
+dist-ssr/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Cloudflare Pages / Workers (Wrangler)
+.wrangler/
+.dev.vars
+.dev.vars.*
+wrangler.local.toml
+
+# Variables de entorno y credenciales (Google Sheets / Service Account)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# Sistema operativo (Windows / macOS / Linux)
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Agentes IA, skills locales y artefactos temporales de diseño
+.agent/
+.agents/
+.cursor/
+.gemini/
+.impeccable/config.local.json
+.impeccable/*.local.*
+.impeccable/cache/
+.impeccable/shots/

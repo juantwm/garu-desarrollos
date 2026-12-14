@@ -1,13 +1,9 @@
+# Constitución del Proyecto — Sitio Web Comercial Ga/Ru Desarrollos
 
-# Constitución — Ga/Ru Desarrollos
-1. **Marketing y UX/UI orientados a consultas:** Cada sección debe cumplir un objetivo comercial identificable y facilitar la comprensión de los loteos y el contacto. Tomar Portland Terra como referencia de calidad, sin copiarla ni inventar datos de Ga/Ru.
-
-2. **La especificación gobierna:** No implementar funcionalidades sin requisitos y criterios de aceptación aprobados. Ante contradicciones, detenerse y aclararlas. Todo cambio funcional empieza actualizando la especificación correspondiente.
-
-3. **Seguridad y privacidad por diseño:** Validar los datos de formularios en el servidor, proteger secretos y restringir el acceso a contactos. Abrir WhatsApp no crea registros; solo un formulario enviado voluntariamente puede generarlos.
-
-4. **Arquitectura simple y mantenible:** Separar interfaz, comportamiento, datos de lotes e integraciones. Respetar el stack aprobado, justificar dependencias y no desarrollar funcionalidades fuera del alcance vigente.
-
-5. **Calidad comprobable:** Cada entrega debe verificar sus criterios de aceptación, accesibilidad, adaptación móvil, SEO y rendimiento según corresponda. No declarar una prueba exitosa si no fue ejecutada.
-
-6. **Control humano y cambios acotados:** Ejecutar solo una tarea autorizada por vez, informar resultados y detenerse antes de la siguiente. No cambiar alcance, decisiones aprobadas ni realizar commits, push, merges o despliegues sin autorización explícita.
+1. **Stack acotado:** React, TypeScript (strict), Tailwind CSS, Vite y Cloudflare (Pages para frontend estático + Workers para el endpoint `/api/contactos` conectado a Google Sheets). Toda librería nueva requiere justificación previa en el plan antes de instalarse.
+2. **Spec antes que código:** Ninguna vista, componente o endpoint se programa ni se modifica sin pasar por la tríada `Spec -> Plan -> Tasks`. Si la spec y el código divergen, manda la spec.
+3. **Aislamiento modular por vista y dominio:** El proyecto se divide en módulos autocontenidos (`Inicio`, `Vista Alta I`, `Vista Alta El Peral`, `Plano Interactivo SVG`, `Modal de Video Drive`, `Formulario de Contacto` y `Worker /api/contactos`) para que 2 desarrolladores trabajen en paralelo sin pisarse, consumiendo exclusivamente tokens globales de diseño.
+4. **Contenido y datos separados de la UI:** Todos los textos institucionales, datos de proyectos, lotes (~60 parcelas con estados binarios `DISPONIBLE` / `NO DISPONIBLE` y precio `"A consultar"`), enlaces de WhatsApp e IDs de videos de Drive viven en archivos de datos tipados (`src/data/*.ts` o `*.json`), nunca hardcodeados dentro del JSX.
+5. **Seguridad y contratos estrictos en el formulario:** Las credenciales de Google Sheets viven únicamente como *Secrets* en Cloudflare Workers. El endpoint debe validar campos obligatorios (`nombre`, `telefono`, `consulta`, `consentimiento` Ley 25.326; `email` opcional), sanitizar entradas contra inyección de fórmulas (`=`, `+`, `-`, `@`), aplicar controles anti-spam (*honeypot* + *rate-limiting*) y devolver `200 OK` solo tras confirmar la escritura en Sheets. Los botones de WhatsApp nunca escriben en la base de datos.
+6. **Calidad verificable:** Ninguna tarea se da por cerrada sin pasar `tsc --noEmit`, `npm run build`, revisión responsive (360px a 1440px), carga a pedido de videos de Drive y respeto a `prefers-reduced-motion`.
+7. **Idioma:** Código, componentes, tipos, variables y commits en inglés técnico; interfaz, copy comercial, specs y documentación en español (español rioplatense/argentino consistente con la demo).
