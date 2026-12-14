@@ -617,7 +617,7 @@ FUNCION inicializarPlanoProyecto(projectData, whatsappConfig):
   2. `react-router-dom` — Enrutamiento SPA (`/`, `/vista-alta-i`, `/vista-alta-el-peral`, `*` 404 y `#contacto`).
   3. `@fontsource/instrument-serif` y `@fontsource/dm-sans` — Tipografías obligatorias de `DESIGN.md` auto-hospedadas para rendimiento y privacidad.
 - **Dependencias de desarrollo (cero impacto en bundle de producción):**
-  1. `vite`, `@vitejs/plugin-react`, `typescript` — Compilación y chequeo estricto.
+  1. `vite`, `@vitejs/plugin-react`, `typescript`, `@types/react`, `@types/react-dom` — Compilación, tipado de React y chequeo estricto.
   2. `tailwindcss`, `@tailwindcss/vite` — Tokens y utilidades de `DESIGN.md`.
   3. `wrangler`, `@cloudflare/workers-types` — Desarrollo local de Pages Functions y tipado estricto del Worker.
   4. `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom` — Suite automatizada de pruebas unitarias, de componentes y del Worker.

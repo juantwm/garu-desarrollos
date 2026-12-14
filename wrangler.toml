@@ -1,0 +1,14 @@
+name = "garu-desarrollos"
+compatibility_date = "2025-04-01"
+pages_build_output_dir = "dist"
+
+[vars]
+GOOGLE_SHEET_TAB = "Consultas"
+ALLOWED_ORIGIN = "http://localhost:8788"
+
+# Configurar KV Namespace de producción en el dashboard de Cloudflare Pages
+# o completar el ID real antes del deploy de Hito B:
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT_KV"
+# id = "REPLACE_WITH_PRODUCTION_KV_ID"
+# preview_id = "REPLACE_WITH_PREVIEW_KV_ID"

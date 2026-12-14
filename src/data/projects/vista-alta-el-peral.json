@@ -1,0 +1,91 @@
+{
+  "id": "vista-alta-el-peral",
+  "name": "Vista Alta El Peral",
+  "location": "El Peral, Tupungato, Mendoza",
+  "eyebrow": "Desarrollo residencial · El Peral",
+  "headline": "Amplitud territorial en el corazón de",
+  "headlineEmphasis": "El Peral",
+  "summary": "Un desarrollo pensado para quienes buscan paisaje abierto, serenidad y proyección residencial en una de las zonas más valoradas de Tupungato.",
+  "highlights": [
+    { "label": "Ubicación", "value": "El Peral, Tupungato" },
+    { "label": "Parcelas", "value": "28 lotes (orientativo)" },
+    { "label": "Valor", "value": "A consultar" }
+  ],
+  "heroPhoto": {
+    "id": "vaep-hero",
+    "status": "pending",
+    "alt": "Vista general del desarrollo Vista Alta El Peral",
+    "placeholderLabel": "Fotografía principal de Vista Alta El Peral pendiente de entrega del cliente"
+  },
+  "mapConfig": {
+    "viewBox": "0 0 1000 640",
+    "ariaLabel": "Plano interactivo de parcelas de Vista Alta El Peral",
+    "backgroundPhoto": {
+      "id": "vaep-aerial",
+      "status": "pending",
+      "alt": "Vista aérea base del loteo Vista Alta El Peral",
+      "placeholderLabel": "Vista aérea base de Vista Alta El Peral pendiente de entrega"
+    }
+  },
+  "lots": [
+    { "id": "VAEP-01", "order": 1, "label": "Sector Norte — Lote 01", "surfaceLabel": "520 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "52,64 172,64 172,172 52,172" }, "labelPoint": { "x": 112, "y": 118 } },
+    { "id": "VAEP-02", "order": 2, "label": "Sector Norte — Lote 02", "surfaceLabel": "500 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "182,64 302,64 302,172 182,172" }, "labelPoint": { "x": 242, "y": 118 } },
+    { "id": "VAEP-03", "order": 3, "label": "Sector Norte — Lote 03", "surfaceLabel": "500 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "312,64 432,64 432,172 312,172" }, "labelPoint": { "x": 372, "y": 118 } },
+    { "id": "VAEP-04", "order": 4, "label": "Sector Norte — Lote 04", "surfaceLabel": "540 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "442,64 562,64 562,172 442,172" }, "labelPoint": { "x": 502, "y": 118 } },
+    { "id": "VAEP-05", "order": 5, "label": "Sector Norte — Lote 05", "surfaceLabel": "540 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "572,64 692,64 692,172 572,172" }, "labelPoint": { "x": 632, "y": 118 } },
+    { "id": "VAEP-06", "order": 6, "label": "Sector Norte — Lote 06", "surfaceLabel": "580 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "702,64 822,64 822,172 702,172" }, "labelPoint": { "x": 762, "y": 118 } },
+    { "id": "VAEP-07", "order": 7, "label": "Sector Norte — Lote 07", "surfaceLabel": "620 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "832,64 952,64 952,172 832,172" }, "labelPoint": { "x": 892, "y": 118 } },
+
+    { "id": "VAEP-08", "order": 8, "label": "Sector Norte — Lote 08", "surfaceLabel": "510 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "52,184 172,184 172,292 52,292" }, "labelPoint": { "x": 112, "y": 238 } },
+    { "id": "VAEP-09", "order": 9, "label": "Sector Norte — Lote 09", "surfaceLabel": "500 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "182,184 302,184 302,292 182,292" }, "labelPoint": { "x": 242, "y": 238 } },
+    { "id": "VAEP-10", "order": 10, "label": "Sector Norte — Lote 10", "surfaceLabel": "500 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "312,184 432,184 432,292 312,292" }, "labelPoint": { "x": 372, "y": 238 } },
+    { "id": "VAEP-11", "order": 11, "label": "Sector Norte — Lote 11", "surfaceLabel": "530 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "442,184 562,184 562,292 442,292" }, "labelPoint": { "x": 502, "y": 238 } },
+    { "id": "VAEP-12", "order": 12, "label": "Sector Norte — Lote 12", "surfaceLabel": "530 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "572,184 692,184 692,292 572,292" }, "labelPoint": { "x": 632, "y": 238 } },
+    { "id": "VAEP-13", "order": 13, "label": "Sector Norte — Lote 13", "surfaceLabel": "Por confirmar", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "702,184 822,184 822,292 702,292" }, "labelPoint": { "x": 762, "y": 238 } },
+    { "id": "VAEP-14", "order": 14, "label": "Sector Norte — Lote 14", "surfaceLabel": "600 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "832,184 952,184 952,292 832,292" }, "labelPoint": { "x": 892, "y": 238 } },
+
+    { "id": "VAEP-15", "order": 15, "label": "Sector Sur — Lote 15", "surfaceLabel": "550 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "52,348 172,348 172,456 52,456" }, "labelPoint": { "x": 112, "y": 402 } },
+    { "id": "VAEP-16", "order": 16, "label": "Sector Sur — Lote 16", "surfaceLabel": "520 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "182,348 302,348 302,456 182,456" }, "labelPoint": { "x": 242, "y": 402 } },
+    { "id": "VAEP-17", "order": 17, "label": "Sector Sur — Lote 17", "surfaceLabel": "520 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "312,348 432,348 432,456 312,456" }, "labelPoint": { "x": 372, "y": 402 } },
+    { "id": "VAEP-18", "order": 18, "label": "Sector Sur — Lote 18", "surfaceLabel": "560 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "442,348 562,348 562,456 442,456" }, "labelPoint": { "x": 502, "y": 402 } },
+    { "id": "VAEP-19", "order": 19, "label": "Sector Sur — Lote 19", "surfaceLabel": "560 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "572,348 692,348 692,456 572,456" }, "labelPoint": { "x": 632, "y": 402 } },
+    { "id": "VAEP-20", "order": 20, "label": "Sector Sur — Lote 20", "surfaceLabel": "610 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "702,348 822,348 822,456 702,456" }, "labelPoint": { "x": 762, "y": 402 } },
+    { "id": "VAEP-21", "order": 21, "label": "Sector Sur — Lote 21", "surfaceLabel": "650 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "832,348 952,348 952,456 832,456" }, "labelPoint": { "x": 892, "y": 402 } },
+
+    { "id": "VAEP-22", "order": 22, "label": "Sector Sur — Lote 22", "surfaceLabel": "580 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "52,468 172,468 172,576 52,576" }, "labelPoint": { "x": 112, "y": 522 } },
+    { "id": "VAEP-23", "order": 23, "label": "Sector Sur — Lote 23", "surfaceLabel": "540 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "182,468 302,468 302,576 182,576" }, "labelPoint": { "x": 242, "y": 522 } },
+    { "id": "VAEP-24", "order": 24, "label": "Sector Sur — Lote 24", "surfaceLabel": "540 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "312,468 432,468 432,576 312,576" }, "labelPoint": { "x": 372, "y": 522 } },
+    { "id": "VAEP-25", "order": 25, "label": "Sector Sur — Lote 25", "surfaceLabel": "590 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "442,468 562,468 562,576 442,576" }, "labelPoint": { "x": 502, "y": 522 } },
+    { "id": "VAEP-26", "order": 26, "label": "Sector Sur — Lote 26", "surfaceLabel": "Por confirmar", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "572,468 692,468 692,576 572,576" }, "labelPoint": { "x": 632, "y": 522 } },
+    { "id": "VAEP-27", "order": 27, "label": "Sector Sur — Lote 27", "surfaceLabel": "640 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "702,468 822,468 822,576 702,576" }, "labelPoint": { "x": 762, "y": 522 } },
+    { "id": "VAEP-28", "order": 28, "label": "Sector Sur — Lote 28", "surfaceLabel": "700 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "832,468 952,468 952,576 832,576" }, "labelPoint": { "x": 892, "y": 522 } }
+  ],
+  "galleryPhotos": [
+    {
+      "id": "vaep-gal-1",
+      "status": "pending",
+      "alt": "Paisaje del entorno en Vista Alta El Peral",
+      "placeholderLabel": "Fotografía de entorno de Vista Alta El Peral pendiente de entrega del cliente"
+    },
+    {
+      "id": "vaep-gal-2",
+      "status": "pending",
+      "alt": "Vistas a la cordillera desde Vista Alta El Peral",
+      "placeholderLabel": "Fotografía panorámica de Vista Alta El Peral pendiente de entrega del cliente"
+    }
+  ],
+  "videos": [
+    {
+      "id": "vaep-vid-1",
+      "title": "Recorrido del entorno — Vista Alta El Peral",
+      "description": "Material audiovisual del predio y sus vistas hacia el Valle de Uco.",
+      "status": "pending",
+      "placeholderLabel": "Video del entorno de Vista Alta El Peral pendiente de entrega del cliente"
+    }
+  ],
+  "closingBand": {
+    "eyebrow": "Asesoramiento personalizado",
+    "title": "¿Querés conocer más sobre Vista Alta El Peral?",
+    "ctaLabel": "Dejar una consulta"
+  }
+}
