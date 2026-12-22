@@ -7,6 +7,7 @@ export interface LotMapSvgProps {
   readonly lots: ReadonlyArray<LotParcel>;
   readonly selectedLotId: string | undefined;
   readonly onSelectLot: (lotId: string) => void;
+  readonly schematic?: boolean;
 }
 
 export function LotMapSvg({
@@ -14,6 +15,7 @@ export function LotMapSvg({
   lots,
   selectedLotId,
   onSelectLot,
+  schematic = false,
 }: LotMapSvgProps) {
   const [hoveredLotId, setHoveredLotId] = useState<string | null>(null);
 
@@ -29,6 +31,15 @@ export function LotMapSvg({
 
   return (
     <div className="w-full overflow-hidden rounded-none border border-line bg-map-canvas">
+      {schematic && (
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line bg-paper px-3 py-2.5 font-sans text-[12px] text-ink sm:px-4">
+          <p className="font-semibold">Plano orientativo</p>
+          <p className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="size-3 border-2 border-ink bg-[#b7c6b3]" />
+            Parcela seleccionada
+          </p>
+        </div>
+      )}
       <svg
         viewBox={mapConfig.viewBox}
         role="group"
@@ -89,15 +100,15 @@ export function LotMapSvg({
           const statusLabel = getLotStatusLabel(lot.status);
           const shortCode = String(lot.order).padStart(2, '0');
 
-          const fillClass = isAvailable
-            ? 'fill-lot-available-fill'
-            : 'fill-lot-unavailable-fill';
+          const fillClass = schematic
+            ? isSelected ? 'fill-[#b7c6b3]' : 'fill-paper'
+            : isAvailable ? 'fill-lot-available-fill' : 'fill-lot-unavailable-fill';
 
           const strokeClass = isSelected
             ? 'stroke-lot-stroke-active'
             : isHovered
               ? 'stroke-lot-stroke-hover'
-              : 'stroke-paper';
+              : schematic ? 'stroke-muted' : 'stroke-paper';
 
           const strokeWidth = isSelected ? 3.25 : isHovered ? 2.25 : 1.5;
 
@@ -105,7 +116,9 @@ export function LotMapSvg({
             className: [
               fillClass,
               strokeClass,
-              'transition-[fill,stroke,opacity] duration-150 ease-[var(--ease-editorial)]',
+              schematic
+                ? 'group-focus-visible/parcel:stroke-ink group-focus-visible/parcel:[stroke-width:3] group-focus-visible/parcel:[stroke-dasharray:3_2] transition-none'
+                : 'transition-[fill,stroke,opacity] duration-150 ease-[var(--ease-editorial)]',
             ].join(' '),
             fillOpacity: isSelected ? 1 : isHovered ? 0.96 : 0.88,
             strokeWidth,
@@ -118,9 +131,9 @@ export function LotMapSvg({
               role="button"
               tabIndex={0}
               aria-pressed={isSelected}
-              aria-label={`${lot.label}, ${lot.surfaceLabel}, ${statusLabel}`}
+              aria-label={schematic ? lot.label : `${lot.label}, ${lot.surfaceLabel}, ${statusLabel}`}
               data-lot-id={lot.id}
-              data-lot-status={lot.status}
+              data-lot-status={schematic ? undefined : lot.status}
               onClick={() => onSelectLot(lot.id)}
               onKeyDown={(event) => handleLotKeyDown(event, lot.id)}
               onMouseEnter={() => setHoveredLotId(lot.id)}
@@ -129,7 +142,7 @@ export function LotMapSvg({
                   current === lot.id ? null : current,
                 )
               }
-              className="cursor-pointer"
+              className={schematic ? 'group/parcel cursor-pointer focus-visible:outline-none' : 'cursor-pointer'}
             >
               {lot.geometry.kind === 'polygon' ? (
                 <polygon points={lot.geometry.points} {...shapeProps} />
@@ -144,7 +157,8 @@ export function LotMapSvg({
                 dominantBaseline="central"
                 pointerEvents="none"
                 className={[
-                  'fill-ink font-sans text-[13px] tabular-nums',
+                  'fill-ink font-sans tabular-nums',
+                  schematic ? 'text-[26px] sm:text-[18px] lg:text-[15px]' : 'text-[13px]',
                   isSelected ? 'font-bold' : 'font-semibold',
                 ].join(' ')}
               >

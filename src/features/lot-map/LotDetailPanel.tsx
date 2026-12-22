@@ -1,22 +1,89 @@
+import type { Ref } from 'react';
+import { Link } from 'react-router-dom';
 import { getButtonClasses } from '../../components/ui/Button';
 import { Eyebrow } from '../../components/ui/Eyebrow';
 import { StatusPill } from '../../components/ui/StatusPill';
-import { buildLotWhatsAppUrl } from '../../lib/whatsappUrl';
-import type { LotParcel } from '../../types/project';
+import { WHATSAPP_CONFIG } from '../../data/whatsapp';
+import { buildLotWhatsAppUrl, buildContextWhatsAppUrl } from '../../lib/whatsappUrl';
+import type { LotParcel, ProjectSlug } from '../../types/project';
 
 export interface LotDetailPanelProps {
   readonly projectName: string;
+  readonly projectId?: ProjectSlug;
   readonly lot: LotParcel | undefined;
   readonly allUnavailable: boolean;
   readonly id?: string;
+  readonly schematic?: boolean;
+  readonly headingRef?: Ref<HTMLHeadingElement>;
 }
 
 export function LotDetailPanel({
   projectName,
+  projectId,
   lot,
   allUnavailable,
   id,
+  schematic = false,
+  headingRef,
 }: LotDetailPanelProps) {
+  if (schematic) {
+    const contactSearch = lot && projectId
+      ? new URLSearchParams({ proyecto: projectId, parcela: lot.id }).toString()
+      : undefined;
+    const lotLabelParts = lot?.label.match(/^(.*?)\s+—\s+(Lote\s+\d+)$/u);
+    const subdivision = lotLabelParts?.[1];
+    const title = lotLabelParts?.[2] ?? lot?.label ?? 'Ficha de parcela';
+
+    return (
+      <aside
+        id={id}
+        aria-label="Ficha de parcela"
+        className="min-w-0 border border-line bg-paper p-5 sm:p-7"
+      >
+        <h3
+          ref={headingRef}
+          tabIndex={lot ? -1 : undefined}
+          aria-label={lot?.label}
+          className={`scroll-mt-[88px] font-display leading-none text-ink focus:outline-2 focus:outline-offset-4 focus:outline-green ${lot ? 'text-[44px] sm:text-[50px]' : 'text-[26px]'}`}
+        >
+          {title}
+        </h3>
+        {lot && (
+          <p className="mt-2 font-sans text-[14px] font-semibold leading-relaxed text-ink">
+            {subdivision && <span aria-hidden="true">{subdivision} · </span>}
+            {projectName}
+          </p>
+        )}
+        <p className={lot
+          ? 'mt-5 border-t border-line pt-4 font-sans text-[14px] leading-relaxed text-ink'
+          : 'mt-3 font-sans text-[14px] leading-relaxed text-ink'}
+        >
+          {lot
+            ? 'Confirmá con Ga/Ru la superficie, el precio y la disponibilidad de esta referencia.'
+            : 'Al elegir una parcela, acá aparecen su referencia y el enlace de consulta.'}
+        </p>
+        {contactSearch && (
+          <Link
+            to={`/?${contactSearch}#contacto`}
+            className={`${getButtonClasses({ variant: 'primary' })} mt-5`}
+          >
+            Consultar por esta parcela
+          </Link>
+        )}
+        {lot && !WHATSAPP_CONFIG.isPlaceholderNumber && (
+          <a
+            href={buildContextWhatsAppUrl(projectName, lot.label)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${getButtonClasses({ variant: 'secondary' })} mt-5`}
+          >
+            Consultar por WhatsApp
+          </a>
+        )}
+      </aside>
+    );
+  }
+
   if (!lot) {
     return (
       <aside

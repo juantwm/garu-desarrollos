@@ -1,64 +1,147 @@
-import { useId } from 'react';
-import { Eyebrow } from '../../components/ui/Eyebrow';
-import { buildFooterWhatsAppUrl } from '../../lib/whatsappUrl';
+import { useId, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { getButtonClasses } from '../../components/ui/Button';
+import { getProjectBySlug } from '../../data/projects';
+import { WHATSAPP_CONFIG } from '../../data/whatsapp';
+import { buildContextWhatsAppUrl } from '../../lib/whatsappUrl';
+import type { ProjectSlug } from '../../types/project';
 import { ContactForm } from './ContactForm';
+
+function isProjectSlug(value: string | undefined): value is ProjectSlug {
+  return value === 'vista-alta-i' || value === 'vista-alta-el-peral';
+}
 
 export function ContactSection() {
   const headingId = useId();
-  const whatsAppUrl = buildFooterWhatsAppUrl();
+  const selectorId = useId();
+  const location = useLocation();
+  const contextControl = useRef<HTMLElement>(null);
+  const [projectChoice, setProjectChoice] = useState<{
+    readonly locationKey: string;
+    readonly project: ProjectSlug | null;
+  }>();
+
+  const params = location.pathname === '/' && location.hash === '#contacto'
+    ? new URLSearchParams(location.search)
+    : null;
+  const entries = params?.getAll('proyecto') ?? [];
+  const entry = entries.length === 1 ? entries[0] : undefined;
+  const incomingProject = isProjectSlug(entry) ? entry : null;
+  const lotEntries = params?.getAll('parcela') ?? [];
+  const requestedLotId = lotEntries.length === 1 ? lotEntries[0] : undefined;
+  const incomingLot = incomingProject && requestedLotId
+    ? getProjectBySlug(incomingProject).lots.find((lot) => lot.id === requestedLotId)
+    : undefined;
+  const hasProjectChoice = projectChoice?.locationKey === location.key;
+  const selectedProject = incomingProject && hasProjectChoice
+    ? projectChoice.project
+    : incomingProject;
+  const projectName = selectedProject ? getProjectBySlug(selectedProject).name : null;
+  const lotLabel = projectName && !hasProjectChoice ? incomingLot?.label : undefined;
+  const whatsAppUrl = buildContextWhatsAppUrl(projectName, lotLabel);
+
+  function chooseProject(project: ProjectSlug | null) {
+    setProjectChoice({ locationKey: location.key, project });
+  }
+
+  const noteActionClass =
+    'inline-flex min-h-11 items-center gap-2 font-sans text-[13px] font-semibold text-green underline underline-offset-4 focus-visible:outline-green';
 
   return (
     <section
       id="contacto"
       tabIndex={-1}
       aria-labelledby={headingId}
-      className="bg-sand py-14 outline-none md:py-20 lg:py-28"
+      className="bg-sand py-9 outline-none md:py-12 lg:py-16"
     >
-      <div className="mx-auto max-w-editorial px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          <div className="lg:col-span-5">
-            <Eyebrow>Contacto directo</Eyebrow>
-            <h2
-              id={headingId}
-              className="mt-3 font-display text-[clamp(1.875rem,3.5vw,2.75rem)] leading-[1.05] tracking-[-0.025em] text-ink"
-            >
-              Dejanos tu consulta
-            </h2>
-            <p className="mt-4 max-w-[44ch] font-sans text-[14px] leading-[1.65] text-ink">
-              Completá el formulario y el equipo comercial de Ga/Ru Desarrollos
-              se comunicará personalmente para brindarte información sobre
-              disponibilidad, ubicaciones y visitas al predio en Tupungato.
-            </p>
+      <div className="mx-auto grid max-w-editorial grid-cols-1 gap-5 px-5 sm:px-6 md:gap-8 lg:grid-cols-12 lg:items-start lg:gap-14 lg:px-10">
+        <div className="min-w-0 lg:col-span-5 lg:pt-3">
+          <h2
+            id={headingId}
+            className="font-display text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.02] tracking-[-0.025em] text-ink text-balance max-w-[13ch]"
+          >
+            Hablemos de tu próximo lugar.
+          </h2>
+          <p className="mt-3 max-w-[38ch] font-sans text-[15px] leading-relaxed text-ink sm:text-base lg:mt-5">
+            Consultanos por nuestros desarrollos, los lotes disponibles o para coordinar una visita.
+          </p>
 
-            <div className="mt-8 space-y-4 border-t border-line pt-6">
-              <div>
-                <p className="font-sans text-[10px] font-bold uppercase tracking-[0.21em] text-green">
-                  Ubicación
+          <div className="mt-5 lg:mt-7">
+            {!WHATSAPP_CONFIG.isPlaceholderNumber ? (
+              <a
+                href={whatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={getButtonClasses({ variant: 'primary', className: 'w-full sm:w-fit text-center leading-[1.25] focus-visible:outline-green-close' })}
+              >
+                Consultar por WhatsApp
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" className="shrink-0"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </a>
+            ) : (
+              <p className="font-sans text-[13px] leading-snug text-ink/75">WhatsApp pendiente de confirmar</p>
+            )}
+          </div>
+
+          {incomingProject ? (
+            <div key={location.key} className="mt-5 max-w-[26rem] border-t border-green/45 pt-3 text-ink lg:mt-9 lg:pt-4">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.13em] text-green">
+                Referencia de la consulta
+              </p>
+              <div aria-live="polite" className="mt-1">
+                <p className="font-display text-[clamp(1.5rem,4vw,2rem)] leading-[1.12] tracking-[-0.015em]">
+                  {projectName ?? 'Consulta general'}
                 </p>
-                <p className="mt-1 font-sans text-[14px] text-ink">
-                  Tupungato, Valle de Uco, Mendoza
-                </p>
+                {lotLabel ? <p className="mt-1 font-sans text-sm leading-snug">{lotLabel}</p> : null}
               </div>
-              <div>
-                <p className="font-sans text-[10px] font-bold uppercase tracking-[0.21em] text-green">
-                  Atención inmediata
+              {projectName ? (
+                <p className="mt-1 font-sans text-[13px] leading-snug text-ink/75">
+                  Se agrega al mensaje al enviarlo.
                 </p>
-                <a
-                  href={whatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 font-sans text-[14px] font-semibold text-green underline underline-offset-4 transition-colors duration-150 hover:text-green-hover"
-                >
-                  <span>Consultar por WhatsApp</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+              ) : null}
+              <div className="mt-0.5 flex flex-wrap items-start gap-x-5">
+                <details className="group w-fit max-w-full open:w-full">
+                  <summary ref={contextControl} className={noteActionClass}>
+                    Cambiar desarrollo
+                    <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true" className="group-open:rotate-180">
+                      <path d="m2.5 4.5 3.5 3.5 3.5-3.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </summary>
+                  <label htmlFor={selectorId} className="block font-sans text-sm font-medium">
+                    Desarrollo de la consulta
+                  </label>
+                  <select
+                    id={selectorId}
+                    value={selectedProject ?? ''}
+                    onChange={(event) => {
+                      const value = event.target.value;
+                      chooseProject(isProjectSlug(value) ? value : null);
+                    }}
+                    className="mt-2 min-h-11 w-full border border-muted bg-paper px-3 font-sans text-base text-ink focus-visible:outline-green"
+                  >
+                    <option value="">Consulta general (sin desarrollo)</option>
+                    <option value="vista-alta-i">{getProjectBySlug('vista-alta-i').name}</option>
+                    <option value="vista-alta-el-peral">{getProjectBySlug('vista-alta-el-peral').name}</option>
+                  </select>
+                </details>
+                {lotLabel ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      chooseProject(selectedProject);
+                      contextControl.current?.focus({ preventScroll: true });
+                    }}
+                    className={noteActionClass}
+                  >
+                    Quitar parcela
+                  </button>
+                ) : null}
               </div>
             </div>
-          </div>
+          ) : null}
+        </div>
 
-          <div className="lg:col-span-7">
-            <ContactForm />
-          </div>
+        <div className="min-w-0 lg:col-span-7">
+          <ContactForm preview={{ projectName, lotLabel }} />
         </div>
       </div>
     </section>

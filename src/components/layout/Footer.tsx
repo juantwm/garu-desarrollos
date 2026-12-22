@@ -1,131 +1,106 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { WHATSAPP_CONFIG } from '../../data/whatsapp';
 import { buildFooterWhatsAppUrl } from '../../lib/whatsappUrl';
-import { scrollToContactSection } from './Header';
+import { PRIMARY_NAV_ITEMS, scrollToContactSection } from './Header';
 
 export interface FooterProps {
   readonly onOpenPrivacy?: () => void;
 }
 
-export function Footer({ onOpenPrivacy }: FooterProps) {
+export function Footer(_props: FooterProps) {
   const location = useLocation();
   const navigate = useNavigate();
-  const whatsAppHref = buildFooterWhatsAppUrl();
   const currentYear = new Date().getFullYear();
 
   const handleContactClick = () => {
-    if (location.pathname === '/') {
-      if (location.hash !== '#contacto') {
-        navigate('/#contacto');
-      } else {
-        scrollToContactSection();
-      }
+    if (location.pathname === '/' && location.hash === '#contacto') {
+      if (location.search) navigate('/#contacto');
+      scrollToContactSection();
       return;
     }
-
     navigate('/#contacto');
   };
 
   return (
     <footer className="bg-green-footer text-cream">
-      <div className="mx-auto max-w-editorial px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-12">
-          {/* Columna 1: Identidad */}
-          <div className="space-y-3">
+      <div className="mx-auto max-w-editorial px-5 py-8 sm:px-6 md:py-10 lg:px-10 lg:py-11">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_1fr] lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-12">
+          <div className="min-w-0">
             <Link
               to="/"
-              aria-label="Ga/Ru Desarrollos — Inicio"
-              className="inline-flex min-h-[44px] items-center font-display text-[32px] leading-none tracking-[-0.025em] text-cream"
+              aria-label="Ga/Ru Desarrollos - Inicio"
+              className="inline-flex min-h-11 min-w-11 items-center gap-3 focus-visible:outline-cream"
             >
-              g<span className="text-clay">/</span>r
+              <img
+                src="/brand/garu-logo-light.svg"
+                alt=""
+                width={258}
+                height={44}
+                className="block h-auto w-[min(258px,100%)] max-w-full"
+                decoding="async"
+              />
             </Link>
-            <p className="font-sans text-[14px] font-medium text-paper">
-              Ga/Ru Desarrollos S.A.S.
-            </p>
-            <p className="font-sans text-[13px] leading-[1.6] text-line">
+            <p className="mt-2 max-w-[32ch] font-sans text-[14px] leading-[1.6] text-line">
               Desarrollos residenciales en Tupungato, Valle de Uco, Mendoza.
             </p>
           </div>
 
-          {/* Columna 2: Navegación */}
-          <div>
-            <p className="font-sans text-[10px] font-bold uppercase tracking-[0.21em] text-line">
-              Navegación
-            </p>
-            <ul className="mt-4 space-y-1">
-              <li>
-                <Link
-                  to="/"
-                  className="inline-flex min-h-[44px] items-center font-sans text-[13px] text-cream transition-colors duration-150 hover:text-paper"
-                >
-                  Inicio
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/vista-alta-i"
-                  className="inline-flex min-h-[44px] items-center font-sans text-[13px] text-cream transition-colors duration-150 hover:text-paper"
-                >
-                  Vista Alta I
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/vista-alta-el-peral"
-                  className="inline-flex min-h-[44px] items-center font-sans text-[13px] text-cream transition-colors duration-150 hover:text-paper"
-                >
-                  Vista Alta El Peral
-                </Link>
-              </li>
+          <nav aria-label="Navegación del pie de página" className="min-w-0">
+            <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-line">Navegación</p>
+            <ul className="mt-1">
+              {PRIMARY_NAV_ITEMS.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.end}
+                    className="inline-flex min-h-11 items-center font-sans text-[15px] text-cream underline-offset-4 hover:underline aria-[current=page]:underline focus-visible:outline-cream"
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
               <li>
                 <button
                   type="button"
                   onClick={handleContactClick}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center font-sans text-[13px] text-cream transition-colors duration-150 hover:text-paper"
+                  className="inline-flex min-h-11 cursor-pointer items-center font-sans text-[15px] text-cream underline-offset-4 hover:underline focus-visible:outline-cream"
                 >
                   Contacto
                 </button>
               </li>
             </ul>
-          </div>
+          </nav>
 
-          {/* Columna 3: WhatsApp general y Privacidad */}
-          <div className="space-y-4">
-            <p className="font-sans text-[10px] font-bold uppercase tracking-[0.21em] text-line">
-              Atención comercial
-            </p>
-            <div>
+          <div className="min-w-0 md:col-span-2 lg:col-span-1">
+            <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-line">Atención comercial</p>
+            <div className="mt-2 flex flex-col items-start gap-1">
+              {WHATSAPP_CONFIG.isPlaceholderNumber ? (
+                <p className="font-sans text-[13px] leading-snug text-line">WhatsApp pendiente de confirmar</p>
+              ) : (
+                <a
+                  href={buildFooterWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-3 border border-line/55 px-4 py-2.5 font-sans text-[14px] font-semibold text-paper transition-colors hover:bg-green focus-visible:outline-cream"
+                >
+                  Consultar por WhatsApp
+                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </a>
+              )}
               <a
-                href={whatsAppHref}
+                href="https://www.instagram.com/garu_desarrollos/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-none border border-line/40 px-5 py-2.5 font-sans text-[13px] font-medium text-paper transition-colors duration-150 hover:border-paper hover:bg-green"
+                className="inline-flex min-h-11 items-center gap-2 font-sans text-[14px] text-cream underline-offset-4 hover:underline focus-visible:outline-cream"
               >
-                <span>Consultar por WhatsApp</span>
-                <span aria-hidden="true">↗</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" className="shrink-0"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.5" /><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+                Instagram · @garu_desarrollos
               </a>
-            </div>
-            <div>
-              {onOpenPrivacy ? (
-                <button
-                  type="button"
-                  onClick={onOpenPrivacy}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center font-sans text-[12px] text-line underline underline-offset-4 transition-colors duration-150 hover:text-paper"
-                >
-                  Aviso de privacidad (Ley 25.326)
-                </button>
-              ) : (
-                <p className="font-sans text-[12px] leading-[1.5] text-line">
-                  Protección de datos personales conforme a la Ley 25.326.
-                </p>
-              )}
             </div>
           </div>
         </div>
-
-        <div className="mt-12 border-t border-[rgba(218,220,211,0.2)] pt-6">
-          <p className="font-sans text-[12px] text-line">
-            © {currentYear} Ga/Ru Desarrollos S.A.S. Todos los derechos reservados.
-          </p>
+        <div className="mt-6 border-t border-line/25 pt-4 lg:mt-7">
+          <p className="font-sans text-[12px] text-line">© {currentYear} Ga/Ru Desarrollos S.A.S. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

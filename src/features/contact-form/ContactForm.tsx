@@ -1,5 +1,6 @@
 import {
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ChangeEvent,
@@ -7,8 +8,9 @@ import {
 } from 'react';
 import { Button, getButtonClasses } from '../../components/ui/Button';
 import { PRIVACY_POLICY } from '../../data/privacyPolicy';
+import { WHATSAPP_CONFIG } from '../../data/whatsapp';
 import { submitContact } from '../../lib/contactClient';
-import { validateContactForm } from '../../lib/contactValidation';
+import { CONTACT_LIMITS, validateContactForm } from '../../lib/contactValidation';
 import { buildFormErrorWhatsAppUrl } from '../../lib/whatsappUrl';
 import type {
   ContactFieldErrors,
@@ -18,7 +20,6 @@ import type {
   ContactSubmitResult,
 } from '../../types/contact';
 import type { PrivacyPolicyData } from '../../types/site';
-import { PrivacyModal } from './PrivacyModal';
 
 const INITIAL_VALUES: ContactFormValues = {
   nombre: '',
@@ -38,24 +39,32 @@ type SubmitFeedback =
 export interface ContactFormProps {
   readonly submitFn?: (payload: ContactPayload) => Promise<ContactSubmitResult>;
   readonly policy?: PrivacyPolicyData;
+  readonly preview?: {
+    readonly projectName: string | null;
+    readonly lotLabel?: string;
+  };
 }
 
 const INPUT_BASE_CLASS =
-  'w-full rounded-none border-0 border-b bg-transparent px-0 py-2.5 font-sans text-[14px] text-ink placeholder:text-muted transition-colors duration-150 ease-[var(--ease-editorial)] focus:border-green';
+  'min-h-11 w-full scroll-mt-[100px] rounded-none border-0 border-b bg-transparent px-0 py-2 font-sans text-ink placeholder:text-muted transition-colors duration-150 ease-[var(--ease-editorial)] focus:border-green';
 
 export function ContactForm({
   submitFn = submitContact,
   policy = PRIVACY_POLICY,
+  preview,
 }: ContactFormProps) {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<SubmitFeedback | null>(null);
-  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
 
   const submittingRef = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const submitOriginRef = useRef<Element | null>(null);
   const formId = useId();
   const whatsAppFallbackUrl = buildFormErrorWhatsAppUrl();
+  const inputBaseClass = [INPUT_BASE_CLASS, preview ? 'text-base' : 'text-[14px]'].join(' ');
 
   const fieldId = (name: ContactFieldName) => `${formId}-${name}`;
   const errorId = (name: ContactFieldName) => `${formId}-${name}-error`;
@@ -89,6 +98,34 @@ export function ContactForm({
     clearFieldError('consentimiento');
   };
 
+  function focusFirstError() {
+    window.requestAnimationFrame(() => {
+      const field = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      if (!field) return;
+      field.focus({ preventScroll: true });
+      field.scrollIntoView?.({ block: 'center', behavior: 'instant' });
+    });
+  }
+
+  // The disabled submit button (or a removed retry button) may lose focus while
+  // awaiting the response. Restore it to the result only if the visitor has not
+  // deliberately focused something else. Run after React commits the result.
+  useLayoutEffect(() => {
+    if (isSubmitting || !feedback || !submitOriginRef.current) return;
+
+    const origin = submitOriginRef.current;
+    submitOriginRef.current = null;
+    const active = document.activeElement;
+    if (active && active !== origin && active !== document.body && active !== document.documentElement) return;
+
+    const invalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    const target = invalid ?? feedbackRef.current;
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView?.({ block: 'center', behavior: 'instant' });
+    }
+  }, [feedback, isSubmitting]);
+
   const executeSubmit = async () => {
     if (submittingRef.current) {
       return;
@@ -98,22 +135,34 @@ export function ContactForm({
     if (!validation.valid) {
       setFieldErrors(validation.fieldErrors);
       setFeedback(null);
+      focusFirstError();
+      return;
+    }
+
+    const projectContext = preview?.projectName;
+    const lotContext = projectContext && preview?.lotLabel ? ' · ' + preview.lotLabel : '';
+    const consulta = projectContext
+      ? 'Consulta sobre ' + projectContext + lotContext + '.\n\n' + validation.cleaned.consulta
+      : validation.cleaned.consulta;
+    if (projectContext && Array.from(consulta).length > CONTACT_LIMITS.consultaMax) {
+      setFieldErrors({ consulta: 'Acortá el mensaje o quitá el desarrollo para no superar los 1000 caracteres.' });
+      setFeedback(null);
+      focusFirstError();
       return;
     }
 
     setFieldErrors({});
     setFeedback(null);
+    submitOriginRef.current = document.activeElement;
     submittingRef.current = true;
     setIsSubmitting(true);
 
     const payload: ContactPayload = {
       nombre: validation.cleaned.nombre,
       telefono: validation.cleaned.telefono,
-      ...(validation.cleaned.localidad
-        ? { localidad: validation.cleaned.localidad }
-        : {}),
+      localidad: validation.cleaned.localidad,
       ...(validation.cleaned.email ? { email: validation.cleaned.email } : {}),
-      consulta: validation.cleaned.consulta,
+      consulta,
       consentimiento: true,
       versionAviso: policy.version,
       _hp: values._hp,
@@ -141,6 +190,8 @@ export function ContactForm({
       }
 
       setFeedback({ kind: 'error', message: result.message });
+    } catch {
+      setFeedback({ kind: 'error', message: 'Ocurrió un problema de conexión al enviar tu consulta. Podés reintentar o escribirnos por WhatsApp.' });
     } finally {
       submittingRef.current = false;
       setIsSubmitting(false);
@@ -153,11 +204,131 @@ export function ContactForm({
   };
 
   const inputBorderClass = (field: ContactFieldName) =>
-    fieldErrors[field] ? 'border-lot-unavailable-text' : 'border-input-line';
+    fieldErrors[field] ? 'border-lot-unavailable-text' : preview ? 'border-muted' : 'border-input-line';
+
+  const inquiryField = (
+        <div>
+          <label
+            htmlFor={fieldId('consulta')}
+            className="block font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-ink"
+          >
+            ¿En qué podemos ayudarte? <span aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id={fieldId('consulta')}
+            name="consulta"
+            rows={3}
+            required
+            value={values.consulta}
+            onChange={handleTextChange('consulta')}
+            aria-invalid={Boolean(fieldErrors.consulta)}
+            aria-describedby={
+              fieldErrors.consulta ? errorId('consulta') : undefined
+            }
+            placeholder={preview
+              ? 'Ej. Quisiera coordinar una visita al predio.'
+              : 'Contanos sobre qué desarrollo querés recibir información o coordinar una visita.'}
+            className={`${inputBaseClass} resize-y ${inputBorderClass('consulta')}`}
+          />
+          {fieldErrors.consulta ? (
+            <p
+              id={errorId('consulta')}
+              className="mt-1.5 font-sans text-[12px] text-lot-unavailable-text"
+            >
+              {fieldErrors.consulta}
+            </p>
+          ) : null}
+        </div>
+  );
+  const locationAndEmailFields = (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label
+              htmlFor={fieldId('localidad')}
+              className="block font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-ink"
+            >
+              Localidad <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id={fieldId('localidad')}
+              name="localidad"
+              type="text"
+              required
+              autoComplete="address-level2"
+              value={values.localidad}
+              onChange={handleTextChange('localidad')}
+              aria-invalid={Boolean(fieldErrors.localidad)}
+              aria-describedby={
+                fieldErrors.localidad ? errorId('localidad') : undefined
+              }
+              placeholder="Ej. Tupungato, Mendoza"
+              className={`${inputBaseClass} ${inputBorderClass('localidad')}`}
+            />
+            {fieldErrors.localidad ? (
+              <p
+                id={errorId('localidad')}
+                className="mt-1.5 font-sans text-[12px] text-lot-unavailable-text"
+              >
+                {fieldErrors.localidad}
+              </p>
+            ) : null}
+          </div>
+
+          <div>
+            <label
+              htmlFor={fieldId('email')}
+              className="block font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-ink"
+            >
+              E-mail (opcional)
+            </label>
+            <input
+              id={fieldId('email')}
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={values.email}
+              onChange={handleTextChange('email')}
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={
+                fieldErrors.email ? errorId('email') : undefined
+              }
+              placeholder="Ej. nombre@ejemplo.com"
+              className={`${inputBaseClass} ${inputBorderClass('email')}`}
+            />
+            {fieldErrors.email ? (
+              <p
+                id={errorId('email')}
+                className="mt-1.5 font-sans text-[12px] text-lot-unavailable-text"
+              >
+                {fieldErrors.email}
+              </p>
+            ) : null}
+          </div>
+        </div>
+  );
 
   return (
-    <div className="rounded-none border border-line bg-paper p-6 sm:p-8 lg:p-10">
-      <form onSubmit={handleSubmit} noValidate className="space-y-6">
+    <div className={preview
+      ? 'border border-line border-t-2 border-t-green bg-paper px-4 py-4 sm:px-7 sm:py-5 lg:px-8 lg:py-6'
+      : 'rounded-none border border-line bg-paper p-4 sm:p-6 lg:p-8'}>
+      {preview ? (
+        <div className="mb-4 border-b border-line pb-3">
+          <h3 id={`${formId}-heading`} className="font-display text-[clamp(1.75rem,3.8vw,2.125rem)] leading-[1.07] tracking-[-0.015em] text-ink">
+            Tu consulta
+          </h3>
+          <p id={`${formId}-help`} className="mt-1 font-sans text-[13px] leading-relaxed text-muted">
+            Los campos con * son obligatorios.
+          </p>
+        </div>
+      ) : null}
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        noValidate
+        aria-labelledby={preview ? `${formId}-heading` : undefined}
+        aria-describedby={preview ? `${formId}-help` : undefined}
+        className="space-y-4"
+      >
         {/* Campo honeypot oculto anti-spam */}
         <div
           aria-hidden="true"
@@ -182,7 +353,7 @@ export function ContactForm({
         </div>
 
         {/* Fila 1: Nombre y Teléfono */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <label
               htmlFor={fieldId('nombre')}
@@ -203,7 +374,7 @@ export function ContactForm({
                 fieldErrors.nombre ? errorId('nombre') : undefined
               }
               placeholder="Ej. María Gómez"
-              className={`${INPUT_BASE_CLASS} ${inputBorderClass('nombre')}`}
+              className={`${inputBaseClass} ${inputBorderClass('nombre')}${preview ? ' scroll-mt-[133px] lg:scroll-mt-[149px]' : ''}`}
             />
             {fieldErrors.nombre ? (
               <p
@@ -235,7 +406,7 @@ export function ContactForm({
                 fieldErrors.telefono ? errorId('telefono') : undefined
               }
               placeholder="Ej. +54 9 2622 123456"
-              className={`${INPUT_BASE_CLASS} ${inputBorderClass('telefono')}`}
+              className={`${inputBaseClass} ${inputBorderClass('telefono')}`}
             />
             {fieldErrors.telefono ? (
               <p
@@ -248,106 +419,12 @@ export function ContactForm({
           </div>
         </div>
 
-        {/* Fila 2: Localidad (opcional) y E-mail (opcional) */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div>
-            <label
-              htmlFor={fieldId('localidad')}
-              className="block font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-ink"
-            >
-              Localidad (opcional)
-            </label>
-            <input
-              id={fieldId('localidad')}
-              name="localidad"
-              type="text"
-              autoComplete="address-level2"
-              value={values.localidad}
-              onChange={handleTextChange('localidad')}
-              aria-invalid={Boolean(fieldErrors.localidad)}
-              aria-describedby={
-                fieldErrors.localidad ? errorId('localidad') : undefined
-              }
-              placeholder="Ej. Tupungato, Mendoza"
-              className={`${INPUT_BASE_CLASS} ${inputBorderClass('localidad')}`}
-            />
-            {fieldErrors.localidad ? (
-              <p
-                id={errorId('localidad')}
-                className="mt-1.5 font-sans text-[12px] text-lot-unavailable-text"
-              >
-                {fieldErrors.localidad}
-              </p>
-            ) : null}
-          </div>
-
-          <div>
-            <label
-              htmlFor={fieldId('email')}
-              className="block font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-ink"
-            >
-              E-mail (opcional)
-            </label>
-            <input
-              id={fieldId('email')}
-              name="email"
-              type="email"
-              autoComplete="email"
-              value={values.email}
-              onChange={handleTextChange('email')}
-              aria-invalid={Boolean(fieldErrors.email)}
-              aria-describedby={
-                fieldErrors.email ? errorId('email') : undefined
-              }
-              placeholder="Ej. nombre@ejemplo.com"
-              className={`${INPUT_BASE_CLASS} ${inputBorderClass('email')}`}
-            />
-            {fieldErrors.email ? (
-              <p
-                id={errorId('email')}
-                className="mt-1.5 font-sans text-[12px] text-lot-unavailable-text"
-              >
-                {fieldErrors.email}
-              </p>
-            ) : null}
-          </div>
-        </div>
-
-        {/* Fila 3: Consulta */}
-        <div>
-          <label
-            htmlFor={fieldId('consulta')}
-            className="block font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-ink"
-          >
-            ¿En qué podemos ayudarte? <span aria-hidden="true">*</span>
-          </label>
-          <textarea
-            id={fieldId('consulta')}
-            name="consulta"
-            rows={4}
-            required
-            value={values.consulta}
-            onChange={handleTextChange('consulta')}
-            aria-invalid={Boolean(fieldErrors.consulta)}
-            aria-describedby={
-              fieldErrors.consulta ? errorId('consulta') : undefined
-            }
-            placeholder="Contanos sobre qué desarrollo querés recibir información o coordinar una visita."
-            className={`${INPUT_BASE_CLASS} resize-y ${inputBorderClass('consulta')}`}
-          />
-          {fieldErrors.consulta ? (
-            <p
-              id={errorId('consulta')}
-              className="mt-1.5 font-sans text-[12px] text-lot-unavailable-text"
-            >
-              {fieldErrors.consulta}
-            </p>
-          ) : null}
-        </div>
+        {locationAndEmailFields}
+        {inquiryField}
 
         {/* Privacidad Ley 25.326 */}
-        <div className="border-t border-line pt-5">
-          <div className="flex items-start gap-3">
+        <div className="border-t border-line pt-3">
+          <div className="flex min-h-11 items-center gap-3">
             <input
               id={fieldId('consentimiento')}
               name="consentimiento"
@@ -361,23 +438,14 @@ export function ContactForm({
                   ? errorId('consentimiento')
                   : undefined
               }
-              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded-none border border-input-line accent-green"
+              className="h-6 w-6 shrink-0 cursor-pointer rounded-none border border-input-line accent-green"
             />
-            <div className="space-y-1.5">
-              <label
-                htmlFor={fieldId('consentimiento')}
-                className="block cursor-pointer font-sans text-[13px] leading-[1.55] text-ink"
-              >
-                {policy.shortSummary}
-              </label>
-              <button
-                type="button"
-                onClick={() => setIsPrivacyOpen(true)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center font-sans text-[12px] font-semibold text-green underline underline-offset-4 transition-colors duration-150 hover:text-green-hover"
-              >
-                {policy.linkLabel}
-              </button>
-            </div>
+            <label
+              htmlFor={fieldId('consentimiento')}
+              className="flex min-h-11 cursor-pointer items-center font-sans text-[13px] leading-[1.55] text-ink"
+            >
+              {policy.shortSummary}
+            </label>
           </div>
 
           {fieldErrors.consentimiento ? (
@@ -405,6 +473,8 @@ export function ContactForm({
         {/* Feedback accesible: éxito confirmado */}
         {feedback?.kind === 'success' ? (
           <div
+            ref={feedbackRef}
+            tabIndex={-1}
             role="status"
             aria-live="polite"
             className="rounded-none border border-lot-available-text/30 bg-lot-available-bg p-4 font-sans text-[14px] leading-[1.55] text-lot-available-text"
@@ -420,21 +490,25 @@ export function ContactForm({
         {/* Feedback accesible: rate-limit (429) */}
         {feedback?.kind === 'rate_limited' ? (
           <div
+            ref={feedbackRef}
+            tabIndex={-1}
             role="alert"
             className="rounded-none border border-lot-unavailable-text/30 bg-lot-unavailable-bg p-5 font-sans text-[14px] leading-[1.55] text-lot-unavailable-text"
           >
             <p className="font-semibold">Límite temporal alcanzado</p>
             <p className="mt-1 text-[13px]">{feedback.message}</p>
             <div className="mt-4">
-              <a
-                href={whatsAppFallbackUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={getButtonClasses({ variant: 'secondary' })}
-              >
-                <span>Escribir por WhatsApp</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+              {preview && WHATSAPP_CONFIG.isPlaceholderNumber ? null : (
+                <a
+                  href={whatsAppFallbackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={getButtonClasses({ variant: 'secondary' })}
+                >
+                  <span>Escribir por WhatsApp</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
           </div>
         ) : null}
@@ -442,6 +516,8 @@ export function ContactForm({
         {/* Feedback accesible: error / offline / timeout con Reintentar + WhatsApp genérico */}
         {feedback?.kind === 'error' ? (
           <div
+            ref={feedbackRef}
+            tabIndex={-1}
             role="alert"
             className="rounded-none border border-lot-unavailable-text/30 bg-lot-unavailable-bg p-5 font-sans text-[14px] leading-[1.55] text-lot-unavailable-text"
           >
@@ -455,25 +531,22 @@ export function ContactForm({
               >
                 Reintentar
               </Button>
-              <a
-                href={whatsAppFallbackUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={getButtonClasses({ variant: 'secondary' })}
-              >
-                <span>Escribir por WhatsApp</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+              {preview && WHATSAPP_CONFIG.isPlaceholderNumber ? null : (
+                <a
+                  href={whatsAppFallbackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={getButtonClasses({ variant: 'secondary' })}
+                >
+                  <span>Escribir por WhatsApp</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
           </div>
         ) : null}
       </form>
 
-      <PrivacyModal
-        isOpen={isPrivacyOpen}
-        onClose={() => setIsPrivacyOpen(false)}
-        policy={policy}
-      />
     </div>
   );
 }

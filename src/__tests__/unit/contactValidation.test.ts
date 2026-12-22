@@ -9,7 +9,7 @@ import type { ContactFormValues, ContactPayload } from '../../types/contact';
 const VALID_FORM: ContactFormValues = {
   nombre: '  María Gómez  ',
   telefono: ' +54 (2622) 555-123 ',
-  localidad: '',
+  localidad: '  Tupungato  ',
   email: '',
   consulta: '  Hola, quiero consultar por Vista Alta I.\n¡Gracias! 🏡  ',
   consentimiento: true,
@@ -19,6 +19,7 @@ const VALID_FORM: ContactFormValues = {
 const VALID_PAYLOAD: ContactPayload = {
   nombre: 'María Gómez',
   telefono: '+54 (2622) 555-123',
+  localidad: 'Tupungato',
   consulta: 'Hola, quiero consultar por Vista Alta I.',
   consentimiento: true,
   versionAviso: 'v1.0-2026',
@@ -30,14 +31,14 @@ afterEach(() => {
 });
 
 describe('validateContactForm', () => {
-  it('acepta un envío válido con Localidad y E-mail vacíos, aplicando trim y preservando acentos, saltos y emojis', () => {
+  it('acepta un envío válido con Localidad válida y E-mail vacío, aplicando trim y preservando acentos, saltos y emojis', () => {
     const result = validateContactForm(VALID_FORM);
 
     expect(result.valid).toBe(true);
     if (result.valid) {
       expect(result.cleaned.nombre).toBe('María Gómez');
       expect(result.cleaned.telefono).toBe('+54 (2622) 555-123');
-      expect(result.cleaned.localidad).toBe('');
+      expect(result.cleaned.localidad).toBe('Tupungato');
       expect(result.cleaned.email).toBe('');
       expect(result.cleaned.consulta).toBe(
         'Hola, quiero consultar por Vista Alta I.\n¡Gracias! 🏡',
@@ -61,8 +62,14 @@ describe('validateContactForm', () => {
     expect(result.fieldErrors.telefono).toBeDefined();
     expect(result.fieldErrors.consulta).toBeDefined();
     expect(result.fieldErrors.consentimiento).toBeDefined();
-    expect(result.fieldErrors.localidad).toBeUndefined();
+    expect(result.fieldErrors.localidad).toBeDefined();
     expect(result.fieldErrors.email).toBeUndefined();
+  });
+
+  it.each(['', '   '])('rechaza localidad sin contenido: %j', (localidad) => {
+    const result = validateContactForm({ ...VALID_FORM, localidad });
+    expect(result.valid).toBe(false);
+    expect(result.fieldErrors.localidad).toBeDefined();
   });
 
   it('valida rangos de longitud exactos y formato de teléfono/email', () => {

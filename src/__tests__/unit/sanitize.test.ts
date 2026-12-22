@@ -43,10 +43,11 @@ describe('validateWorkerPayload y honeypot', () => {
     expect(isHoneypotTriggered({ _hp: 'bot-value' })).toBe(true);
   });
 
-  it('acepta payload válido con versionAviso y opcionales vacíos', () => {
+  it('acepta payload válido con versionAviso, localidad obligatoria y correo vacío', () => {
     const result = validateWorkerPayload({
       nombre: '  Juan Pérez  ',
       telefono: '+54 9 2622 123456',
+      localidad: '  Tupungato  ',
       consulta: 'Quisiera información sobre Vista Alta El Peral.',
       consentimiento: true,
       versionAviso: 'v1.0-2026',
@@ -55,7 +56,7 @@ describe('validateWorkerPayload y honeypot', () => {
     expect(result.valid).toBe(true);
     if (result.valid) {
       expect(result.cleaned.nombre).toBe('Juan Pérez');
-      expect(result.cleaned.localidad).toBe('');
+      expect(result.cleaned.localidad).toBe('Tupungato');
       expect(result.cleaned.email).toBe('');
       expect(result.cleaned.versionAviso).toBe('v1.0-2026');
     }
@@ -65,6 +66,7 @@ describe('validateWorkerPayload y honeypot', () => {
     const result = validateWorkerPayload({
       nombre: 'Juan Pérez',
       telefono: '2622555123',
+      localidad: 'Tupungato',
       consulta: 'Consulta válida de más de diez caracteres.',
       consentimiento: false,
       versionAviso: '',

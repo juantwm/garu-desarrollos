@@ -25,11 +25,12 @@ function fillRequiredFields() {
   fireEvent.change(screen.getByLabelText(/¿en qué podemos ayudarte\?/i), {
     target: { value: 'Quisiera consultar por lotes disponibles en Tupungato.' },
   });
+  fireEvent.change(screen.getByLabelText(/localidad/i), { target: { value: '  Tupungato  ' } });
   fireEvent.click(screen.getByRole('checkbox'));
 }
 
 describe('ContactForm', () => {
-  it('impide envío si faltan obligatorios y permite envío exitoso con Localidad y E-mail vacíos', async () => {
+  it('impide envío si faltan obligatorios y permite envío exitoso con Localidad obligatoria y E-mail vacío', async () => {
     const submitMock = vi.fn<
       (payload: ContactPayload) => Promise<ContactSubmitResult>
     >(async () => ({
@@ -45,10 +46,15 @@ describe('ContactForm', () => {
     expect(screen.getByText(/ingresá tu nombre y apellido/i)).toBeInTheDocument();
 
     // Verificar rótulos explícitos de opcionales
-    expect(screen.getByLabelText('Localidad (opcional)')).toBeInTheDocument();
+    expect(screen.getByLabelText(/localidad/i)).toBeRequired();
     expect(screen.getByLabelText('E-mail (opcional)')).toBeInTheDocument();
 
     fillRequiredFields();
+    fireEvent.change(screen.getByLabelText(/localidad/i), { target: { value: '   ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
+    expect(submitMock).not.toHaveBeenCalled();
+    expect(screen.getByText(/ingresá tu localidad/i)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/localidad/i), { target: { value: '  Tupungato  ' } });
     fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
 
     await waitFor(() => {
@@ -60,7 +66,7 @@ describe('ContactForm', () => {
     expect(submitMock).toHaveBeenCalledTimes(1);
     const sentPayload = submitMock.mock.calls[0]?.[0];
     expect(sentPayload?.nombre).toBe('María Gómez');
-    expect(sentPayload?.localidad).toBeUndefined();
+    expect(sentPayload?.localidad).toBe('Tupungato');
     expect(sentPayload?.email).toBeUndefined();
     expect(sentPayload?.versionAviso).toBe('v1.0-2026');
 
@@ -68,27 +74,14 @@ describe('ContactForm', () => {
     expect(screen.getByLabelText(/nombre y apellido/i)).toHaveValue('');
   });
 
-  it('abre y cierra el modal de privacidad (Ley 25.326) sin perder los datos cargados (RF-9.4)', () => {
+  it('muestra consentimiento breve y obligatorio, sin duplicar el acceso al aviso del Footer', () => {
     render(<ContactForm />);
-
-    fillRequiredFields();
-    fireEvent.click(
-      screen.getByRole('button', { name: /leer aviso de privacidad completo/i }),
-    );
-
-    expect(
-      screen.getByRole('dialog', { name: /aviso de privacidad/i }),
-    ).toBeInTheDocument();
-
-    fireEvent.keyDown(document, { key: 'Escape' });
-
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByLabelText(/nombre y apellido/i)).toHaveValue(
-      'María Gómez',
-    );
-    expect(screen.getByLabelText(/¿en qué podemos ayudarte\?/i)).toHaveValue(
-      'Quisiera consultar por lotes disponibles en Tupungato.',
-    );
+    const consent = screen.getByRole('checkbox', { name: /acepto el uso de mis datos para responder mi consulta/i });
+    expect(consent).toBeRequired();
+    expect(consent).not.toBeChecked();
+    expect(screen.queryByRole('button', { name: /leer aviso de privacidad completo/i })).not.toBeInTheDocument();
+    fireEvent.click(consent);
+    expect(consent).toBeChecked();
   });
 
   it('conserva los datos ante error/timeout, no muestra éxito y ofrece Reintentar + WhatsApp genérico sin datos personales (RF-8.5)', async () => {
@@ -178,5 +171,79 @@ describe('ContactForm', () => {
     expect(
       screen.getByRole('link', { name: /escribir por whatsapp/i }),
     ).toBeInTheDocument();
+  });
+
+  it.each([
+    { outcome: { status: 'success', idConsulta: 'TEST-ONLY' }, role: 'status' },
+    { outcome: { status: 'rate_limited', message: 'Límite de prueba.' }, role: 'alert' },
+    { outcome: { status: 'error', message: 'Error 502 de prueba.' }, role: 'alert' },
+    { outcome: { status: 'offline', message: 'Sin conexión de prueba.' }, role: 'alert' },
+  ] satisfies Array<{ outcome: ContactSubmitResult; role: string }>)(
+    'restaura el foco al resultado $outcome.status tras el envío',
+    async ({ outcome, role }) => {
+      let resolve!: (result: ContactSubmitResult) => void;
+      const submitMock = vi.fn<(payload: ContactPayload) => Promise<ContactSubmitResult>>(
+        () => new Promise((done) => { resolve = done; }),
+      );
+      render(<ContactForm submitFn={submitMock} />);
+      fillRequiredFields();
+      const button = screen.getByRole('button', { name: 'Enviar consulta' });
+      button.focus();
+      fireEvent.click(button);
+      expect(button).toBeDisabled();
+      button.blur(); // Chrome can blur a newly disabled control.
+      resolve(outcome);
+      await waitFor(() => expect(screen.getByRole(role)).toHaveFocus());
+      expect(submitMock).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it('no roba el foco si el visitante cambia de campo durante el envío', async () => {
+    let resolve!: (result: ContactSubmitResult) => void;
+    const submitMock = vi.fn<(payload: ContactPayload) => Promise<ContactSubmitResult>>(
+      () => new Promise((done) => { resolve = done; }),
+    );
+    render(<ContactForm submitFn={submitMock} />);
+    fillRequiredFields();
+    const button = screen.getByRole('button', { name: 'Enviar consulta' });
+    button.focus();
+    fireEvent.click(button);
+    const email = screen.getByLabelText('E-mail (opcional)');
+    email.focus();
+    resolve({ status: 'error', message: 'Error 502 de prueba.' });
+    await screen.findByRole('alert');
+    expect(email).toHaveFocus();
+  });
+
+  it('enfoca el primer campo invalidado por el servidor y conserva los datos', async () => {
+    const submitMock = vi.fn<(payload: ContactPayload) => Promise<ContactSubmitResult>>(
+      async () => ({
+        status: 'validation_error',
+        message: 'Datos inválidos.',
+        fieldErrors: { localidad: 'Localidad inválida de prueba.' },
+      }),
+    );
+    render(<ContactForm submitFn={submitMock} />);
+    fillRequiredFields();
+    const button = screen.getByRole('button', { name: 'Enviar consulta' });
+    button.focus();
+    fireEvent.click(button);
+    await waitFor(() => expect(screen.getByLabelText(/localidad/i)).toHaveFocus());
+    expect(screen.getByLabelText(/localidad/i)).toHaveValue('  Tupungato  ');
+    expect(screen.getByRole('alert')).toHaveTextContent('Datos inválidos.');
+  });
+
+  it('muestra error y restaura el foco también ante una promesa rechazada', async () => {
+    const submitMock = vi.fn<(payload: ContactPayload) => Promise<ContactSubmitResult>>(
+      async () => { throw new Error('Fallo de conexión simulado'); },
+    );
+    render(<ContactForm submitFn={submitMock} />);
+    fillRequiredFields();
+    const button = screen.getByRole('button', { name: 'Enviar consulta' });
+    button.focus();
+    fireEvent.click(button);
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveFocus());
+    expect(button).toBeEnabled();
+    expect(screen.getByLabelText(/localidad/i)).toHaveValue('  Tupungato  ');
   });
 });

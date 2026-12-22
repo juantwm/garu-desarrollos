@@ -240,7 +240,12 @@ export interface SiteCopyData {
     readonly subtitle: string;
     readonly primaryCta: string;
     readonly secondaryCta: string;
-    readonly heroPhoto: MediaPhoto;
+    readonly video: {
+      readonly landscape: { readonly src: string; readonly poster: string };
+      readonly portrait: { readonly src: string; readonly poster: string };
+      readonly pauseLabel: string;
+      readonly playLabel: string;
+    };
   };
   readonly institutional: {
     readonly eyebrow: string;
@@ -359,7 +364,7 @@ El Worker escribe exclusivamente en el rango **`Consultas!A:I`** en modo `append
 | `B` | `fechaAlta` | Sistema (Worker) | Timestamp ISO 8601 UTC (`2026-12-14T05:30:00.000Z`) |
 | `C` | `nombre` | Formulario (sanitizado) | Obligatorio, 2–100 caracteres, texto plano escapado |
 | `D` | `telefono` | Formulario (sanitizado) | Obligatorio, 7–25 caracteres, texto plano escapado (`'+54...` si empieza con `+`) |
-| `E` | `localidad` | Formulario (sanitizado) | Opcional, máx. 100 caracteres o `""` |
+| `E` | `localidad` | Formulario (sanitizado) | Obligatorio, 1-100 caracteres, texto plano escapado |
 | `F` | `emailOpcional` | Formulario (sanitizado) | Opcional, máx. 150 caracteres o `""` |
 | `G` | `consulta` | Formulario (sanitizado) | Obligatorio, 10–1000 caracteres, preserva saltos de línea, acentos y emojis |
 | `H` | `consentimiento` | Formulario + versión | Cadena auditable: `"SI (v1.0-2026)"` |
@@ -412,7 +417,7 @@ FUNCION handleContactos(request, env):
   // - nombre: trim, 2..100 chars
   // - telefono: trim, 7..25 chars, regex /^[0-9+\-\s()]+$/, dígitos >= 7
   // - consulta: trim, 10..1000 chars (conserva saltos internos, acentos y emojis)
-  // - localidad: trim, opcional, <= 100 chars
+  // - localidad: trim, obligatorio, 1..100 chars
   // - email: trim, opcional, <= 150 chars, formato email válido si no vacío
   // - consentimiento === true
   // - versionAviso: string no vacío (<= 40 chars)
@@ -529,7 +534,7 @@ FUNCION inicializarPlanoProyecto(projectData, whatsappConfig):
 
 | Ruta | Vista | Comportamiento |
 | :--- | :--- | :--- |
-| `/` | `HomePage` | Hero, institucional (Historia/Misión/Visión), tarjetas de desarrollos, pasos del proceso y sección `#contacto` con `ContactForm`. |
+| `/` | `HomePage` | `HomeHero` con póster y un MP4 local según el formato de pantalla, reproducción en línea solo si se permite movimiento y control de pausa, institucional (Historia/Misión/Visión), tarjetas de desarrollos, pasos del proceso y sección `#contacto` con `ContactForm`. |
 | `/#contacto` | `HomePage` (ancla) | Desplaza hasta `#contacto` (suave si el usuario permite movimiento; instantáneo bajo `prefers-reduced-motion: reduce`) y mueve el foco de forma accesible a la sección. |
 | `/vista-alta-i` | `ProjectPage` (`vista-alta-i`) | Hero dividido, plano interactivo + selector auxiliar + panel, galería/videos a pedido y banda de cierre con CTA `"Dejar una consulta"` → `/#contacto`. |
 | `/vista-alta-el-peral` | `ProjectPage` (`vista-alta-el-peral`) | Idéntica estructura alimentada por `vista-alta-el-peral.json` y banda de cierre con CTA `"Dejar una consulta"` → `/#contacto`. |
@@ -627,7 +632,7 @@ FUNCION inicializarPlanoProyecto(projectData, whatsappConfig):
 ## 6. Estrategia de tests, calidad y validación de hitos
 
 ### 6.1 Tests unitarios (`vitest`)
-- **`contactValidation.test.ts`:** recorte de espacios (`trim`), rechazo de campos vacíos o de solo espacios, límites exactos (`nombre` 2–100, `telefono` 7–25 con mínimo 7 dígitos y símbolos permitidos, `consulta` 10–1000, `localidad` opcional ≤ 100, `email` opcional válido ≤ 150), consentimiento obligatorio y preservación de acentos, saltos de línea y emojis.
+- **`contactValidation.test.ts`:** recorte de espacios (`trim`), rechazo de campos vacíos o de solo espacios, límites exactos (`nombre` 2–100, `telefono` 7–25 con mínimo 7 dígitos y símbolos permitidos, `consulta` 10–1000, `localidad` obligatorio ≤ 100, `email` opcional válido ≤ 150), consentimiento obligatorio y preservación de acentos, saltos de línea y emojis.
 - **`sanitize.test.ts`:** escape con prefijo `'` para valores que inician con `=`, `+`, `-`, `@` (incluyendo `+54 9 2622...` y variantes con salto/tabulación inicial), manteniendo intacto texto común y emojis.
 - **`lots.test.ts`:** ordenamiento numérico ascendente (`order: 2` antes que `order: 10`), preselección del primer `DISPONIBLE` y respaldo al primer lote en orden ascendente cuando el 100% está `NO_DISPONIBLE`.
 - **`whatsappUrl.test.ts`:** armado correcto con `encodeURIComponent` para lote `DISPONIBLE`, lote `NO_DISPONIBLE` (mensaje alternativo), enlace general de footer y respaldo de error de formulario verificando ausencia total de datos personales del visitante.
@@ -669,7 +674,7 @@ Todo el plan respeta `docs/constitucion.md`, `AGENTS.md` y `DESIGN.md`, mantenie
 | **RF-4** (Plano binario, preselección ascendente, selector auxiliar, `"A consultar"`) | `src/features/lot-map/*`, `src/lib/lots.ts`, `StatusPill.tsx`, `src/types/project.ts` | `lots.test.ts`, `LotMapSection.test.tsx`, prueba `360px` |
 | **RF-5** (WhatsApp contextual lote disponible/no disponible, footer, sin DB) | `src/lib/whatsappUrl.ts`, `LotDetailPanel.tsx`, `Footer.tsx`, `src/data/whatsapp.ts` | `whatsappUrl.test.ts`, verificación 0 llamadas a `/api/contactos` |
 | **RF-6** (Videos Drive bajo demanda en modal, carga, timeout 8 s, fallback) | `src/features/video-modal/*`, `Modal.tsx` | `DriveVideoModal.test.tsx`, Network tab (0 iframes al inicio) |
-| **RF-7** (Formulario único en Inicio, validaciones, `Localidad`/`E-mail` opcionales, sin emails) | `src/features/contact-form/*`, `src/lib/contactValidation.ts`, `functions/lib/validate.ts` | `contactValidation.test.ts`, `ContactForm.test.tsx` |
+| **RF-7** (Formulario único en Inicio, validaciones, `Localidad` obligatoria, `E-mail` opcional, sin emails) | `src/features/contact-form/*`, `src/lib/contactValidation.ts`, `functions/lib/validate.ts` | `contactValidation.test.ts`, `ContactForm.test.tsx` |
 | **RF-8** (Persistencia confirmada, versión aviso, timeout 12 s, offline, Reintentar + WhatsApp) | `src/lib/contactClient.ts`, `ContactForm.tsx`, `functions/api/contactos.ts`, `googleSheets.ts` | `contactos.test.ts`, `ContactForm.test.tsx` |
 | **RF-9** (Privacidad Ley 25.326 modal, anti-fórmulas, rate-limit 5/10 min, honeypot) | `PrivacyModal.tsx`, `src/data/privacyPolicy.ts`, `functions/lib/sanitize.ts`, `rateLimit.ts` | `sanitize.test.ts`, `contactos.test.ts`, `ContactForm.test.tsx` |
 | **RF-10** (Hito A revisión interna con placeholders inertes vs. Hito B producción) | `MediaPlaceholder.tsx`, campos `status`/`isPlaceholderNumber`/`isFinalLegalText` | Check de Hito A y verificación bloqueante de Hito B |

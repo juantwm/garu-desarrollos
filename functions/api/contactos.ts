@@ -37,7 +37,7 @@ function buildCorsHeaders(
     Vary: 'Origin',
   };
 
-  if (origin && (allowedOrigins.length === 0 || allowedOrigins.includes(origin))) {
+  if (origin && allowedOrigins.includes(origin)) {
     headers['Access-Control-Allow-Origin'] = origin;
     headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
     headers['Access-Control-Allow-Headers'] = 'Content-Type, Accept';
@@ -61,6 +61,30 @@ function jsonResponse(
   });
 }
 
+/** Limita los bytes leídos incluso si Content-Length no está presente. */
+async function readBoundedBody(request: Request): Promise<string | null> {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const buffer = new Uint8Array(MAX_PAYLOAD_BYTES);
+  let length = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value.byteLength > MAX_PAYLOAD_BYTES - length) {
+        // No esperar a que un productor remoto complete la cancelación.
+        void reader.cancel().catch(() => undefined);
+        return null;
+      }
+      buffer.set(value, length);
+      length += value.byteLength;
+    }
+    return new TextDecoder().decode(buffer.subarray(0, length));
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 function generateConsultaId(isoTimestamp: string): string {
   const datePart = isoTimestamp.slice(0, 10).replace(/-/g, '');
   const randomBytes = new Uint8Array(3);
@@ -80,12 +104,13 @@ export async function handleContactRequest(
   env: WorkerEnv,
   deps: ContactHandlerDeps = {},
 ): Promise<Response> {
-  const allowedOrigins = parseAllowedOrigins(env.ALLOWED_ORIGIN);
+  const requestUrl = new URL(request.url);
+  const allowedOrigins = [requestUrl.origin, ...parseAllowedOrigins(env.ALLOWED_ORIGIN)];
   const origin = request.headers.get('Origin');
   const corsHeaders = buildCorsHeaders(origin, allowedOrigins);
 
   // Validación estricta de CORS cuando el cliente envía header Origin
-  if (origin && allowedOrigins.length > 0 && !allowedOrigins.includes(origin)) {
+  if (origin !== null && !allowedOrigins.includes(origin)) {
     return jsonResponse(
       403,
       {
@@ -142,8 +167,13 @@ export async function handleContactRequest(
     }
   }
 
-  const rawText = await request.text();
-  if (new TextEncoder().encode(rawText).byteLength > MAX_PAYLOAD_BYTES) {
+  let rawText: string | null;
+  try {
+    rawText = await readBoundedBody(request);
+  } catch {
+    return jsonResponse(400, { ok: false, code: 'INVALID_REQUEST', message: 'No se pudo leer la solicitud.' }, corsHeaders);
+  }
+  if (rawText === null) {
     return jsonResponse(
       400,
       {
@@ -178,9 +208,25 @@ export async function handleContactRequest(
   // 2. Rate-limiting: máximo 5 envíos cada 10 minutos por IP hasheada (RF-9.3)
   const nowMs = deps.nowMs ?? Date.now();
   const clientIp = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  const rateLimit = await checkAndRecordRateLimit(env.RATE_LIMIT_KV, clientIp, {
-    nowMs,
-  });
+  let rateLimit: Awaited<ReturnType<typeof checkAndRecordRateLimit>>;
+  try {
+    // El fallback en memoria es exclusivamente para desarrollo local.
+    const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(requestUrl.hostname);
+    if (!env.RATE_LIMIT_KV && !isLocal) {
+      throw new Error('Rate limit store unavailable');
+    }
+    rateLimit = await checkAndRecordRateLimit(env.RATE_LIMIT_KV, clientIp, { nowMs });
+  } catch {
+    return jsonResponse(
+      503,
+      {
+        ok: false,
+        code: 'INTERNAL_ERROR',
+        message: 'El servicio de registro no se encuentra disponible temporalmente. Podés escribirnos por WhatsApp.',
+      },
+      corsHeaders,
+    );
+  }
 
   if (!rateLimit.allowed) {
     return jsonResponse(

@@ -19,7 +19,7 @@ export interface ContactFormValues {
 export interface ContactPayload {
   readonly nombre: string;
   readonly telefono: string;
-  readonly localidad?: string;
+  readonly localidad: string;
   readonly email?: string;
   readonly consulta: string;
   readonly consentimiento: true;

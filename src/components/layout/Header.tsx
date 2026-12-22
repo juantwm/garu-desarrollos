@@ -1,221 +1,262 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { getProjectBySlug } from '../../data/projects';
+import '../HomeHeroMotion.css';
+import './Header.css';
 
 interface NavItem {
   readonly label: string;
   readonly to: string;
   readonly end?: boolean;
+  readonly projectIndex?: string;
 }
 
-const PRIMARY_NAV_ITEMS: ReadonlyArray<NavItem> = [
+const developments = [
+  { project: getProjectBySlug('vista-alta-i') },
+  { project: getProjectBySlug('vista-alta-el-peral') },
+] as const;
+
+// The full sitemap remains available to the footer. The header presents a single
+// disclosure for these two canonical project routes.
+export const PRIMARY_NAV_ITEMS: ReadonlyArray<NavItem> = [
   { label: 'Inicio', to: '/', end: true },
-  { label: 'Vista Alta I', to: '/vista-alta-i' },
-  { label: 'Vista Alta El Peral', to: '/vista-alta-el-peral' },
+  ...developments.map(({ project }, index) => ({
+    label: project.name, to: '/' + project.id, projectIndex: String(index + 1).padStart(2, '0'),
+  })),
 ];
 
 export function scrollToContactSection(): void {
-  if (typeof document === 'undefined' || typeof window === 'undefined') {
-    return;
-  }
-
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
   const target = document.getElementById('contacto');
-  if (!target) {
-    return;
-  }
+  if (!target) return;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+}
 
-  const prefersReducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches;
+function Arrow() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none">
+      <path d="M3 12h17m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
-  target.scrollIntoView({
-    behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    block: 'start',
-  });
+function Chevron() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" className="garu-nav-chevron">
+      <path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
 
-  if (target instanceof HTMLElement) {
-    target.focus({ preventScroll: true });
-  }
+type MenuState = 'desktop' | 'mobile' | null;
+
+function ProjectLinks({ onNavigate }: { readonly onNavigate: (event: ReactMouseEvent<HTMLAnchorElement>) => void }) {
+  return (
+    <ul className="garu-nav-projects">
+      {developments.map(({ project }) => (
+        <li key={project.id} className="garu-nav-project">
+          <NavLink to={'/' + project.id} onClick={onNavigate} className="garu-nav-project-link">
+
+            <span className="garu-nav-project-copy">
+              <span className="garu-nav-project-name">{project.name}</span>
+              <Arrow />
+            </span>
+          </NavLink>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuId = useId();
-  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const home = location.pathname === '/';
+  const [openMenu, setOpenMenu] = useState<MenuState>(null);
+  const [pastTop, setPastTop] = useState(() => typeof window !== 'undefined' && window.scrollY > 24);
+  const desktopOpen = openMenu === 'desktop';
+  const mobileOpen = openMenu === 'mobile';
+  const solid = !home || pastTop || openMenu !== null;
+  const desktopMenuId = useId();
+  const mobileMenuId = useId();
+  const desktopButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const sentinelRef = useRef<HTMLSpanElement>(null);
+  const focusDestinationRef = useRef(false);
 
-  // Cerrar menú móvil al cambiar de ruta o hash (RF-1.3)
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname, location.hash]);
-
-  // Cerrar menú móvil al presionar Escape o al pasar a ancho desktop (lg+)
-  useEffect(() => {
-    if (!menuOpen || typeof window === 'undefined') {
-      return;
+  // A non-sticky, one-pixel document sentinel changes state only once in either
+  // direction. No layout reads or scroll-driven renders on modern browsers.
+  useLayoutEffect(() => {
+    if (!home) return;
+    const sentinel = sentinelRef.current;
+    setPastTop(window.scrollY > 24);
+    if (!sentinel) return;
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry) setPastTop(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+      }, { threshold: 0 });
+      observer.observe(sentinel);
+      return () => observer.disconnect();
     }
+    const update = () => setPastTop(window.scrollY > 24);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [home]);
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
+  useEffect(() => {
+    setOpenMenu(null);
+    if (!focusDestinationRef.current) return;
+    focusDestinationRef.current = false;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('contenido-principal')?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.key]);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setOpenMenu(null);
+      (openMenu === 'desktop' ? desktopButtonRef : mobileButtonRef).current?.focus({ preventScroll: true });
+    };
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setOpenMenu(null);
     };
 
-    const mediaQuery = window.matchMedia('(min-width: 1024px)');
-    const handleViewportChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        setMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    mediaQuery.addEventListener('change', handleViewportChange);
-
+    document.addEventListener('keydown', close);
+    document.addEventListener('pointerdown', outside);
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      mediaQuery.removeEventListener('change', handleViewportChange);
+      document.removeEventListener('keydown', close);
+      document.removeEventListener('pointerdown', outside);
     };
-  }, [menuOpen]);
+  }, [openMenu]);
+
+  // When responsive navigation swaps, browsers can blur a hidden item to body
+  // before the media-query change event. Remember the last responsive focus
+  // region so keyboard users keep a visible navigation target after resizing.
+  useEffect(() => {
+    const breakpoint = window.matchMedia('(min-width: 1024px)');
+    let focusedRegion: MenuState = null;
+    const trackFocus = (event: FocusEvent) => {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest('.garu-nav-desktop')) focusedRegion = 'desktop';
+      else if (event.target.closest('.garu-nav-toggle, .garu-nav-panel-mobile')) focusedRegion = 'mobile';
+      else focusedRegion = null;
+    };
+    const trackPointer = (event: PointerEvent) => {
+      if (!(event.target instanceof Element) ||
+          !event.target.closest('.garu-nav-desktop, .garu-nav-toggle, .garu-nav-panel-mobile')) focusedRegion = null;
+    };
+    const viewportChange = (event: MediaQueryListEvent) => {
+      const outgoing = event.matches ? 'mobile' : 'desktop';
+      const active = document.activeElement;
+      const shouldRestore = focusedRegion === outgoing &&
+        (active === document.body || (active instanceof Node && headerRef.current?.contains(active)));
+      setOpenMenu(null);
+      if (shouldRestore) {
+        (event.matches ? desktopButtonRef : mobileButtonRef).current?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('focusin', trackFocus);
+    document.addEventListener('pointerdown', trackPointer);
+    breakpoint.addEventListener('change', viewportChange);
+    return () => {
+      document.removeEventListener('focusin', trackFocus);
+      document.removeEventListener('pointerdown', trackPointer);
+      breakpoint.removeEventListener('change', viewportChange);
+    };
+  }, []);
+  const handleLinkNavigation = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (openMenu !== null && event.detail === 0) {
+      focusDestinationRef.current = true;
+    }
+    setOpenMenu(null);
+  };
 
   const handleContactNavigation = () => {
-    setMenuOpen(false);
-
-    if (location.pathname === '/') {
-      if (location.hash !== '#contacto') {
-        navigate('/#contacto');
-      } else {
-        scrollToContactSection();
-      }
+    setOpenMenu(null);
+    if (home && location.hash === '#contacto') {
+      // Generic contact clears a contextual query in every environment.
+      if (location.search) navigate('/#contacto');
+      scrollToContactSection();
       return;
     }
-
     navigate('/#contacto');
   };
 
+  const projectActive = developments.some(({ project }) => location.pathname === '/' + project.id);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-cream">
-      <div className="mx-auto flex h-16 max-w-editorial items-center justify-between px-4 sm:px-6 lg:h-[76px] lg:px-10">
-        <Link
-          to="/"
-          aria-label="Ga/Ru Desarrollos — Inicio"
-          className="inline-flex min-h-[44px] items-center gap-3 text-ink transition-colors duration-150 ease-[var(--ease-editorial)] hover:text-green"
-        >
-          <span className="font-display text-[30px] leading-none tracking-[-0.025em] lg:text-[32px]">
-            g<span className="text-clay">/</span>r
-          </span>
-          <span className="hidden border-l border-line pl-3 font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-green sm:inline-block">
-            Ga/Ru Desarrollos
-          </span>
-        </Link>
-
-        {/* Navegación desktop */}
-        <nav
-          aria-label="Navegación principal"
-          className="hidden items-center gap-8 lg:flex"
-        >
-          {PRIMARY_NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                [
-                  'inline-flex min-h-[44px] items-center border-b py-1 font-sans text-[13px] transition-colors duration-150 ease-[var(--ease-editorial)]',
-                  isActive
-                    ? 'border-green font-semibold text-green'
-                    : 'border-transparent font-medium text-ink hover:text-green',
-                ].join(' ')
-              }
+    <>
+      {home && <span ref={sentinelRef} aria-hidden="true" className="garu-nav-sentinel" />}
+      <header
+        ref={headerRef}
+        data-navbar-home={home ? '' : undefined}
+        data-solid={solid ? '' : undefined}
+        data-compact={!home || pastTop ? '' : undefined}
+        className="garu-nav"
+        onBlur={(event) => {
+          if (openMenu && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
+        }}
+      >
+        <div className="garu-nav-bar">
+          <div className="garu-nav-inner">
+            <Link to="/" aria-label="Ga/Ru Desarrollos — Inicio" className="garu-nav-brand" onClick={handleLinkNavigation}>
+              <img src="/brand/garu-logo-dark.svg" alt="" width={258} height={44} className="garu-nav-logo-dark" decoding="async" />
+              <img src="/brand/garu-logo-light.svg" alt="" width={258} height={44} className="garu-nav-logo-light" decoding="async" />
+            </Link>
+            <nav aria-label="Navegación principal" className="garu-nav-desktop">
+              <NavLink to="/" end className="garu-nav-link" onClick={handleLinkNavigation}>Inicio</NavLink>
+              <div className="garu-nav-disclosure" onBlur={(event) => {
+                if (desktopOpen && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
+              }}>
+                <button
+                  ref={desktopButtonRef}
+                  type="button"
+                  aria-expanded={desktopOpen}
+                  aria-controls={desktopMenuId}
+                  data-active={projectActive ? '' : undefined}
+                  className="garu-nav-link garu-nav-developments"
+                  onClick={() => setOpenMenu(desktopOpen ? null : 'desktop')}
+                >Desarrollos <Chevron /></button>
+                <div id={desktopMenuId} hidden={!desktopOpen} className="garu-nav-panel garu-nav-panel-desktop" role="group" aria-label="Desarrollos vigentes">
+                  <div className="garu-nav-panel-inner"><ProjectLinks onNavigate={handleLinkNavigation} /></div>
+                </div>
+              </div>
+              <button type="button" onClick={handleContactNavigation} className="garu-nav-contact">Contacto</button>
+            </nav>
+            <button
+              ref={mobileButtonRef}
+              type="button"
+              onClick={() => setOpenMenu(mobileOpen ? null : 'mobile')}
+              aria-expanded={mobileOpen}
+              aria-controls={mobileMenuId}
+              aria-label={mobileOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+              className="garu-nav-toggle"
             >
-              {item.label}
-            </NavLink>
-          ))}
-          <button
-            type="button"
-            onClick={handleContactNavigation}
-            className="inline-flex min-h-[44px] cursor-pointer items-center border-b border-transparent py-1 font-sans text-[13px] font-medium text-ink transition-colors duration-150 ease-[var(--ease-editorial)] hover:text-green"
-          >
-            Contacto
-          </button>
-        </nav>
-
-        {/* Botón menú móvil (>= 44x44px) */}
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls={menuId}
-          aria-label={
-            menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
-          }
-          className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-none border border-line bg-paper text-ink transition-colors duration-150 ease-[var(--ease-editorial)] hover:border-ink lg:hidden"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          >
-            {menuOpen ? (
-              <>
-                <line x1="6" y1="6" x2="18" y2="18" />
-                <line x1="18" y1="6" x2="6" y2="18" />
-              </>
-            ) : (
-              <>
-                <line x1="4" y1="7" x2="20" y2="7" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="17" x2="20" y2="17" />
-              </>
-            )}
-          </svg>
-        </button>
-      </div>
-
-      {/* Panel móvil desplegable */}
-      {menuOpen ? (
-        <nav
-          id={menuId}
-          aria-label="Navegación móvil"
-          className="border-t border-line bg-paper lg:hidden"
-        >
-          <ul className="mx-auto flex max-w-editorial flex-col px-4 sm:px-6">
-            {PRIMARY_NAV_ITEMS.map((item) => (
-              <li key={item.to} className="border-b border-line">
-                <NavLink
-                  to={item.to}
-                  end={item.end}
-                  onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) =>
-                    [
-                      'flex min-h-[48px] w-full items-center py-3 font-sans text-[14px] transition-colors duration-150',
-                      isActive
-                        ? 'font-semibold text-green'
-                        : 'font-medium text-ink hover:text-green',
-                    ].join(' ')
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
-            <li>
-              <button
-                type="button"
-                onClick={handleContactNavigation}
-                className="flex min-h-[48px] w-full cursor-pointer items-center py-3 text-left font-sans text-[14px] font-medium text-ink transition-colors duration-150 hover:text-green"
-              >
-                Contacto
-              </button>
-            </li>
-          </ul>
-        </nav>
-      ) : null}
-    </header>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5">
+                {mobileOpen ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
+              </svg>
+            </button>
+          </div>
+          <nav id={mobileMenuId} hidden={!mobileOpen} aria-label="Navegación móvil" className="garu-nav-panel garu-nav-panel-mobile">
+            <div className="garu-nav-panel-inner">
+              <NavLink to="/" end onClick={handleLinkNavigation} className="garu-nav-mobile-home">Inicio</NavLink>
+              <div role="group" aria-label="Desarrollos vigentes" className="garu-nav-mobile-developments">
+                <p>Desarrollos</p>
+                <ProjectLinks onNavigate={handleLinkNavigation} />
+              </div>
+              <button type="button" onClick={handleContactNavigation} className="garu-nav-contact">Contacto <Arrow /></button>
+            </div>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }

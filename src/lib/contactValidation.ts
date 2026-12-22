@@ -69,7 +69,9 @@ export function validateContactForm(
     fieldErrors.telefono = `El teléfono debe incluir al menos ${CONTACT_LIMITS.telefonoMinDigits} dígitos.`;
   }
 
-  if (charLength(localidad) > CONTACT_LIMITS.localidadMax) {
+  if (!localidad) {
+    fieldErrors.localidad = 'Ingresá tu localidad.';
+  } else if (charLength(localidad) > CONTACT_LIMITS.localidadMax) {
     fieldErrors.localidad = `La localidad no puede superar los ${CONTACT_LIMITS.localidadMax} caracteres.`;
   }
 

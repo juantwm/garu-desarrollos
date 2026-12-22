@@ -139,6 +139,10 @@ function parseLot(raw: RawLot): LotParcel {
   };
 }
 
+const useLocalProjectNames = import.meta.env.DEV && typeof window !== 'undefined' &&
+  window.location.port === '5178' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
 function parseProject(raw: RawProject): ProjectData {
   if (raw.closingBand.ctaLabel !== 'Dejar una consulta') {
     throw new Error(`CTA de banda de cierre inválido: ${raw.closingBand.ctaLabel}`);
@@ -171,7 +175,7 @@ function parseProject(raw: RawProject): ProjectData {
     heroPhoto: parsePhoto(raw.heroPhoto),
     mapConfig: {
       viewBox: raw.mapConfig.viewBox,
-      ariaLabel: raw.mapConfig.ariaLabel,
+      ariaLabel: useLocalProjectNames && raw.id === 'vista-alta-i' ? 'Plano interactivo de parcelas de Vista Alta Villa Bastías' : raw.mapConfig.ariaLabel,
       backgroundPhoto: parsePhoto(raw.mapConfig.backgroundPhoto),
     },
     lots: parsedLots,
@@ -179,7 +183,7 @@ function parseProject(raw: RawProject): ProjectData {
     videos: raw.videos.map(parseVideo),
     closingBand: {
       eyebrow: raw.closingBand.eyebrow,
-      title: raw.closingBand.title,
+      title: useLocalProjectNames && raw.id === 'vista-alta-i' ? '¿Querés recibir más información sobre Vista Alta Villa Bastías?' : raw.closingBand.title,
       ctaLabel: 'Dejar una consulta',
     },
   };

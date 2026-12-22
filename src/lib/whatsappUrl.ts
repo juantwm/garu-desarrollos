@@ -55,3 +55,16 @@ export function buildFormErrorWhatsAppUrl(
 ): string {
   return buildWhatsAppUrl(config.phoneE164, config.templates.formErrorFallback);
 }
+
+/** Consulta contextual de una referencia del plano, sin afirmar disponibilidad. */
+export function buildContextWhatsAppUrl(
+  projectName?: string | null,
+  lotLabel?: string,
+): string {
+  if (!projectName) return buildFooterWhatsAppUrl();
+  const subject = lotLabel ? `por la parcela ${lotLabel} en ${projectName}` : `por el desarrollo ${projectName}`;
+  return buildWhatsAppUrl(
+    WHATSAPP_CONFIG.phoneE164,
+    `Hola, te hablo desde la página de Ga/Ru Desarrollos. Quisiera consultar ${subject} y conocer sus características y disponibilidad.`,
+  );
+}

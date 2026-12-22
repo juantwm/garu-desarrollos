@@ -118,7 +118,7 @@ Plan de ejecución atómico derivado de `specs/001-sitio-web-garu-mvp/spec.md` y
 - [x] **T-18 `[Paralelo — Dev B]` — Implementar validación cliente (`contactValidation.ts`) y cliente HTTP con timeout 12 s / offline (`contactClient.ts`) + tests unitarios**
   - **Cubre:** `RF-7.2`, `RF-7.3`, `RF-7.4`, `RF-8.3`, `RF-8.5`
   - **Archivos:** `src/lib/contactValidation.ts`, `src/lib/contactClient.ts`, `src/__tests__/unit/contactValidation.test.ts`
-  - **Hecho cuando:** la validación aplica `trim`, rechaza campos obligatorios vacíos/solo espacios, exige `nombre` (2–100), `telefono` (7–25, mínimo 7 dígitos, caracteres permitidos), `consulta` (10–1000), `consentimiento === true`, permite `localidad` (≤ 100) y `email` (formato válido ≤ 150) vacíos y preserva acentos/saltos/emojis; `contactClient.ts` detecta `navigator.onLine === false` y corta a los `12 000 ms` con `AbortController`; `npm test` pasa al 100% + `npx tsc --noEmit`.
+  - **Hecho cuando:** la validación aplica `trim`, rechaza campos obligatorios vacíos/solo espacios, exige `nombre` (2–100), `telefono` (7–25, mínimo 7 dígitos, caracteres permitidos), `consulta` (10–1000), `consentimiento === true`, exige `localidad` (1-100) y permite `email` (formato válido, máximo 150) vacío y preserva acentos/saltos/emojis; `contactClient.ts` detecta `navigator.onLine === false` y corta a los `12 000 ms` con `AbortController`; `npm test` pasa al 100% + `npx tsc --noEmit`.
 
 - [x] **T-19 `[Paralelo — Dev B]` — Implementar modal accesible de Aviso de Privacidad Ley 25.326 (`PrivacyModal`)**
   - **Cubre:** `RF-7.2`, `RF-9.4`, `RNF-3`
@@ -128,7 +128,7 @@ Plan de ejecución atómico derivado de `specs/001-sitio-web-garu-mvp/spec.md` y
 - [x] **T-20 `[Paralelo — Dev B]` — Implementar formulario editorial (`ContactForm`, `ContactSection`) + tests de componente**
   - **Cubre:** `RF-7.1`, `RF-7.2`, `RF-7.3`, `RF-7.4`, `RF-7.5`, `RF-8.3`, `RF-8.4`, `RF-8.5`, `RF-9.3`, `RF-9.4`, `RNF-3`, `RNF-6`
   - **Archivos:** `src/features/contact-form/ContactForm.tsx`, `src/features/contact-form/ContactSection.tsx`, `src/__tests__/components/ContactForm.test.tsx`
-  - **Hecho cuando:** el formulario usa inputs `bg-transparent border-b border-input-line rounded-none`, rotula explícitamente `Localidad (opcional)` y `E-mail (opcional)`, incluye resumen + enlace a `PrivacyModal`, campo honeypot oculto (`_hp`), bloqueo anti doble clic (`aria-busy="true"`), feedback `role="status"`/`aria-live="polite"` solo tras `2xx`, conservación de datos + botones **Reintentar** y **WhatsApp genérico** ante error/offline/timeout 12 s, aviso específico ante `429`, y `npm test` pasa todos los tests de `ContactForm.test.tsx` + `npx tsc --noEmit`.
+  - **Hecho cuando:** el formulario usa inputs `bg-transparent border-b border-input-line rounded-none`, rotula explícitamente `Localidad *` y `E-mail (opcional)`, incluye aceptación breve; el enlace a `PrivacyModal` permanece en el Footer, campo honeypot oculto (`_hp`), bloqueo anti doble clic (`aria-busy="true"`), feedback `role="status"`/`aria-live="polite"` solo tras `2xx`, conservación de datos + botones **Reintentar** y **WhatsApp genérico** ante error/offline/timeout 12 s, aviso específico ante `429`, y `npm test` pasa todos los tests de `ContactForm.test.tsx` + `npx tsc --noEmit`.
 
 - [x] **T-21 `[Paralelo — Dev B]` — Implementar tipos, validación y sanitización anti-fórmulas del Worker + tests unitarios**
   - **Cubre:** `RF-7.2`, `RF-7.3`, `RF-7.4`, `RF-9.2`, `RNF-4`
@@ -207,3 +207,8 @@ Plan de ejecución atómico derivado de `specs/001-sitio-web-garu-mvp/spec.md` y
   - **Cubre:** `RF-8.1`, `RF-8.4`, `RF-9.1`, `RF-10.2`, `RNF-2`, `RNF-4`
   - **Archivos:** `wrangler.toml`, `specs/001-sitio-web-garu-mvp/tasks.md`
   - **Hecho cuando:** están configurados en Cloudflare los Secrets reales (`GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`), `ALLOWED_ORIGIN` productivo y `RATE_LIMIT_KV`; la verificación de release confirma `0` activos `pending`, `isPlaceholderNumber === false`, `isFinalLegalText === true` y `0` rastros de prototipo; una prueba real desde el dominio productivo crea exactamente 1 fila en la hoja privada con estado `"Pendiente"` y un clic de WhatsApp crea `0` filas; y Lighthouse en producción alcanza `>= 85`.
+
+## Portada de Inicio
+
+- [x] **T-34 - Integrar el video de Ga/Ru en Inicio (RF-2.4)**
+  - Verificar en escritorio y celular el encuadre, el título, ambas acciones, la pausa y la imagen fija ante error o movimiento reducido.

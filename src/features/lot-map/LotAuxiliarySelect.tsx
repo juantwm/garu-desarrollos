@@ -7,6 +7,7 @@ export interface LotAuxiliarySelectProps {
   readonly selectedLotId: string | undefined;
   readonly onSelectLot: (lotId: string) => void;
   readonly className?: string;
+  readonly schematic?: boolean;
 }
 
 /**
@@ -19,6 +20,7 @@ export function LotAuxiliarySelect({
   selectedLotId,
   onSelectLot,
   className = '',
+  schematic = false,
 }: LotAuxiliarySelectProps) {
   const selectId = useId();
   const orderedLots = sortLotsAscending(lots);
@@ -36,18 +38,23 @@ export function LotAuxiliarySelect({
         htmlFor={selectId}
         className="mb-2 block font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-ink"
       >
-        Seleccionar parcela por listado
+        {schematic ? 'Parcela' : 'Seleccionar parcela por listado'}
       </label>
       <div className="relative">
         <select
           id={selectId}
           value={selectedLotId ?? ''}
           onChange={handleChange}
-          className="min-h-[44px] w-full cursor-pointer appearance-none rounded-none border border-line bg-paper py-2.5 pl-4 pr-11 font-sans text-[14px] text-ink transition-colors duration-150 ease-[var(--ease-editorial)] hover:border-input-line focus:border-green"
+          className={schematic
+            ? 'min-h-[44px] w-full cursor-pointer appearance-none rounded-none border border-muted bg-paper py-2.5 pl-4 pr-11 font-sans text-[16px] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green'
+            : 'min-h-[44px] w-full cursor-pointer appearance-none rounded-none border border-line bg-paper py-2.5 pl-4 pr-11 font-sans text-[14px] text-ink transition-colors duration-150 ease-[var(--ease-editorial)] hover:border-input-line focus:border-green'}
         >
+          {schematic && (
+            <option value="" disabled>Elegí una parcela</option>
+          )}
           {orderedLots.map((lot) => (
             <option key={lot.id} value={lot.id}>
-              {lot.label} — {getLotStatusLabel(lot.status)}
+              {schematic ? lot.label : `${lot.label} — ${getLotStatusLabel(lot.status)}`}
             </option>
           ))}
         </select>

@@ -223,6 +223,19 @@ describe('POST /api/contactos (integración Worker)', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it.each([undefined, '', '  ', null, 123])('rechaza localidad faltante o inválida (%j) sin escribir en Sheets', async (localidad) => {
+    const fetchMock = vi.fn<typeof fetch>();
+    const response = await handleContactRequest(
+      makePostRequest({ ...VALID_BODY, localidad }),
+      createEnv(createMemoryKv()),
+      { fetchImpl: fetchMock },
+    );
+    expect(response.status).toBe(400);
+    const data = await response.json() as { fieldErrors: Record<string, string> };
+    expect(data.fieldErrors.localidad).toBeDefined();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('rechaza orígenes CORS no autorizados con 403 y responde 204 a OPTIONS válido', async () => {
     const kv = createMemoryKv();
     const env = createEnv(kv);
@@ -292,5 +305,80 @@ describe('POST /api/contactos (integración Worker)', () => {
       createEnv(kv),
     );
     expect(res.status).toBe(400);
+  });
+
+  it('permite el origen del propio endpoint y rechaza terceros sin lista CORS', async () => {
+    const env = {...createEnv(createMemoryKv()), ALLOWED_ORIGIN: undefined};
+    const fetchMock = vi.fn<typeof fetch>();
+    const same = await handleContactRequest(makePostRequest({...VALID_BODY, _hp: 'bot'}, {Origin: 'https://garu.test'}), env, {fetchImpl: fetchMock});
+    expect(same.status).toBe(200);
+    expect(same.headers.get('Access-Control-Allow-Origin')).toBe('https://garu.test');
+    for (const origin of ['https://atacante.example', 'null', '']) {
+      const other = await handleContactRequest(makePostRequest(VALID_BODY, {Origin: origin}), env, {fetchImpl: fetchMock});
+      expect(other.status).toBe(403);
+      expect(other.headers.get('Access-Control-Allow-Origin')).toBeNull();
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('conserva el acceso sin Origin, sin relajar el limite de frecuencia', async () => {
+    const fetchMock = vi.fn<typeof fetch>();
+    const request = new Request('https://garu.test/api/contactos', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({...VALID_BODY, _hp: 'bot'}),
+    });
+    const response = await handleContactRequest(request, createEnv(createMemoryKv()), {fetchImpl: fetchMock});
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('cancela el stream cuando excede el limite real sin Content-Length', async () => {
+    const cancel = vi.fn();
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new Uint8Array(4096));
+        controller.enqueue(new Uint8Array(4097));
+      },
+      cancel,
+    });
+    const init: RequestInit & {duplex: 'half'} = {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: stream, duplex: 'half',
+    };
+    const fetchMock = vi.fn<typeof fetch>();
+    const res = await handleContactRequest(new Request('https://garu.test/api/contactos', init), createEnv(createMemoryKv()), {fetchImpl: fetchMock});
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({code: 'INVALID_REQUEST'});
+    expect(cancel).toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('devuelve 503 sin revelar detalles ni acceder a Sheets si falta KV o falla', async () => {
+    const fetchMock = vi.fn<typeof fetch>();
+    const missing = {...createEnv(createMemoryKv()), RATE_LIMIT_KV: undefined};
+    const readFail = createEnv({async get() {throw new Error('detalle sensible');}, async put() {}});
+    const writeFail = createEnv({async get() {return null;}, async put() {throw new Error('detalle sensible');}});
+    for (const env of [missing, readFail, writeFail]) {
+      const res = await handleContactRequest(makePostRequest(VALID_BODY), env, {fetchImpl: fetchMock});
+      expect(res.status).toBe(503);
+      const body = await res.text();
+      expect(JSON.parse(body)).toMatchObject({ok: false, code: 'INTERNAL_ERROR'});
+      expect(body).not.toContain('detalle sensible');
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('mantiene el fallback de desarrollo para loopback sin KV', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => {
+      return new Response(JSON.stringify({access_token: 'mock-access-token', expires_in: 3600, updates: {updatedRows: 1}}), {status: 200});
+    });
+    const env = {...createEnv(createMemoryKv()), RATE_LIMIT_KV: undefined};
+    const request = new Request('http://localhost:8788/api/contactos', {
+      method: 'POST', headers: {'Content-Type': 'application/json', Origin: 'http://localhost:8788', 'CF-Connecting-IP': '127.0.0.1'},
+      body: JSON.stringify(VALID_BODY),
+    });
+    const response = await handleContactRequest(request, env, {fetchImpl: fetchMock});
+    expect(response.status).toBe(201);
+    expect(fetchMock).toHaveBeenCalled();
   });
 });

@@ -92,7 +92,9 @@ export function validateWorkerPayload(raw: unknown): WorkerValidationResult {
     fieldErrors.telefono = `El teléfono debe incluir al menos ${LIMITS.telefonoMinDigits} dígitos.`;
   }
 
-  if (charLength(localidad) > LIMITS.localidadMax) {
+  if (!localidad) {
+    fieldErrors.localidad = 'Ingresá tu localidad.';
+  } else if (charLength(localidad) > LIMITS.localidadMax) {
     fieldErrors.localidad = `La localidad no puede superar los ${LIMITS.localidadMax} caracteres.`;
   }
 

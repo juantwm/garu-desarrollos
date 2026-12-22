@@ -1,5 +1,3 @@
-import type { MediaPhoto } from './project';
-
 export interface WhatsAppTemplates {
   readonly availableLot: string;
   readonly unavailableLotAlternative: string;
@@ -27,12 +25,6 @@ export interface PrivacyPolicyData {
   readonly sections: ReadonlyArray<PrivacyPolicySection>;
 }
 
-export interface ProcessStep {
-  readonly number: string;
-  readonly title: string;
-  readonly description: string;
-}
-
 export interface InstitutionalBlock {
   readonly title: string;
   readonly body: string;
@@ -50,7 +42,12 @@ export interface SiteCopyData {
     readonly subtitle: string;
     readonly primaryCta: string;
     readonly secondaryCta: string;
-    readonly heroPhoto: MediaPhoto;
+    readonly video: {
+      readonly landscape: { readonly src: string; readonly poster: string };
+      readonly portrait: { readonly src: string; readonly poster: string };
+      readonly pauseLabel: string;
+      readonly playLabel: string;
+    };
   };
   readonly institutional: {
     readonly eyebrow: string;
@@ -58,11 +55,6 @@ export interface SiteCopyData {
     readonly history: InstitutionalBlock;
     readonly mission: InstitutionalBlock;
     readonly vision: InstitutionalBlock;
-  };
-  readonly process: {
-    readonly eyebrow: string;
-    readonly title: string;
-    readonly steps: ReadonlyArray<ProcessStep>;
   };
   readonly notFound: {
     readonly eyebrow: string;

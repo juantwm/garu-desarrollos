@@ -4,7 +4,7 @@ export const PRIVACY_POLICY: PrivacyPolicyData = {
   version: 'v1.0-2026',
   isFinalLegalText: false,
   shortSummary:
-    'Autorizo a Ga/Ru Desarrollos S.A.S. a registrar y utilizar los datos ingresados únicamente para responder y dar seguimiento a esta consulta, conforme a la Ley 25.326.',
+    'Acepto el uso de mis datos para responder mi consulta.',
   linkLabel: 'Leer aviso de privacidad completo (Ley 25.326)',
   modalTitle: 'Aviso de privacidad y protección de datos personales',
   sections: [
@@ -24,8 +24,8 @@ export const PRIVACY_POLICY: PrivacyPolicyData = {
     {
       heading: '3. Datos obligatorios y opcionales',
       paragraphs: [
-        'Son obligatorios únicamente el nombre y apellido, el teléfono, el detalle de la consulta y la aceptación de este aviso, ya que resultan indispensables para poder contactarte.',
-        'Los campos de localidad y correo electrónico son opcionales: podés dejarlos vacíos sin que ello impida el envío de tu consulta.',
+        'Son obligatorios únicamente el nombre y apellido, el teléfono, la localidad, el detalle de la consulta y la aceptación de este aviso, para poder contactarte y brindar atención a tu consulta.',
+        'El correo electrónico es opcional: podés dejarlo vacío sin que ello impida el envío de tu consulta.',
       ],
     },
     {

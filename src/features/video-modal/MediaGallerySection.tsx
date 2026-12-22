@@ -17,6 +17,23 @@ export function MediaGallerySection({
 }: MediaGallerySectionProps) {
   const headingId = useId();
   const [activeVideo, setActiveVideo] = useState<ProjectVideo | null>(null);
+  const originalLocalPreview =
+    import.meta.env.DEV &&
+    typeof window !== 'undefined' &&
+    window.location.port === '5178' &&
+    ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+  const photosToShow = originalLocalPreview
+    ? galleryPhotos.filter((photo) => photo.status === 'ready' && Boolean(photo.src?.trim()))
+    : galleryPhotos;
+  const videosToShow = originalLocalPreview
+    ? videos.filter((video) => video.status === 'ready' && Boolean(video.driveFileId?.trim()))
+    : videos;
+
+  if (originalLocalPreview && !photosToShow.length && !videosToShow.length) return null;
+
+  const previewMediaLabel = photosToShow.length
+    ? (videosToShow.length ? 'Fotos y videos' : 'Fotografías')
+    : 'Recorridos en video';
 
   return (
     <section
@@ -25,23 +42,27 @@ export function MediaGallerySection({
     >
       <div className="mx-auto max-w-editorial px-4 sm:px-6 lg:px-10">
         <div className="border-b border-line pb-6">
-          <Eyebrow>Galería y recorridos</Eyebrow>
+          {!originalLocalPreview && <Eyebrow>Galería y recorridos</Eyebrow>}
           <h2
             id={headingId}
             className="mt-3 font-display text-[30px] leading-[1.05] tracking-[-0.025em] text-ink sm:text-[38px] lg:text-[44px]"
           >
-            Entorno y avance de obra
+            {originalLocalPreview ? 'Entorno del desarrollo' : 'Entorno y avance de obra'}
           </h2>
           <p className="mt-2 max-w-[58ch] font-sans text-[14px] text-ink">
-            Imágenes y recorridos audiovisuales de {projectName}. Los videos se
-            reproducen únicamente al abrirlos para mantener una navegación ágil.
+            {originalLocalPreview ? (
+              <>{previewMediaLabel} de {projectName}.{videosToShow.length > 0 && ' Los videos se reproducen al abrirlos.'}</>
+            ) : (
+              <>Imágenes y recorridos audiovisuales de {projectName}. Los videos se
+                reproducen únicamente al abrirlos para mantener una navegación ágil.</>
+            )}
           </p>
         </div>
 
         {/* Fotografías del desarrollo */}
-        {galleryPhotos.length > 0 ? (
+        {photosToShow.length > 0 ? (
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-            {galleryPhotos.map((photo) =>
+            {photosToShow.map((photo) =>
               photo.status === 'ready' && photo.src ? (
                 <figure
                   key={photo.id}
@@ -75,13 +96,13 @@ export function MediaGallerySection({
         ) : null}
 
         {/* Material audiovisual bajo demanda */}
-        {videos.length > 0 ? (
+        {videosToShow.length > 0 ? (
           <div className="mt-10">
             <h3 className="font-display text-[24px] leading-[1.12] tracking-[-0.02em] text-ink sm:text-[28px]">
               Material audiovisual
             </h3>
             <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-              {videos.map((video) => {
+              {videosToShow.map((video) => {
                 const isReady =
                   video.status === 'ready' && Boolean(video.driveFileId);
 

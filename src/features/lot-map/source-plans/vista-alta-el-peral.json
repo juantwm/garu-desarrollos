@@ -1,0 +1,897 @@
+{
+  "viewBox": "35 35 1500 800",
+  "parcels": [
+    {
+      "id": "peral-a-01",
+      "label": "Manzana A, lote 1",
+      "d": "M1371,296 L1477,318 1459,361 1345,360 Z",
+      "labelPoint": {
+        "x": 1409.4,
+        "y": 333.4
+      }
+    },
+    {
+      "id": "peral-a-02",
+      "label": "Manzana A, lote 2",
+      "d": "M1373,291 L1391,248 1497,271 1479,313 Z",
+      "labelPoint": {
+        "x": 1434.8,
+        "y": 280.7
+      }
+    },
+    {
+      "id": "peral-a-03",
+      "label": "Manzana A, lote 3",
+      "d": "M1413,196 L1517,217 1499,266 1393,244 Z",
+      "labelPoint": {
+        "x": 1455.6,
+        "y": 230.9
+      }
+    },
+    {
+      "id": "peral-a-04",
+      "label": "Manzana A, lote 4",
+      "d": "M1323,276 L1335,179 1408,195 1370,286 Z",
+      "labelPoint": {
+        "x": 1359.9,
+        "y": 230.6
+      }
+    },
+    {
+      "id": "peral-a-05",
+      "label": "Manzana A, lote 5",
+      "d": "M1288,169 L1331,178 1319,276 1276,267 Z",
+      "labelPoint": {
+        "x": 1303.5,
+        "y": 222.5
+      }
+    },
+    {
+      "id": "peral-a-06",
+      "label": "Manzana A, lote 6",
+      "d": "M1240,159 L1283,168 1271,266 1228,257 Z",
+      "labelPoint": {
+        "x": 1255.5,
+        "y": 212.5
+      }
+    },
+    {
+      "id": "peral-a-07",
+      "label": "Manzana A, lote 7",
+      "d": "M1180,247 L1185,202 1192,149 1235,158 1230,205 1223,256 Z",
+      "labelPoint": {
+        "x": 1207.6,
+        "y": 202.5
+      }
+    },
+    {
+      "id": "peral-a-08",
+      "label": "Manzana A, lote 8",
+      "d": "M1144,139 L1187,148 1176,246 1132,237 Z",
+      "labelPoint": {
+        "x": 1159.7,
+        "y": 192.7
+      }
+    },
+    {
+      "id": "peral-a-09",
+      "label": "Manzana A, lote 9",
+      "d": "M1096,129 L1140,138 1128,236 1085,227 Z",
+      "labelPoint": {
+        "x": 1112.3,
+        "y": 182.3
+      }
+    },
+    {
+      "id": "peral-a-10",
+      "label": "Manzana A, lote 10",
+      "d": "M1046,119 L1092,128 1080,226 1034,216 Z",
+      "labelPoint": {
+        "x": 1063.0,
+        "y": 172.3
+      }
+    },
+    {
+      "id": "peral-a-11",
+      "label": "Manzana A, lote 11",
+      "d": "M983,205 L995,108 1041,118 1030,215 Z",
+      "labelPoint": {
+        "x": 1012.2,
+        "y": 161.7
+      }
+    },
+    {
+      "id": "peral-a-12",
+      "label": "Manzana A, lote 12",
+      "d": "M944,98 L991,107 979,205 933,195 Z",
+      "labelPoint": {
+        "x": 961.8,
+        "y": 151.1
+      }
+    },
+    {
+      "id": "peral-a-13",
+      "label": "Manzana A, lote 13",
+      "d": "M894,87 L940,97 928,194 882,184 Z",
+      "labelPoint": {
+        "x": 911.0,
+        "y": 140.5
+      }
+    },
+    {
+      "id": "peral-a-14",
+      "label": "Manzana A, lote 14",
+      "d": "M831,174 L844,77 890,86 878,183 Z",
+      "labelPoint": {
+        "x": 860.7,
+        "y": 130.2
+      }
+    },
+    {
+      "id": "peral-a-15",
+      "label": "Manzana A, lote 15",
+      "d": "M787,75 L839,78 827,173 783,172 Z",
+      "labelPoint": {
+        "x": 809.0,
+        "y": 123.1
+      }
+    },
+    {
+      "id": "peral-a-16",
+      "label": "Manzana A, lote 16",
+      "d": "M735,73 L783,75 779,172 731,171 Z",
+      "labelPoint": {
+        "x": 757.0,
+        "y": 122.7
+      }
+    },
+    {
+      "id": "peral-a-17",
+      "label": "Manzana A, lote 17",
+      "d": "M682,72 L730,73 726,171 679,170 Z",
+      "labelPoint": {
+        "x": 704.3,
+        "y": 121.3
+      }
+    },
+    {
+      "id": "peral-a-18",
+      "label": "Manzana A, lote 18",
+      "d": "M630,71 L678,72 674,170 626,169 Z",
+      "labelPoint": {
+        "x": 652.0,
+        "y": 120.5
+      }
+    },
+    {
+      "id": "peral-a-19",
+      "label": "Manzana A, lote 19",
+      "d": "M578,70 L626,71 622,169 574,168 Z",
+      "labelPoint": {
+        "x": 600.0,
+        "y": 119.5
+      }
+    },
+    {
+      "id": "peral-a-20",
+      "label": "Manzana A, lote 20",
+      "d": "M526,69 L573,70 570,167 522,166 Z",
+      "labelPoint": {
+        "x": 547.7,
+        "y": 118.2
+      }
+    },
+    {
+      "id": "peral-a-21",
+      "label": "Manzana A, lote 21",
+      "d": "M473,67 L521,69 517,166 469,165 Z",
+      "labelPoint": {
+        "x": 495.0,
+        "y": 116.7
+      }
+    },
+    {
+      "id": "peral-a-22",
+      "label": "Manzana A, lote 22",
+      "d": "M421,66 L469,67 465,165 417,164 Z",
+      "labelPoint": {
+        "x": 443.0,
+        "y": 115.5
+      }
+    },
+    {
+      "id": "peral-a-23",
+      "label": "Manzana A, lote 23",
+      "d": "M368,65 L417,66 413,164 365,163 Z",
+      "labelPoint": {
+        "x": 390.8,
+        "y": 114.3
+      }
+    },
+    {
+      "id": "peral-a-24",
+      "label": "Manzana A, lote 24",
+      "d": "M312,161 L316,64 364,65 360,163 Z",
+      "labelPoint": {
+        "x": 338.0,
+        "y": 113.3
+      }
+    },
+    {
+      "id": "peral-a-25",
+      "label": "Manzana A, lote 25",
+      "d": "M264,63 L312,64 308,161 260,160 Z",
+      "labelPoint": {
+        "x": 286.0,
+        "y": 112.0
+      }
+    },
+    {
+      "id": "peral-b-01",
+      "label": "Manzana B, lote 1",
+      "d": "M1306,453 L1420,454 1396,511 1283,509 Z",
+      "labelPoint": {
+        "x": 1351.4,
+        "y": 481.7
+      }
+    },
+    {
+      "id": "peral-b-02",
+      "label": "Manzana B, lote 2",
+      "d": "M1257,570 L1281,513 1395,515 1372,571 Z",
+      "labelPoint": {
+        "x": 1326.1,
+        "y": 542.3
+      }
+    },
+    {
+      "id": "peral-b-03",
+      "label": "Manzana B, lote 3",
+      "d": "M1256,574 L1370,576 1352,619 1347,623 1228,640 Z",
+      "labelPoint": {
+        "x": 1297.7,
+        "y": 603.3
+      }
+    },
+    {
+      "id": "peral-b-04",
+      "label": "Manzana B, lote 4",
+      "d": "M1204,545 L1266,536 1222,641 1201,644 Z",
+      "labelPoint": {
+        "x": 1225.2,
+        "y": 583.1
+      }
+    },
+    {
+      "id": "peral-b-05",
+      "label": "Manzana B, lote 5",
+      "d": "M1157,551 L1200,545 1196,645 1153,651 Z",
+      "labelPoint": {
+        "x": 1176.5,
+        "y": 598.0
+      }
+    },
+    {
+      "id": "peral-b-06",
+      "label": "Manzana B, lote 6",
+      "d": "M1105,658 L1107,601 1109,558 1152,552 1151,601 1149,651 Z",
+      "labelPoint": {
+        "x": 1128.8,
+        "y": 604.9
+      }
+    },
+    {
+      "id": "peral-b-07",
+      "label": "Manzana B, lote 7",
+      "d": "M1061,565 L1105,559 1101,658 1058,665 Z",
+      "labelPoint": {
+        "x": 1081.2,
+        "y": 611.6
+      }
+    },
+    {
+      "id": "peral-b-08",
+      "label": "Manzana B, lote 8",
+      "d": "M1013,572 L1057,566 1053,665 1009,672 Z",
+      "labelPoint": {
+        "x": 1033.0,
+        "y": 618.7
+      }
+    },
+    {
+      "id": "peral-b-09",
+      "label": "Manzana B, lote 9",
+      "d": "M964,579 L1008,573 1005,672 961,679 Z",
+      "labelPoint": {
+        "x": 984.5,
+        "y": 625.7
+      }
+    },
+    {
+      "id": "peral-b-10",
+      "label": "Manzana B, lote 10",
+      "d": "M916,586 L960,580 956,679 912,686 Z",
+      "labelPoint": {
+        "x": 936.0,
+        "y": 632.7
+      }
+    },
+    {
+      "id": "peral-b-11",
+      "label": "Manzana B, lote 11",
+      "d": "M868,593 L912,587 908,686 864,693 Z",
+      "labelPoint": {
+        "x": 888.0,
+        "y": 639.7
+      }
+    },
+    {
+      "id": "peral-b-12",
+      "label": "Manzana B, lote 12",
+      "d": "M820,600 L863,594 860,693 816,699 Z",
+      "labelPoint": {
+        "x": 839.7,
+        "y": 646.7
+      }
+    },
+    {
+      "id": "peral-b-13",
+      "label": "Manzana B, lote 13",
+      "d": "M771,607 L815,601 811,700 767,707 Z",
+      "labelPoint": {
+        "x": 791.0,
+        "y": 653.7
+      }
+    },
+    {
+      "id": "peral-b-14",
+      "label": "Manzana B, lote 14",
+      "d": "M723,614 L767,608 763,707 719,713 Z",
+      "labelPoint": {
+        "x": 743.0,
+        "y": 660.5
+      }
+    },
+    {
+      "id": "peral-b-15",
+      "label": "Manzana B, lote 15",
+      "d": "M675,621 L718,615 715,714 671,720 Z",
+      "labelPoint": {
+        "x": 694.7,
+        "y": 667.7
+      }
+    },
+    {
+      "id": "peral-b-16",
+      "label": "Manzana B, lote 16",
+      "d": "M622,727 L624,674 626,628 670,622 668,680 666,721 Z",
+      "labelPoint": {
+        "x": 646.1,
+        "y": 674.5
+      }
+    },
+    {
+      "id": "peral-b-17",
+      "label": "Manzana B, lote 17",
+      "d": "M578,635 L622,628 618,728 574,734 Z",
+      "labelPoint": {
+        "x": 598.0,
+        "y": 681.3
+      }
+    },
+    {
+      "id": "peral-b-18",
+      "label": "Manzana B, lote 18",
+      "d": "M530,642 L573,636 570,735 526,741 Z",
+      "labelPoint": {
+        "x": 549.7,
+        "y": 688.7
+      }
+    },
+    {
+      "id": "peral-b-19",
+      "label": "Manzana B, lote 19",
+      "d": "M481,649 L525,642 521,742 477,748 Z",
+      "labelPoint": {
+        "x": 501.0,
+        "y": 695.3
+      }
+    },
+    {
+      "id": "peral-b-20",
+      "label": "Manzana B, lote 20",
+      "d": "M433,656 L477,649 473,749 429,755 Z",
+      "labelPoint": {
+        "x": 453.0,
+        "y": 702.3
+      }
+    },
+    {
+      "id": "peral-b-21",
+      "label": "Manzana B, lote 21",
+      "d": "M386,662 L429,656 425,756 381,762 Z",
+      "labelPoint": {
+        "x": 405.2,
+        "y": 709.2
+      }
+    },
+    {
+      "id": "peral-b-22",
+      "label": "Manzana B, lote 22",
+      "d": "M336,670 L380,663 376,763 332,769 Z",
+      "labelPoint": {
+        "x": 356.0,
+        "y": 716.3
+      }
+    },
+    {
+      "id": "peral-b-23",
+      "label": "Manzana B, lote 23",
+      "d": "M288,677 L332,670 328,770 284,776 Z",
+      "labelPoint": {
+        "x": 308.0,
+        "y": 723.3
+      }
+    },
+    {
+      "id": "peral-b-24",
+      "label": "Manzana B, lote 24",
+      "d": "M241,683 L284,677 280,777 236,783 Z",
+      "labelPoint": {
+        "x": 260.2,
+        "y": 730.2
+      }
+    },
+    {
+      "id": "peral-c-01",
+      "label": "Manzana C, lote 1",
+      "d": "M1164,394 L1192,327 1270,343 1242,410 Z",
+      "labelPoint": {
+        "x": 1217.0,
+        "y": 368.5
+      }
+    },
+    {
+      "id": "peral-c-02",
+      "label": "Manzana C, lote 2",
+      "d": "M1163,398 L1240,414 1218,466 1129,479 Z",
+      "labelPoint": {
+        "x": 1184.5,
+        "y": 439.2
+      }
+    },
+    {
+      "id": "peral-c-03",
+      "label": "Manzana C, lote 3",
+      "d": "M1043,491 L1072,421 1089,411 1147,423 1123,480 Z",
+      "labelPoint": {
+        "x": 1095.5,
+        "y": 451.1
+      }
+    },
+    {
+      "id": "peral-c-04",
+      "label": "Manzana C, lote 4",
+      "d": "M1023,397 L1060,405 1068,419 1037,492 980,500 Z",
+      "labelPoint": {
+        "x": 1026.7,
+        "y": 449.7
+      }
+    },
+    {
+      "id": "peral-c-05",
+      "label": "Manzana C, lote 5",
+      "d": "M927,508 L977,388 1018,396 1007,423 975,500 Z",
+      "labelPoint": {
+        "x": 973.7,
+        "y": 448.1
+      }
+    },
+    {
+      "id": "peral-c-06",
+      "label": "Manzana C, lote 6",
+      "d": "M979,383 L1018,290 1072,301 1033,394 Z",
+      "labelPoint": {
+        "x": 1025.5,
+        "y": 342.0
+      }
+    },
+    {
+      "id": "peral-c-07",
+      "label": "Manzana C, lote 7",
+      "d": "M1076,302 L1130,313 1091,406 1039,396 Z",
+      "labelPoint": {
+        "x": 1084.1,
+        "y": 353.9
+      }
+    },
+    {
+      "id": "peral-c-08",
+      "label": "Manzana C, lote 8",
+      "d": "M1135,314 L1188,325 1149,419 1096,408 Z",
+      "labelPoint": {
+        "x": 1142.0,
+        "y": 366.5
+      }
+    },
+    {
+      "id": "peral-d-01",
+      "label": "Manzana D, lote 1",
+      "d": "M523,242 L617,244 615,290 522,288 Z",
+      "labelPoint": {
+        "x": 569.3,
+        "y": 266.0
+      }
+    },
+    {
+      "id": "peral-d-02",
+      "label": "Manzana D, lote 2",
+      "d": "M621,244 L714,246 712,292 619,290 Z",
+      "labelPoint": {
+        "x": 666.5,
+        "y": 268.0
+      }
+    },
+    {
+      "id": "peral-d-03",
+      "label": "Manzana D, lote 3",
+      "d": "M619,294 L712,296 710,343 617,340 Z",
+      "labelPoint": {
+        "x": 664.7,
+        "y": 318.3
+      }
+    },
+    {
+      "id": "peral-d-04",
+      "label": "Manzana D, lote 4",
+      "d": "M617,345 L710,347 708,393 630,391 616,377 Z",
+      "labelPoint": {
+        "x": 663.7,
+        "y": 368.5
+      }
+    },
+    {
+      "id": "peral-d-05",
+      "label": "Manzana D, lote 5",
+      "d": "M615,408 L630,396 708,397 706,443 613,441 Z",
+      "labelPoint": {
+        "x": 661.7,
+        "y": 419.6
+      }
+    },
+    {
+      "id": "peral-d-06",
+      "label": "Manzana D, lote 6",
+      "d": "M613,446 L706,448 705,494 611,491 Z",
+      "labelPoint": {
+        "x": 658.9,
+        "y": 469.8
+      }
+    },
+    {
+      "id": "peral-d-07",
+      "label": "Manzana D, lote 7",
+      "d": "M611,496 L704,498 703,540 609,554 Z",
+      "labelPoint": {
+        "x": 654.3,
+        "y": 522.2
+      }
+    },
+    {
+      "id": "peral-d-08",
+      "label": "Manzana D, lote 8",
+      "d": "M514,494 L607,496 605,554 511,568 Z",
+      "labelPoint": {
+        "x": 557.4,
+        "y": 528.1
+      }
+    },
+    {
+      "id": "peral-d-09",
+      "label": "Manzana D, lote 9",
+      "d": "M516,443 L609,445 607,492 514,489 Z",
+      "labelPoint": {
+        "x": 561.7,
+        "y": 467.3
+      }
+    },
+    {
+      "id": "peral-d-10",
+      "label": "Manzana D, lote 10",
+      "d": "M517,393 L599,395 610,408 609,441 516,439 Z",
+      "labelPoint": {
+        "x": 562.3,
+        "y": 417.4
+      }
+    },
+    {
+      "id": "peral-d-11",
+      "label": "Manzana D, lote 11",
+      "d": "M519,343 L613,345 612,377 599,391 518,389 Z",
+      "labelPoint": {
+        "x": 564.6,
+        "y": 366.7
+      }
+    },
+    {
+      "id": "peral-d-12",
+      "label": "Manzana D, lote 12",
+      "d": "M521,292 L615,294 613,340 520,338 Z",
+      "labelPoint": {
+        "x": 567.3,
+        "y": 316.0
+      }
+    },
+    {
+      "id": "peral-e-01",
+      "label": "Manzana E, lote 1",
+      "d": "M257,236 L350,238 349,284 255,282 Z",
+      "labelPoint": {
+        "x": 302.7,
+        "y": 260.0
+      }
+    },
+    {
+      "id": "peral-e-02",
+      "label": "Manzana E, lote 2",
+      "d": "M355,238 L448,240 446,286 353,284 Z",
+      "labelPoint": {
+        "x": 400.5,
+        "y": 262.0
+      }
+    },
+    {
+      "id": "peral-e-03",
+      "label": "Manzana E, lote 3",
+      "d": "M353,288 L446,291 444,337 351,334 Z",
+      "labelPoint": {
+        "x": 398.5,
+        "y": 312.5
+      }
+    },
+    {
+      "id": "peral-e-04",
+      "label": "Manzana E, lote 4",
+      "d": "M351,339 L444,341 442,387 363,385 350,372 Z",
+      "labelPoint": {
+        "x": 397.6,
+        "y": 362.5
+      }
+    },
+    {
+      "id": "peral-e-05",
+      "label": "Manzana E, lote 5",
+      "d": "M348,403 L363,389 442,391 440,437 347,435 Z",
+      "labelPoint": {
+        "x": 395.3,
+        "y": 413.4
+      }
+    },
+    {
+      "id": "peral-e-06",
+      "label": "Manzana E, lote 6",
+      "d": "M347,439 L440,442 438,488 345,486 Z",
+      "labelPoint": {
+        "x": 392.3,
+        "y": 463.7
+      }
+    },
+    {
+      "id": "peral-e-07",
+      "label": "Manzana E, lote 7",
+      "d": "M345,490 L438,492 436,538 343,536 Z",
+      "labelPoint": {
+        "x": 390.5,
+        "y": 514.0
+      }
+    },
+    {
+      "id": "peral-e-08",
+      "label": "Manzana E, lote 8",
+      "d": "M329,540 L436,542 435,579 327,595 Z",
+      "labelPoint": {
+        "x": 378.2,
+        "y": 564.2
+      }
+    },
+    {
+      "id": "peral-e-09",
+      "label": "Manzana E, lote 9",
+      "d": "M245,538 L325,540 323,595 243,607 Z",
+      "labelPoint": {
+        "x": 282.5,
+        "y": 570.1
+      }
+    },
+    {
+      "id": "peral-e-10",
+      "label": "Manzana E, lote 10",
+      "d": "M247,488 L341,490 339,536 246,534 Z",
+      "labelPoint": {
+        "x": 293.3,
+        "y": 512.0
+      }
+    },
+    {
+      "id": "peral-e-11",
+      "label": "Manzana E, lote 11",
+      "d": "M249,437 L343,440 340,486 248,483 Z",
+      "labelPoint": {
+        "x": 295.0,
+        "y": 461.4
+      }
+    },
+    {
+      "id": "peral-e-12",
+      "label": "Manzana E, lote 12",
+      "d": "M249,433 L251,387 332,389 344,402 343,435 Z",
+      "labelPoint": {
+        "x": 296.0,
+        "y": 411.4
+      }
+    },
+    {
+      "id": "peral-e-13",
+      "label": "Manzana E, lote 13",
+      "d": "M251,382 L254,336 347,339 345,371 332,384 Z",
+      "labelPoint": {
+        "x": 298.1,
+        "y": 359.9
+      }
+    },
+    {
+      "id": "peral-e-14",
+      "label": "Manzana E, lote 14",
+      "d": "M255,286 L348,288 347,334 253,332 Z",
+      "labelPoint": {
+        "x": 300.7,
+        "y": 310.0
+      }
+    },
+    {
+      "id": "peral-f-01",
+      "label": "Manzana F, lote 1",
+      "d": "M83,59 L188,61 187,106 80,104 Z",
+      "labelPoint": {
+        "x": 134.5,
+        "y": 82.6
+      }
+    },
+    {
+      "id": "peral-f-02",
+      "label": "Manzana F, lote 2",
+      "d": "M80,108 L187,111 185,156 78,154 Z",
+      "labelPoint": {
+        "x": 132.3,
+        "y": 132.2
+      }
+    },
+    {
+      "id": "peral-f-03",
+      "label": "Manzana F, lote 3",
+      "d": "M78,158 L185,161 183,206 76,203 Z",
+      "labelPoint": {
+        "x": 130.5,
+        "y": 182.0
+      }
+    },
+    {
+      "id": "peral-f-04",
+      "label": "Manzana F, lote 4",
+      "d": "M76,208 L183,210 181,256 74,253 Z",
+      "labelPoint": {
+        "x": 128.7,
+        "y": 231.8
+      }
+    },
+    {
+      "id": "peral-f-05",
+      "label": "Manzana F, lote 5",
+      "d": "M74,258 L181,260 179,305 72,303 Z",
+      "labelPoint": {
+        "x": 126.5,
+        "y": 281.5
+      }
+    },
+    {
+      "id": "peral-f-06",
+      "label": "Manzana F, lote 6",
+      "d": "M72,308 L179,310 177,355 70,353 Z",
+      "labelPoint": {
+        "x": 124.5,
+        "y": 331.5
+      }
+    },
+    {
+      "id": "peral-f-07",
+      "label": "Manzana F, lote 7",
+      "d": "M68,402 L70,357 177,360 175,405 Z",
+      "labelPoint": {
+        "x": 122.5,
+        "y": 381.0
+      }
+    },
+    {
+      "id": "peral-f-08",
+      "label": "Manzana F, lote 8",
+      "d": "M68,407 L175,409 173,455 67,452 Z",
+      "labelPoint": {
+        "x": 121.0,
+        "y": 430.7
+      }
+    },
+    {
+      "id": "peral-f-09",
+      "label": "Manzana F, lote 9",
+      "d": "M66,457 L173,459 171,505 65,502 Z",
+      "labelPoint": {
+        "x": 119.0,
+        "y": 480.7
+      }
+    },
+    {
+      "id": "peral-f-10",
+      "label": "Manzana F, lote 10",
+      "d": "M65,506 L171,509 169,554 63,552 Z",
+      "labelPoint": {
+        "x": 116.8,
+        "y": 530.2
+      }
+    },
+    {
+      "id": "peral-f-11",
+      "label": "Manzana F, lote 11",
+      "d": "M63,556 L169,559 167,602 61,600 Z",
+      "labelPoint": {
+        "x": 114.8,
+        "y": 579.2
+      }
+    },
+    {
+      "id": "peral-f-12",
+      "label": "Manzana F, lote 12",
+      "d": "M61,604 L167,607 165,650 59,648 Z",
+      "labelPoint": {
+        "x": 112.8,
+        "y": 627.2
+      }
+    },
+    {
+      "id": "peral-f-13",
+      "label": "Manzana F, lote 13",
+      "d": "M59,652 L165,655 164,698 57,696 Z",
+      "labelPoint": {
+        "x": 111.0,
+        "y": 675.3
+      }
+    },
+    {
+      "id": "peral-f-14",
+      "label": "Manzana F, lote 14",
+      "d": "M57,700 L163,702 162,746 55,743 Z",
+      "labelPoint": {
+        "x": 109.4,
+        "y": 722.8
+      }
+    },
+    {
+      "id": "peral-f-15",
+      "label": "Manzana F, lote 15",
+      "d": "M55,748 L162,750 160,794 53,809 Z",
+      "labelPoint": {
+        "x": 104.6,
+        "y": 775.4
+      }
+    }
+  ],
+  "linework": [
+    {
+      "d": "M79,55 L838,72 1521,214 1355,626 49,812 Z",
+      "kind": "boundary"
+    },
+    {
+      "d": "M790,248 L820,248 991,284 896,513 779,529 Z",
+      "kind": "boundary"
+    }
+  ]
+}

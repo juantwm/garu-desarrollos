@@ -16,7 +16,7 @@ Sitio web comercial e interactivo para **Ga/Ru Desarrollos S.A.S.** (Tupungato, 
 
 El sitio cuenta con 3 vistas principales (100% *responsive*, desde 360px hasta escritorio):
 
-1. **Inicio (`/`):** Hero institucional, presentación de Ga/Ru (Historia, Misión, Visión), tarjetas de desarrollos, pasos del proceso de adquisición y formulario de contacto independiente *(ubicación única del formulario; las vistas de proyecto enlazan a esta sección desde navegación y banda de cierre)*.
+1. **Inicio (`/`):** Hero institucional con video local de Ga/Ru y alternativa fija, presentación de Ga/Ru (Historia, Misión, Visión), tarjetas de desarrollos, pasos del proceso de adquisición y formulario de contacto independiente *(ubicación única del formulario; las vistas de proyecto enlazan a esta sección desde navegación y banda de cierre)*.
 
 2. **Vista Alta I (`/vista-alta-i`):** Ficha del desarrollo en Villa Bastías, plano aéreo interactivo y galería/videos de avance de obra.
 
@@ -71,7 +71,7 @@ El frontend **nunca** incluye credenciales de Google. Toda escritura pasa por el
 | `nombre` | `string` | Sí | Nombre y apellido del interesado. | 
 | `telefono` | `string` | Sí | Teléfono de contacto. | 
 | `consulta` | `string` | Sí | Mensaje del campo *"¿En qué podemos ayudarte?"*. | 
-| `localidad` | `string` | Opcional | Ciudad/localidad del interesado (máx. 100 caracteres). | 
+| `localidad` | `string` | Sí | Ciudad/localidad del interesado (1–100 caracteres tras recortar espacios). | 
 | `email` | `string` | Opcional | Correo electrónico del interesado. | 
 | `consentimiento` | `boolean` | Sí | Aceptación de política de privacidad (Ley 25.326). | 
 | `_hp` | `string` | Opcional | Campo *honeypot* oculto (debe llegar vacío). | 
@@ -86,7 +86,7 @@ Se separan las columnas escritas por el Worker de las columnas de seguimiento ma
 | `fechaAlta` | Servidor | Timestamp ISO generado en el servidor. | 
 | `nombre` | Formulario | Texto sanitizado. | 
 | `telefono` | Formulario | Texto sanitizado. | 
-| `localidad` | Formulario | Texto sanitizado (o vacío). | 
+| `localidad` | Formulario | Texto sanitizado obligatorio. | 
 | `emailOpcional` | Formulario | Texto sanitizado (o vacío). | 
 | `consulta` | Formulario | Texto sanitizado. | 
 | `consentimiento` | Formulario | `true` + versión del aviso legal. | 
@@ -130,7 +130,7 @@ ALLOWED_ORIGIN=https://tudominio.com
 
 * \[ \] El formulario impide el envío si faltan `nombre`, `telefono`, `consulta` o la casilla de privacidad (Ley 25.326).
 
-* \[ \] Los campos `localidad` y `email` permiten enviar el formulario estando vacíos.
+* \[ \] El campo `localidad` es obligatorio; `email` permite enviar el formulario vacío.
 
 * \[ \] Un envío válido crea exactamente **una** fila nueva en Google Sheets con `idConsulta`, `fechaAlta` y `estadoSeguimiento = "Pendiente"`.
 
