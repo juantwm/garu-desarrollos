@@ -1,0 +1,107 @@
+/* Horizonte editorial: one finite entrance for the approved Home hero. */
+[data-home-horizon] .home-horizon-eyebrow > span:first-child {
+  animation: garu-horizon-rule 360ms var(--ease-editorial) backwards;
+}
+[data-home-horizon] .home-horizon-eyebrow > span:last-child {
+  animation: garu-horizon-arrive 350ms 100ms var(--ease-editorial) backwards;
+}
+[data-home-horizon] h1 {
+  animation: garu-horizon-title 600ms 90ms var(--ease-editorial) backwards;
+}
+[data-home-horizon] .home-horizon-subtitle {
+  animation: garu-horizon-arrive 330ms 310ms var(--ease-editorial) backwards;
+}
+[data-home-horizon] .home-horizon-cta {
+  animation: garu-horizon-arrive 280ms 420ms var(--ease-editorial) backwards;
+}
+[data-home-horizon] .home-horizon-cta svg {
+  animation: garu-horizon-point 380ms 400ms var(--ease-editorial) backwards;
+}
+
+@keyframes garu-horizon-rule {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+@keyframes garu-horizon-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes garu-horizon-title {
+  from { clip-path: inset(100% -4px -18px -4px); transform: translateY(12px); opacity: .88; }
+  to { clip-path: inset(-8px -4px -18px -4px); transform: none; opacity: 1; }
+}
+@keyframes garu-horizon-point {
+  from { transform: translateY(-4px); }
+  to { transform: none; }
+}
+
+/* A single 1px visual cue for the transition beyond the Home hero. */
+[data-home-horizon-nav] {
+  transition: border-color 220ms var(--ease-editorial);
+}
+[data-home-horizon-nav]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--color-clay);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: .9;
+  transition: transform 220ms var(--ease-editorial);
+}
+[data-home-horizon-nav][data-home-horizon-past] {
+  border-bottom-color: #aeb9a8;
+}
+[data-home-horizon-nav][data-home-horizon-past]::after {
+  transform: scaleX(1);
+}
+
+/* Interaction never waits for an entrance. */
+[data-home-horizon]:is(:focus-within, [data-home-horizon-settled]) .home-horizon-eyebrow > span,
+[data-home-horizon]:is(:focus-within, [data-home-horizon-settled]) h1,
+[data-home-horizon]:is(:focus-within, [data-home-horizon-settled]) .home-horizon-subtitle,
+[data-home-horizon]:is(:focus-within, [data-home-horizon-settled]) .home-horizon-cta,
+[data-home-horizon]:is(:focus-within, [data-home-horizon-settled]) .home-horizon-cta svg {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-home-horizon] .home-horizon-eyebrow > span,
+  [data-home-horizon] h1,
+  [data-home-horizon] .home-horizon-subtitle,
+  [data-home-horizon] .home-horizon-cta,
+  [data-home-horizon] .home-horizon-cta svg {
+    animation: none !important;
+  }
+  [data-home-horizon-nav],
+  [data-home-horizon-nav]::after {
+    transition: none !important;
+  }
+}
+
+/* Home-only composition: preserve the video framing and reserve the original height.
+   A neutral scrim is limited to the reading area, not the panorama. */
+[data-home-horizon] .home-hero-shade {
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 62%) 9rem, rgb(0 0 0 / 67%));
+}
+
+@media (min-width: 1024px) {
+  [data-home-horizon] {
+    --home-hero-lift: clamp(0px, calc(50svh - 270px), 92px);
+    --home-hero-bottom: calc(clamp(3rem, 9svh, 7rem) + var(--home-hero-lift));
+    --home-hero-copy-edge: calc(max(0px, (100% - var(--container-editorial)) / 2) + 735px);
+  }
+  [data-home-horizon] .home-hero-content {
+    padding-bottom: var(--home-hero-bottom);
+  }
+  [data-home-horizon] .home-hero-shade {
+    background: linear-gradient(90deg,
+      rgb(0 0 0 / 60%) var(--home-hero-copy-edge),
+      rgb(0 0 0 / 24%) calc(var(--home-hero-copy-edge) + 180px),
+      transparent calc(var(--home-hero-copy-edge) + 360px));
+    mask-image: linear-gradient(to bottom, transparent, #000 9rem,
+      #000 calc(100% - var(--home-hero-bottom) + 12px), transparent);
+  }
+}

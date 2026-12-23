@@ -240,7 +240,12 @@ export interface SiteCopyData {
     readonly subtitle: string;
     readonly primaryCta: string;
     readonly secondaryCta: string;
-    readonly heroPhoto: MediaPhoto;
+    readonly video: {
+      readonly landscape: { readonly src: string; readonly poster: string };
+      readonly portrait: { readonly src: string; readonly poster: string };
+      readonly pauseLabel: string;
+      readonly playLabel: string;
+    };
   };
   readonly institutional: {
     readonly eyebrow: string;
@@ -359,7 +364,7 @@ El Worker escribe exclusivamente en el rango **`Consultas!A:I`** en modo `append
 | `B` | `fechaAlta` | Sistema (Worker) | Timestamp ISO 8601 UTC (`2026-12-14T05:30:00.000Z`) |
 | `C` | `nombre` | Formulario (sanitizado) | Obligatorio, 2–100 caracteres, texto plano escapado |
 | `D` | `telefono` | Formulario (sanitizado) | Obligatorio, 7–25 caracteres, texto plano escapado (`'+54...` si empieza con `+`) |
-| `E` | `localidad` | Formulario (sanitizado) | Opcional, máx. 100 caracteres o `""` |
+| `E` | `localidad` | Formulario (sanitizado) | Obligatorio, 1-100 caracteres, texto plano escapado |
 | `F` | `emailOpcional` | Formulario (sanitizado) | Opcional, máx. 150 caracteres o `""` |
 | `G` | `consulta` | Formulario (sanitizado) | Obligatorio, 10–1000 caracteres, preserva saltos de línea, acentos y emojis |
 | `H` | `consentimiento` | Formulario + versión | Cadena auditable: `"SI (v1.0-2026)"` |
@@ -412,7 +417,7 @@ FUNCION handleContactos(request, env):
   // - nombre: trim, 2..100 chars
   // - telefono: trim, 7..25 chars, regex /^[0-9+\-\s()]+$/, dígitos >= 7
   // - consulta: trim, 10..1000 chars (conserva saltos internos, acentos y emojis)
-  // - localidad: trim, opcional, <= 100 chars
+  // - localidad: trim, obligatorio, 1..100 chars
   // - email: trim, opcional, <= 150 chars, formato email válido si no vacío
   // - consentimiento === true
   // - versionAviso: string no vacío (<= 40 chars)
@@ -529,7 +534,7 @@ FUNCION inicializarPlanoProyecto(projectData, whatsappConfig):
 
 | Ruta | Vista | Comportamiento |
 | :--- | :--- | :--- |
-| `/` | `HomePage` | Hero, institucional (Historia/Misión/Visión), tarjetas de desarrollos, pasos del proceso y sección `#contacto` con `ContactForm`. |
+| `/` | `HomePage` | `HomeHero` con póster y un MP4 local según el formato de pantalla, reproducción en línea solo si se permite movimiento y control de pausa, institucional (Historia/Misión/Visión), tarjetas de desarrollos, pasos del proceso y sección `#contacto` con `ContactForm`. |
 | `/#contacto` | `HomePage` (ancla) | Desplaza hasta `#contacto` (suave si el usuario permite movimiento; instantáneo bajo `prefers-reduced-motion: reduce`) y mueve el foco de forma accesible a la sección. |
 | `/vista-alta-i` | `ProjectPage` (`vista-alta-i`) | Hero dividido, plano interactivo + selector auxiliar + panel, galería/videos a pedido y banda de cierre con CTA `"Dejar una consulta"` → `/#contacto`. |
 | `/vista-alta-el-peral` | `ProjectPage` (`vista-alta-el-peral`) | Idéntica estructura alimentada por `vista-alta-el-peral.json` y banda de cierre con CTA `"Dejar una consulta"` → `/#contacto`. |
@@ -617,7 +622,7 @@ FUNCION inicializarPlanoProyecto(projectData, whatsappConfig):
   2. `react-router-dom` — Enrutamiento SPA (`/`, `/vista-alta-i`, `/vista-alta-el-peral`, `*` 404 y `#contacto`).
   3. `@fontsource/instrument-serif` y `@fontsource/dm-sans` — Tipografías obligatorias de `DESIGN.md` auto-hospedadas para rendimiento y privacidad.
 - **Dependencias de desarrollo (cero impacto en bundle de producción):**
-  1. `vite`, `@vitejs/plugin-react`, `typescript` — Compilación y chequeo estricto.
+  1. `vite`, `@vitejs/plugin-react`, `typescript`, `@types/react`, `@types/react-dom` — Compilación, tipado de React y chequeo estricto.
   2. `tailwindcss`, `@tailwindcss/vite` — Tokens y utilidades de `DESIGN.md`.
   3. `wrangler`, `@cloudflare/workers-types` — Desarrollo local de Pages Functions y tipado estricto del Worker.
   4. `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom` — Suite automatizada de pruebas unitarias, de componentes y del Worker.
@@ -627,7 +632,7 @@ FUNCION inicializarPlanoProyecto(projectData, whatsappConfig):
 ## 6. Estrategia de tests, calidad y validación de hitos
 
 ### 6.1 Tests unitarios (`vitest`)
-- **`contactValidation.test.ts`:** recorte de espacios (`trim`), rechazo de campos vacíos o de solo espacios, límites exactos (`nombre` 2–100, `telefono` 7–25 con mínimo 7 dígitos y símbolos permitidos, `consulta` 10–1000, `localidad` opcional ≤ 100, `email` opcional válido ≤ 150), consentimiento obligatorio y preservación de acentos, saltos de línea y emojis.
+- **`contactValidation.test.ts`:** recorte de espacios (`trim`), rechazo de campos vacíos o de solo espacios, límites exactos (`nombre` 2–100, `telefono` 7–25 con mínimo 7 dígitos y símbolos permitidos, `consulta` 10–1000, `localidad` obligatorio ≤ 100, `email` opcional válido ≤ 150), consentimiento obligatorio y preservación de acentos, saltos de línea y emojis.
 - **`sanitize.test.ts`:** escape con prefijo `'` para valores que inician con `=`, `+`, `-`, `@` (incluyendo `+54 9 2622...` y variantes con salto/tabulación inicial), manteniendo intacto texto común y emojis.
 - **`lots.test.ts`:** ordenamiento numérico ascendente (`order: 2` antes que `order: 10`), preselección del primer `DISPONIBLE` y respaldo al primer lote en orden ascendente cuando el 100% está `NO_DISPONIBLE`.
 - **`whatsappUrl.test.ts`:** armado correcto con `encodeURIComponent` para lote `DISPONIBLE`, lote `NO_DISPONIBLE` (mensaje alternativo), enlace general de footer y respaldo de error de formulario verificando ausencia total de datos personales del visitante.
@@ -669,7 +674,7 @@ Todo el plan respeta `docs/constitucion.md`, `AGENTS.md` y `DESIGN.md`, mantenie
 | **RF-4** (Plano binario, preselección ascendente, selector auxiliar, `"A consultar"`) | `src/features/lot-map/*`, `src/lib/lots.ts`, `StatusPill.tsx`, `src/types/project.ts` | `lots.test.ts`, `LotMapSection.test.tsx`, prueba `360px` |
 | **RF-5** (WhatsApp contextual lote disponible/no disponible, footer, sin DB) | `src/lib/whatsappUrl.ts`, `LotDetailPanel.tsx`, `Footer.tsx`, `src/data/whatsapp.ts` | `whatsappUrl.test.ts`, verificación 0 llamadas a `/api/contactos` |
 | **RF-6** (Videos Drive bajo demanda en modal, carga, timeout 8 s, fallback) | `src/features/video-modal/*`, `Modal.tsx` | `DriveVideoModal.test.tsx`, Network tab (0 iframes al inicio) |
-| **RF-7** (Formulario único en Inicio, validaciones, `Localidad`/`E-mail` opcionales, sin emails) | `src/features/contact-form/*`, `src/lib/contactValidation.ts`, `functions/lib/validate.ts` | `contactValidation.test.ts`, `ContactForm.test.tsx` |
+| **RF-7** (Formulario único en Inicio, validaciones, `Localidad` obligatoria, `E-mail` opcional, sin emails) | `src/features/contact-form/*`, `src/lib/contactValidation.ts`, `functions/lib/validate.ts` | `contactValidation.test.ts`, `ContactForm.test.tsx` |
 | **RF-8** (Persistencia confirmada, versión aviso, timeout 12 s, offline, Reintentar + WhatsApp) | `src/lib/contactClient.ts`, `ContactForm.tsx`, `functions/api/contactos.ts`, `googleSheets.ts` | `contactos.test.ts`, `ContactForm.test.tsx` |
 | **RF-9** (Privacidad Ley 25.326 modal, anti-fórmulas, rate-limit 5/10 min, honeypot) | `PrivacyModal.tsx`, `src/data/privacyPolicy.ts`, `functions/lib/sanitize.ts`, `rateLimit.ts` | `sanitize.test.ts`, `contactos.test.ts`, `ContactForm.test.tsx` |
 | **RF-10** (Hito A revisión interna con placeholders inertes vs. Hito B producción) | `MediaPlaceholder.tsx`, campos `status`/`isPlaceholderNumber`/`isFinalLegalText` | Check de Hito A y verificación bloqueante de Hito B |
@@ -679,3 +684,50 @@ Todo el plan respeta `docs/constitucion.md`, `AGENTS.md` y `DESIGN.md`, mantenie
 | **RNF-4** (Seguridad, secretos Cloudflare, Ley 25.326) | `functions/*`, `wrangler.toml`, CORS estricto, KV con IP hasheada | `contactos.test.ts` + auditoría de bundle sin secretos |
 | **RNF-5** (Mantenibilidad por datos estructurados sin tocar vistas) | `src/data/projects/*.json`, `src/data/*.ts` | Edición de estado de lote sin tocar componentes `.tsx` |
 | **RNF-6** (Español rioplatense/argentino consistente) | `src/data/siteCopy.ts`, `src/data/privacyPolicy.ts`, mensajes de validación/API | Revisión editorial completa en Hito A |
+
+## Revisión editorial local de Villa Bastías — Plan RVB
+
+1. Aisolar la ruta existente mediante lazy import de VillaBastiasPage y CSS scoped; no tocar Home, El Peral ni layout global.
+2. Componer secciones reutilizables con datos editoriales tipados y recursos reales locales. La animación inicia visible, se reduce respetando preferencias y no usa recorridos de scroll adicionales.
+3. Exportar parser puro del plano fuente y cargar directamente solo el JSON de Villa en su chunk. Reutilizar SourceLotMap con variante editorial y callback opcional; no alterar su comportamiento por defecto. Los datos orientativos del MVP no son datos comerciales.
+4. Integrar anclas directas y foco, CTA contextual por WhatsApp y formularios según contrato vigente; mapa diferido de la localidad sin coordenadas inventadas.
+5. Validar typecheck frontend/worker, tests y build local; visitar las rutas, verificar plano/lista, navegación, zoom, teclado, orientación y movimiento reducido. Validación física Safari y datos definitivos quedan pendientes.
+
+### Iteración 2 — compactación y variedad de Villa Bastías
+
+Fusionar presentación y entorno en VillaTerritory, conservando su ancla y fotografías verificadas; compactar únicamente CSS editorial de Villa, mantener el mapa fuente y sus interacciones, integración lazy, cierre contextual y ubicaciones sin inventar. Revisar dimensiones y proporciones en desktop/mobile frente a la iteración anterior, y repetir pruebas locales y build temporal.
+
+### Iteración 3 — simplificación del recorrido
+
+Extraer los componentes reutilizables de información/servicios, galería y ubicación en un módulo de desarrollo; recibir contenido tipado desde datos, conservar el hero y cierre aprobados, colocar el mapa existente antes de la galería y mantener las anclas. Validar orden, imágenes únicas, tamaños responsive, interacciones del plano, pruebas y compilación local.
+
+### RVB-11 — Cotas documentadas
+
+Separar catálogo dimensional tipado y procedencia del PDF de la representación SVG. Validar ID, número de aristas y formato de medidas; orientar/posicionar etiquetas solo mediante geometría de pantalla (sin calcular longitudes comerciales), adaptar tamaño al zoom, resolver colisiones. Ficha con medidas literales, pendientes y estado a confirmar; respetar fuentes y no montar datos fuera de Villa Bastías. QA de selección, zoom, 100 IDs, irregularidad, responsive y build.
+
+RVB-12: generar derivados WebP responsive sin ampliar ni modificar la imagen original; actualizar solo los datos editoriales del hero de Villa Bastias y verificar encuadre y carga.
+
+
+### RVB-13 — Presentación e infraestructura prevista
+
+Actualizar datos editoriales tipados y eliminar detalle por servicio del contrato (solo nombre/diagrama, más aviso común). Preservar los tres SVG originales. En DevelopmentOverview, conservar alineaciones y grilla editorial; equilibrar servicios horizontales con separadores y adaptar a pantallas estrechas. Sustituir borde de introducción por filete de idéntica huella que se dibuja con scaleX. Un IntersectionObserver desconectado tras primera aparición inicia la coreografía declarativa CSS de 920 ms como máximo: filete y luego cada ilustración/nombre escalonados con opacity/transform sin cambiar layout, sin RAF ni manipular scroll. El estado por defecto es visible; con movimiento reducido o sin soporte permanece estático. Añadir prueba de copy, ausencia de fotos/detalles y preferencia reducida; validar tamaño previo/posterior, animación única, regresiones, tipos frontend/Worker, Vitest y build temporal.
+
+RVB-14: retirar instancia y ancla de galeria, conservar archivos y componente; QA del recorrido. RVB-15: mantener ubicacion compacta con enlace directo a localidad y ajustar estilos scoped del cierre. Sin API, deps ni publicacion.
+
+RVB-16: mantener layout y animacion original, ajuste CSS scoped del foco de imagen, pseudo-elemento de sombra neutra bajo el copy solo desktop; mobile imagen independiente sin sombra y copy intacto. Quitar figcaption del hero.
+
+RVB-16 ajuste final aprobado: retirar tambien la sombra localizada y el text-shadow. Mantener posicion, composicion y foto sin capas ni filtros.
+
+RVB-17: nueva indicacion del usuario: recuperar cielo y cordillera, priorizar equilibrio con el predio; leve aumento de altura desktop si hace falta, degradado negro neutro 45-55% a la izquierda y transparente cerca del centro. Mobile conserva foto y bloque de texto separados.
+
+RVB-17 detalle: header reserva 77/65px pero barra compacta usa 68/58px. Ajustar altura del wrapper al alto real exclusivamente en ruta Villa Bastias mediante selector :has, mantener navbar y demas rutas sin cambios.
+
+RVB-18: retirar solo leyenda introductoria del plano editorial Villa Bastias, conservar datos del anteproyecto, cotas y disponibilidad a confirmar; vista no editorial intacta.
+
+RVB-19: integrar A+B simplificado en ruta Villa Bastias; plano completo sin zoom/pan/filtros, selector y limpieza, ficha aislada con cotas literales, datos de fuente y disponibilidad, contexto WA/formulario validado por ID. Componente reusable, resto intacto. QA responsive y capturas.
+
+RVB-20: titular principal de portadas individuales Villa Bastias y El Peral sin prefijo Vista Alta; nombres comerciales de datos, Home, SEO, rutas y contacto intactos.
+
+RVB-21: refinar A+B aprobado; aumentar encuadre completo y contraste de manzanas, ampliar dibujo de lote entre 30-40%, cotas accesibles, retirar tabla visual si son legibles, restaurar observaciones plegadas y explicitar aristas pendientes, mantener seleccion verde y contactos. No cambios en datos ni otras secciones.
+
+REP-01: implementar El Peral reutilizando la pagina individual, contenido y fotografia propios, plano fuente cotejado con PDF 5-Proyecto (98 referencias dibujadas, nota de 97 pendiente), cotas y superficies solo literales, consultas contextuales, sin galerias ni publicacion. Mantener Villa y Home visualmente intactos.

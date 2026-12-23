@@ -1,0 +1,75 @@
+/* Fixed flow reserve: the visual bar can contract without moving the document.
+   On Home only it overlaps the hero and compensates the exact original reserve. */
+.garu-nav-sentinel{position:absolute;top:24px;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden}
+.garu-nav{--nav-reserve:65px;--nav-height:64px;--nav-ink:var(--color-cream);position:sticky;top:0;height:var(--nav-reserve);flex:none;z-index:40;pointer-events:none;font-family:var(--font-sans);color:var(--nav-ink)}
+.garu-nav[data-navbar-home]{margin-bottom:calc(-1 * var(--nav-reserve))}
+.garu-nav[data-navbar-home]+main>[data-home-horizon]{min-height:100svh;padding-top:calc(6rem + 65px)}
+.garu-nav[data-solid]{--nav-ink:var(--color-ink)}
+.garu-nav[data-compact]{--nav-height:58px}
+.garu-nav-bar{position:relative;isolation:isolate;height:var(--nav-height);pointer-events:auto;transition:height 240ms var(--ease-editorial);background:linear-gradient(to bottom, rgb(35 45 41 / 85%),rgb(35 45 41 / 72%))}
+.garu-nav-bar::before{content:"";position:absolute;inset:100% 0 auto;height:68px;background:linear-gradient(to bottom,rgb(35 45 41 / 72%),transparent);opacity:1;pointer-events:none;transition:opacity 240ms var(--ease-editorial);z-index:-1}
+/* Soften only the transparent Home state; keep the solid bar and its transition. */
+.garu-nav[data-navbar-home]:not([data-solid]) .garu-nav-bar{background:linear-gradient(to bottom,rgb(0 0 0 / 64%),rgb(0 0 0 / 58%))}
+.garu-nav[data-navbar-home]:not([data-solid]) .garu-nav-bar::before{height:38px;background:linear-gradient(to bottom,rgb(0 0 0 / 58%),transparent)}
+.garu-nav[data-solid] .garu-nav-bar{background:var(--color-cream);box-shadow:0 1px 0 var(--color-line)}
+.garu-nav[data-solid] .garu-nav-bar::before{opacity:0}
+.garu-nav-inner{max-width:var(--container-editorial);height:100%;margin-inline:auto;padding-inline:16px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.garu-nav-brand{position:relative;display:inline-grid;align-items:center;min-height:44px;min-width:44px;width:min(196px,calc(100vw - 92px));flex:none}
+.garu-nav-brand img{grid-area:1/1;display:block;width:100%;height:auto}
+.garu-nav-logo-dark{visibility:hidden}
+.garu-nav-logo-light{visibility:visible}
+.garu-nav[data-solid] .garu-nav-logo-dark{visibility:visible}
+.garu-nav[data-solid] .garu-nav-logo-light{visibility:hidden}
+.garu-nav-desktop{display:none;align-items:center;gap:clamp(20px,3vw,44px)}
+.garu-nav-disclosure{display:flex;align-items:center}
+.garu-nav-link,.garu-nav-contact,.garu-nav-toggle{display:inline-flex;min-height:44px;align-items:center;justify-content:center;border:1px solid transparent;color:inherit;font-family:var(--font-sans);font-size:15px;font-weight:500;line-height:1.35;text-decoration:none;cursor:pointer}
+.garu-nav-link{gap:7px;min-width:44px;position:relative;white-space:nowrap}
+.garu-nav-link::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 180ms var(--ease-editorial)}
+.garu-nav-link:is([aria-current="page"],[data-active],[aria-expanded="true"],:hover)::after{transform:scaleX(1)}
+.garu-nav-chevron{transition:transform 180ms var(--ease-editorial)}
+.garu-nav-developments[aria-expanded="true"] .garu-nav-chevron{transform:rotate(180deg)}
+.garu-nav-contact{padding-inline:20px;border-color:currentColor;min-width:109px;transition:background-color 160ms var(--ease-editorial)}
+.garu-nav:not([data-solid]) .garu-nav-contact:hover{background:rgb(246 244 237 / 12%)}
+.garu-nav[data-solid] .garu-nav-contact:hover,.garu-nav-panel .garu-nav-contact:hover{background:var(--color-sage-soft)}
+.garu-nav-toggle{width:44px;height:44px;border-color:currentColor;background:transparent}
+.garu-nav :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.garu-nav-panel{position:absolute;top:100%;inset-inline:0;max-height:calc(100vh - var(--nav-height));max-height:calc(100dvh - var(--nav-height));overflow-y:auto;overscroll-behavior:contain;background:var(--color-cream);color:var(--color-ink);border-top:1px solid var(--color-line);border-bottom:1px solid var(--color-line);animation:garu-nav-unfold 250ms var(--ease-editorial) both;scrollbar-color:var(--color-green) var(--color-cream)}
+.garu-nav-panel[hidden]{display:none!important}
+.garu-nav-panel-desktop{display:none}
+.garu-nav-panel-inner{max-width:var(--container-editorial);padding:12px 16px 20px;margin-inline:auto}
+.garu-nav-projects{display:grid;gap:0;list-style:none;margin:0;padding:0}
+.garu-nav-project{min-width:0;animation:garu-nav-arrive 190ms 65ms var(--ease-editorial) both}
+.garu-nav-project+.garu-nav-project{animation-delay:115ms}
+.garu-nav-project-link{display:block;min-height:48px;text-decoration:none;color:inherit;padding:12px 0;border-bottom:1px solid var(--color-line);min-width:0;transition:background-color 160ms var(--ease-editorial)}
+.garu-nav-project-link[aria-current="page"] .garu-nav-project-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.garu-nav-project-copy{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.garu-nav-project-copy svg{flex:none;color:var(--color-green);transition:transform 180ms var(--ease-editorial)}
+.garu-nav-project-name{font-family:var(--font-sans);font-size:15px;line-height:1.35;font-weight:500;letter-spacing:normal;min-width:0;overflow-wrap:break-word}
+.garu-nav-mobile-home{display:flex;align-items:center;min-height:48px;font-size:15px;font-weight:500;border-bottom:1px solid var(--color-line);text-decoration:none}
+.garu-nav-mobile-home[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
+.garu-nav-mobile-developments>p{margin:14px 0 0;font-size:15px;font-weight:500}
+.garu-nav-panel-mobile .garu-nav-contact{display:flex;justify-content:space-between;width:100%;margin-top:17px;padding-inline:14px}
+.garu-nav-panel:focus-within,.garu-nav-project:focus-within{animation:none}
+@keyframes garu-nav-unfold{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes garu-nav-arrive{from{opacity:.15;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (hover:hover) and (pointer:fine){.garu-nav-project-link:hover{background:var(--color-sage-soft)}.garu-nav-project-link:hover .garu-nav-project-copy svg{transform:translateX(3px)}}
+@media(min-width:640px){.garu-nav-inner,.garu-nav-panel-inner{padding-inline:24px}.garu-nav-brand{width:214px}}
+@media(min-width:1024px){
+  .garu-nav{--nav-reserve:77px;--nav-height:76px}
+  .garu-nav[data-compact]{--nav-height:68px}
+  .garu-nav[data-navbar-home]+main>[data-home-horizon]{padding-top:calc(6rem + 77px)}
+  .garu-nav-inner,.garu-nav-panel-inner{padding-inline:40px}
+  .garu-nav-brand{width:232px}
+  .garu-nav-desktop{display:flex;height:100%}
+  .garu-nav-disclosure{position:relative;height:100%}
+  .garu-nav-toggle,.garu-nav-panel-mobile{display:none}
+  .garu-nav-panel-desktop{display:block;inset-inline:auto;left:50%;transform:translateX(-50%);width:336px;border:1px solid var(--color-line)}
+  .garu-nav-panel-desktop .garu-nav-panel-inner{padding:6px 16px}
+  .garu-nav-projects{grid-template-columns:minmax(0,1fr);gap:0}
+  .garu-nav-project-link{padding:12px 8px;min-height:48px}
+  .garu-nav-project:last-child .garu-nav-project-link{border-bottom:0}
+  .garu-nav-project-name{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .garu-nav *, .garu-nav-bar::before{animation:none!important;transition:none!important}
+}

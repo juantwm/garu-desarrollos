@@ -1,0 +1,1931 @@
+{
+  "source": {
+    "title": "Mensura y loteo Ley 4341. Proyecto · El Peral",
+    "date": "junio de 2024",
+    "status": "anteproyecto",
+    "filename": "5-Proyecto.pdf",
+    "sha256": "4C72D2288AF2B29ABC44C5ED997C3E33EF149A4699E01D3132BDB2FBD46652B5",
+    "notes": "Visación en blanco. El plano dibuja 98 referencias (A25, B24, C8, D12, E14, F15) pero declara Total Lotes=97. No se infiere disponibilidad, superficies ni medidas. Cotejo independiente de las 34 superficies impresas. Geometría referencial cotejada por superposición. Revisión de repetición: 133 cotas adicionales trasladadas de cotas impresas en tramos regulares paralelos/congruentes del PDF vectorial original; se conserva la trazabilidad en repeatedSideSources. No son mediciones por píxeles ni cotas impresas individualmente; no se extrapolan franjas irregulares o segmentos partidos."
+  },
+  "parcels": {
+    "peral-a-01": {
+      "surfaceM2": "357",
+      "sides": [
+        null,
+        "11.60",
+        "27.00",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-02": {
+      "surfaceM2": "287",
+      "sides": [
+        null,
+        null,
+        "11.50",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-03": {
+      "surfaceM2": "322",
+      "sides": [
+        null,
+        "12.90",
+        null,
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-04": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        null,
+        "11.70"
+      ],
+      "notes": []
+    },
+    "peral-a-05": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        "11.00",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-06": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        "11.00",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-07": {
+      "surfaceM2": "253",
+      "sides": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "11.00"
+      ],
+      "notes": [
+        "El trazado simplificado divide dos lados del parcelario; solo se asigna la cota literal del frente inferior."
+      ]
+    },
+    "peral-a-08": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        "11.00",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-09": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        "11.00",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-10": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        "11.60",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-11": {
+      "surfaceM2": "268",
+      "sides": [
+        null,
+        null,
+        null,
+        "11.60"
+      ],
+      "notes": []
+    },
+    "peral-a-12": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        "11.60",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-13": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        "11.60",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-14": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        null,
+        "11.70"
+      ],
+      "notes": []
+    },
+    "peral-a-15": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        null,
+        "10.80",
+        null
+      ],
+      "notes": []
+    },
+    "peral-a-16": {
+      "surfaceM2": "271",
+      "sides": [
+        "11.80",
+        "23.00",
+        "11.80",
+        "23.00"
+      ],
+      "notes": []
+    },
+    "peral-a-17": {
+      "surfaceM2": null,
+      "sides": [
+        "11.80",
+        "23.00",
+        "11.80",
+        "23.00"
+      ],
+      "notes": []
+    },
+    "peral-a-18": {
+      "surfaceM2": null,
+      "sides": [
+        "11.80",
+        "23.00",
+        "11.80",
+        "23.00"
+      ],
+      "notes": []
+    },
+    "peral-a-19": {
+      "surfaceM2": null,
+      "sides": [
+        "11.80",
+        "23.00",
+        "11.80",
+        "23.00"
+      ],
+      "notes": []
+    },
+    "peral-a-20": {
+      "surfaceM2": "271",
+      "sides": [
+        "11.80",
+        "23.00",
+        "11.80",
+        "23.00"
+      ],
+      "notes": []
+    },
+    "peral-a-21": {
+      "surfaceM2": null,
+      "sides": [
+        "11.80",
+        "23.00",
+        "11.80",
+        "23.00"
+      ],
+      "notes": []
+    },
+    "peral-a-22": {
+      "surfaceM2": null,
+      "sides": [
+        "11.80",
+        "23.00",
+        "11.80",
+        "23.00"
+      ],
+      "notes": []
+    },
+    "peral-a-23": {
+      "surfaceM2": null,
+      "sides": [
+        "11.80",
+        "23.00",
+        "11.80",
+        "23.00"
+      ],
+      "notes": []
+    },
+    "peral-a-24": {
+      "surfaceM2": "271",
+      "sides": [
+        "23.00",
+        "11.80",
+        "23.00",
+        "11.80"
+      ],
+      "notes": []
+    },
+    "peral-a-25": {
+      "surfaceM2": null,
+      "sides": [
+        "11.80",
+        "23.00",
+        "11.80",
+        "23.00"
+      ],
+      "notes": []
+    },
+    "peral-b-01": {
+      "surfaceM2": "371",
+      "sides": [
+        "27.00",
+        "14.80",
+        null,
+        null
+      ],
+      "notes": []
+    },
+    "peral-b-02": {
+      "surfaceM2": "371",
+      "sides": [
+        null,
+        null,
+        "14.80",
+        null
+      ],
+      "notes": []
+    },
+    "peral-b-03": {
+      "surfaceM2": "371",
+      "sides": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "Lateral este: 12,40 m según el PDF. No se asigna a una arista SVG porque la esquina en el vértice 2 añade un tramo en el trazado."
+      ]
+    },
+    "peral-b-04": {
+      "surfaceM2": null,
+      "sides": [
+        "15.40",
+        null,
+        null,
+        null
+      ],
+      "notes": []
+    },
+    "peral-b-05": {
+      "surfaceM2": null,
+      "sides": [
+        "10.90",
+        "23.50",
+        "10.90",
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-06": {
+      "surfaceM2": "251",
+      "sides": [
+        null,
+        null,
+        "10.90",
+        null,
+        null,
+        "10.90"
+      ],
+      "notes": [
+        "Los laterales del SVG están subdivididos; el PDF no indica cotas individuales para esos tramos."
+      ]
+    },
+    "peral-b-07": {
+      "surfaceM2": null,
+      "sides": [
+        "10.90",
+        "23.50",
+        "10.90",
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-08": {
+      "surfaceM2": null,
+      "sides": [
+        "11.10",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-09": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-10": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-11": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        "11.00",
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-12": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-13": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-14": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        "11.00",
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-15": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-16": {
+      "surfaceM2": "254",
+      "sides": [
+        null,
+        null,
+        "11.00",
+        null,
+        null,
+        "11.00"
+      ],
+      "notes": [
+        "Los laterales del SVG están subdivididos; el PDF no indica cotas individuales para esos tramos."
+      ]
+    },
+    "peral-b-17": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-18": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-19": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        "11.00",
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-20": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-21": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-22": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        "11.00",
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-23": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        null,
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-b-24": {
+      "surfaceM2": null,
+      "sides": [
+        "11.00",
+        "23.50",
+        "11.00",
+        "23.50"
+      ],
+      "notes": []
+    },
+    "peral-c-01": {
+      "surfaceM2": "325",
+      "sides": [
+        null,
+        "18.85",
+        "17.50",
+        null
+      ],
+      "notes": []
+    },
+    "peral-c-02": {
+      "surfaceM2": "319",
+      "sides": [
+        null,
+        "13.50",
+        "21.60",
+        null
+      ],
+      "notes": []
+    },
+    "peral-c-03": {
+      "surfaceM2": "305",
+      "sides": [
+        null,
+        null,
+        null,
+        null,
+        "19.60"
+      ],
+      "notes": [
+        "La geometría simplificada presenta una arista adicional."
+      ]
+    },
+    "peral-c-04": {
+      "surfaceM2": "298",
+      "sides": [
+        null,
+        null,
+        null,
+        "14.40",
+        null
+      ],
+      "notes": [
+        "La geometría simplificada presenta una arista adicional."
+      ]
+    },
+    "peral-c-05": {
+      "surfaceM2": "294",
+      "sides": [
+        "30.80",
+        null,
+        null,
+        null,
+        "11.90"
+      ],
+      "notes": [
+        "La geometría simplificada presenta una arista adicional."
+      ]
+    },
+    "peral-c-06": {
+      "surfaceM2": null,
+      "sides": [
+        "23.80",
+        "13.40",
+        null,
+        null
+      ],
+      "notes": []
+    },
+    "peral-c-07": {
+      "surfaceM2": "313",
+      "sides": [
+        "13.40",
+        null,
+        null,
+        null
+      ],
+      "notes": []
+    },
+    "peral-c-08": {
+      "surfaceM2": null,
+      "sides": [
+        "13.40",
+        null,
+        null,
+        null
+      ],
+      "notes": []
+    },
+    "peral-d-01": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-d-02": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-d-03": {
+      "surfaceM2": "250",
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-d-04": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores.",
+        "El trazado SVG recorta el encuentro del rótulo circular de manzana. Ese recorte gráfico no representa un chaflán documentado."
+      ]
+    },
+    "peral-d-05": {
+      "surfaceM2": "250",
+      "sides": [
+        null,
+        null,
+        "11.40",
+        "22.00",
+        null
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores.",
+        "El trazado SVG recorta el encuentro del rótulo circular de manzana. Ese recorte gráfico no representa un chaflán documentado."
+      ]
+    },
+    "peral-d-06": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-d-07": {
+      "surfaceM2": "271",
+      "sides": [
+        "22.00",
+        "10.50",
+        "22.40",
+        null
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-d-08": {
+      "surfaceM2": "352",
+      "sides": [
+        "22.00",
+        null,
+        "22.40",
+        "17.90"
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-d-09": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-d-10": {
+      "surfaceM2": "250",
+      "sides": [
+        null,
+        null,
+        null,
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores.",
+        "El trazado SVG recorta el encuentro del rótulo circular de manzana. Ese recorte gráfico no representa un chaflán documentado."
+      ]
+    },
+    "peral-d-11": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        null,
+        null,
+        null,
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores.",
+        "El trazado SVG recorta el encuentro del rótulo circular de manzana. Ese recorte gráfico no representa un chaflán documentado."
+      ]
+    },
+    "peral-d-12": {
+      "surfaceM2": "250",
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-01": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-02": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-03": {
+      "surfaceM2": "250",
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-04": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores.",
+        "El trazado SVG recorta el encuentro del rótulo circular de manzana. Ese recorte gráfico no representa un chaflán documentado."
+      ]
+    },
+    "peral-e-05": {
+      "surfaceM2": "250",
+      "sides": [
+        null,
+        null,
+        "11.40",
+        "22.00",
+        null
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores.",
+        "El trazado SVG recorta el encuentro del rótulo circular de manzana. Ese recorte gráfico no representa un chaflán documentado."
+      ]
+    },
+    "peral-e-06": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-07": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-08": {
+      "surfaceM2": "283",
+      "sides": [
+        null,
+        "9.20",
+        "25.50",
+        null
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-09": {
+      "surfaceM2": "283",
+      "sides": [
+        null,
+        null,
+        "19.20",
+        "16.60"
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-10": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-11": {
+      "surfaceM2": null,
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-e-12": {
+      "surfaceM2": "250",
+      "sides": [
+        "11.40",
+        null,
+        null,
+        null,
+        "22.00"
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores.",
+        "El trazado SVG recorta el encuentro del rótulo circular de manzana. Ese recorte gráfico no representa un chaflán documentado."
+      ]
+    },
+    "peral-e-13": {
+      "surfaceM2": null,
+      "sides": [
+        "11.40",
+        "22.00",
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "El plano no imprime una superficie individual para este lote.",
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores.",
+        "El trazado SVG recorta el encuentro del rótulo circular de manzana. Ese recorte gráfico no representa un chaflán documentado."
+      ]
+    },
+    "peral-e-14": {
+      "surfaceM2": "250",
+      "sides": [
+        "22.00",
+        "11.40",
+        "22.00",
+        "11.40"
+      ],
+      "notes": [
+        "Solo se consignan las cotas impresas junto a cada arista; no se infieren medidas interiores."
+      ]
+    },
+    "peral-f-01": {
+      "surfaceM2": "281",
+      "sides": [
+        null,
+        "11.20",
+        null,
+        "11.20"
+      ],
+      "notes": [
+        "Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-02": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "11.20",
+        null,
+        "11.20"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-03": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "11.20",
+        null,
+        "11.20"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-04": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "11.20",
+        null,
+        "11.20"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-05": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "11.20",
+        null,
+        "11.20"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-06": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "11.20",
+        null,
+        "11.20"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-07": {
+      "surfaceM2": null,
+      "sides": [
+        "11.20",
+        null,
+        "11.20",
+        null
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales. SVG empieza en vértice inferior izquierdo: frente índice 2."
+      ]
+    },
+    "peral-f-08": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "11.20",
+        null,
+        "11.20"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-09": {
+      "surfaceM2": "281",
+      "sides": [
+        null,
+        "11.20",
+        null,
+        "11.20"
+      ],
+      "notes": [
+        "Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-10": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "11.20",
+        null,
+        "11.20"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-11": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "10.80",
+        null,
+        "10.80"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-12": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "10.80",
+        null,
+        "10.80"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-13": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "10.80",
+        null,
+        "10.80"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-14": {
+      "surfaceM2": null,
+      "sides": [
+        null,
+        "10.80",
+        null,
+        "10.80"
+      ],
+      "notes": [
+        "Superficie individual no impresa. Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales."
+      ]
+    },
+    "peral-f-15": {
+      "surfaceM2": "323",
+      "sides": [
+        null,
+        "10.80",
+        null,
+        null
+      ],
+      "notes": [
+        "Frente a Calle Pública (lado este del dibujo), cota individual literal. Fondo y laterales sin cotas individuales. Límite inferior oblicuo; no deducir longitud."
+      ]
+    }
+  },
+  "repeatedSideSources": {
+    "peral-a-16": {
+      "0": {
+        "parcel": "peral-a-20",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-a-17": {
+      "0": {
+        "parcel": "peral-a-22",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-a-18": {
+      "0": {
+        "parcel": "peral-a-21",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-a-19": {
+      "0": {
+        "parcel": "peral-a-19",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-a-20": {
+      "0": {
+        "parcel": "peral-a-25",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-a-21": {
+      "0": {
+        "parcel": "peral-a-20",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-a-22": {
+      "0": {
+        "parcel": "peral-a-22",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-a-23": {
+      "0": {
+        "parcel": "peral-a-21",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-a-24": {
+      "0": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-22",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-a-25": {
+      "0": {
+        "parcel": "peral-a-20",
+        "side": 2,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-a-25",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-05": {
+      "1": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-b-07",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-06": {
+      "5": {
+        "parcel": "peral-b-05",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-07": {
+      "1": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-b-07",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-08": {
+      "3": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-09": {
+      "1": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-10": {
+      "1": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-11": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-b-18",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-12": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-13": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-14": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-b-12",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-15": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-16": {
+      "5": {
+        "parcel": "peral-b-12",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-17": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-18": {
+      "1": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-19": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-b-12",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-20": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-21": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-22": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-b-12",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-23": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-b-07",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-b-24": {
+      "1": {
+        "parcel": "peral-b-24",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-b-23",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-01": {
+      "1": {
+        "parcel": "peral-d-03",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-d-01",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-02": {
+      "2": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-d-03",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-03": {
+      "0": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-d-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-04": {
+      "0": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-05": {
+      "3": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-06": {
+      "0": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-d-01",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-07": {
+      "0": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-08": {
+      "0": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-09": {
+      "0": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-d-02",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-10": {
+      "3": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-11": {
+      "0": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-d-12": {
+      "0": {
+        "parcel": "peral-d-01",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-d-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-d-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-01": {
+      "1": {
+        "parcel": "peral-e-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-e-01",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-02": {
+      "2": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-e-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-03": {
+      "0": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-e-01",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-e-03",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-04": {
+      "0": {
+        "parcel": "peral-e-01",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-05": {
+      "3": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-06": {
+      "0": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-e-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-07": {
+      "0": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "3": {
+        "parcel": "peral-e-01",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-10": {
+      "0": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-e-01",
+        "side": 3,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-e-01",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-11": {
+      "0": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-e-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-e-01",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-12": {
+      "4": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-13": {
+      "1": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-e-14": {
+      "0": {
+        "parcel": "peral-e-01",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "1": {
+        "parcel": "peral-e-03",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      },
+      "2": {
+        "parcel": "peral-e-02",
+        "side": 0,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-01": {
+      "3": {
+        "parcel": "peral-f-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-02": {
+      "3": {
+        "parcel": "peral-f-05",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-03": {
+      "3": {
+        "parcel": "peral-f-03",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-04": {
+      "3": {
+        "parcel": "peral-f-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-05": {
+      "3": {
+        "parcel": "peral-f-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-06": {
+      "3": {
+        "parcel": "peral-f-09",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-07": {
+      "0": {
+        "parcel": "peral-f-01",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-08": {
+      "3": {
+        "parcel": "peral-f-04",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-09": {
+      "3": {
+        "parcel": "peral-f-06",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-10": {
+      "3": {
+        "parcel": "peral-f-05",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-11": {
+      "3": {
+        "parcel": "peral-f-13",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-12": {
+      "3": {
+        "parcel": "peral-f-12",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-13": {
+      "3": {
+        "parcel": "peral-f-11",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    },
+    "peral-f-14": {
+      "3": {
+        "parcel": "peral-f-13",
+        "side": 1,
+        "method": "congruencia-vectorial-cota-impresa"
+      }
+    }
+  }
+}

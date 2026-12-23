@@ -1,0 +1,95 @@
+{
+  "id": "vista-alta-i",
+  "name": "Vista Alta Villa Bastías",
+  "location": "Villa Bastías, Tupungato, Mendoza",
+  "eyebrow": "Desarrollo residencial · Villa Bastías",
+  "headline": "Lotes pensados para vivir con vista a la",
+  "headlineEmphasis": "cordillera",
+  "summary": "Un loteo residencial planificado en Villa Bastías con entorno tranquilo, trazado ordenado y parcelas orientadas al paisaje del Valle de Uco.",
+  "highlights": [
+    { "label": "Ubicación", "value": "Villa Bastías, Tupungato" },
+    { "label": "Parcelas", "value": "32 lotes (orientativo)" },
+    { "label": "Valor", "value": "A consultar" }
+  ],
+  "heroPhoto": {
+    "id": "va1-hero",
+    "status": "pending",
+    "alt": "Vista general del desarrollo Vista Alta I en Villa Bastías",
+    "placeholderLabel": "Fotografía principal de Vista Alta I pendiente de entrega del cliente"
+  },
+  "mapConfig": {
+    "viewBox": "0 0 1000 640",
+    "ariaLabel": "Plano interactivo de parcelas de Vista Alta I",
+    "backgroundPhoto": {
+      "id": "va1-aerial",
+      "status": "pending",
+      "alt": "Vista aérea base del loteo Vista Alta I",
+      "placeholderLabel": "Vista aérea base de Vista Alta I pendiente de entrega"
+    }
+  },
+  "lots": [
+    { "id": "VA1-01", "order": 1, "label": "Manzana A — Lote 01", "surfaceLabel": "380 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "56,56 152,56 152,158 56,158" }, "labelPoint": { "x": 104, "y": 107 } },
+    { "id": "VA1-02", "order": 2, "label": "Manzana A — Lote 02", "surfaceLabel": "350 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "160,56 256,56 256,158 160,158" }, "labelPoint": { "x": 208, "y": 107 } },
+    { "id": "VA1-03", "order": 3, "label": "Manzana A — Lote 03", "surfaceLabel": "350 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "264,56 360,56 360,158 264,158" }, "labelPoint": { "x": 312, "y": 107 } },
+    { "id": "VA1-04", "order": 4, "label": "Manzana A — Lote 04", "surfaceLabel": "380 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "368,56 464,56 464,158 368,158" }, "labelPoint": { "x": 416, "y": 107 } },
+    { "id": "VA1-05", "order": 5, "label": "Manzana A — Lote 05", "surfaceLabel": "360 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "56,168 152,168 152,270 56,270" }, "labelPoint": { "x": 104, "y": 219 } },
+    { "id": "VA1-06", "order": 6, "label": "Manzana A — Lote 06", "surfaceLabel": "350 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "160,168 256,168 256,270 160,270" }, "labelPoint": { "x": 208, "y": 219 } },
+    { "id": "VA1-07", "order": 7, "label": "Manzana A — Lote 07", "surfaceLabel": "350 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "264,168 360,168 360,270 264,270" }, "labelPoint": { "x": 312, "y": 219 } },
+    { "id": "VA1-08", "order": 8, "label": "Manzana A — Lote 08", "surfaceLabel": "410 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "368,168 464,168 464,270 368,270" }, "labelPoint": { "x": 416, "y": 219 } },
+
+    { "id": "VA1-09", "order": 9, "label": "Manzana B — Lote 09", "surfaceLabel": "410 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "536,56 632,56 632,158 536,158" }, "labelPoint": { "x": 584, "y": 107 } },
+    { "id": "VA1-10", "order": 10, "label": "Manzana B — Lote 10", "surfaceLabel": "370 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "640,56 736,56 736,158 640,158" }, "labelPoint": { "x": 688, "y": 107 } },
+    { "id": "VA1-11", "order": 11, "label": "Manzana B — Lote 11", "surfaceLabel": "370 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "744,56 840,56 840,158 744,158" }, "labelPoint": { "x": 792, "y": 107 } },
+    { "id": "VA1-12", "order": 12, "label": "Manzana B — Lote 12", "surfaceLabel": "420 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "848,56 944,56 944,158 848,158" }, "labelPoint": { "x": 896, "y": 107 } },
+    { "id": "VA1-13", "order": 13, "label": "Manzana B — Lote 13", "surfaceLabel": "360 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "536,168 632,168 632,270 536,270" }, "labelPoint": { "x": 584, "y": 219 } },
+    { "id": "VA1-14", "order": 14, "label": "Manzana B — Lote 14", "surfaceLabel": "360 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "640,168 736,168 736,270 640,270" }, "labelPoint": { "x": 688, "y": 219 } },
+    { "id": "VA1-15", "order": 15, "label": "Manzana B — Lote 15", "surfaceLabel": "360 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "744,168 840,168 840,270 744,270" }, "labelPoint": { "x": 792, "y": 219 } },
+    { "id": "VA1-16", "order": 16, "label": "Manzana B — Lote 16", "surfaceLabel": "Por confirmar", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "848,168 944,168 944,270 848,270" }, "labelPoint": { "x": 896, "y": 219 } },
+
+    { "id": "VA1-17", "order": 17, "label": "Manzana C — Lote 17", "surfaceLabel": "400 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "56,370 152,370 152,472 56,472" }, "labelPoint": { "x": 104, "y": 421 } },
+    { "id": "VA1-18", "order": 18, "label": "Manzana C — Lote 18", "surfaceLabel": "380 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "160,370 256,370 256,472 160,472" }, "labelPoint": { "x": 208, "y": 421 } },
+    { "id": "VA1-19", "order": 19, "label": "Manzana C — Lote 19", "surfaceLabel": "380 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "264,370 360,370 360,472 264,472" }, "labelPoint": { "x": 312, "y": 421 } },
+    { "id": "VA1-20", "order": 20, "label": "Manzana C — Lote 20", "surfaceLabel": "420 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "368,370 464,370 464,472 368,472" }, "labelPoint": { "x": 416, "y": 421 } },
+    { "id": "VA1-21", "order": 21, "label": "Manzana C — Lote 21", "surfaceLabel": "440 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "56,482 152,482 152,584 56,584" }, "labelPoint": { "x": 104, "y": 533 } },
+    { "id": "VA1-22", "order": 22, "label": "Manzana C — Lote 22", "surfaceLabel": "390 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "160,482 256,482 256,584 160,584" }, "labelPoint": { "x": 208, "y": 533 } },
+    { "id": "VA1-23", "order": 23, "label": "Manzana C — Lote 23", "surfaceLabel": "390 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "264,482 360,482 360,584 264,584" }, "labelPoint": { "x": 312, "y": 533 } },
+    { "id": "VA1-24", "order": 24, "label": "Manzana C — Lote 24", "surfaceLabel": "Por confirmar", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "368,482 464,482 464,584 368,584" }, "labelPoint": { "x": 416, "y": 533 } },
+
+    { "id": "VA1-25", "order": 25, "label": "Manzana D — Lote 25", "surfaceLabel": "400 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "536,370 632,370 632,472 536,472" }, "labelPoint": { "x": 584, "y": 421 } },
+    { "id": "VA1-26", "order": 26, "label": "Manzana D — Lote 26", "surfaceLabel": "380 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "640,370 736,370 736,472 640,472" }, "labelPoint": { "x": 688, "y": 421 } },
+    { "id": "VA1-27", "order": 27, "label": "Manzana D — Lote 27", "surfaceLabel": "380 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "744,370 840,370 840,472 744,472" }, "labelPoint": { "x": 792, "y": 421 } },
+    { "id": "VA1-28", "order": 28, "label": "Manzana D — Lote 28", "surfaceLabel": "430 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "848,370 944,370 944,472 848,472" }, "labelPoint": { "x": 896, "y": 421 } },
+    { "id": "VA1-29", "order": 29, "label": "Manzana D — Lote 29", "surfaceLabel": "410 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "536,482 632,482 632,584 536,584" }, "labelPoint": { "x": 584, "y": 533 } },
+    { "id": "VA1-30", "order": 30, "label": "Manzana D — Lote 30", "surfaceLabel": "390 m²", "status": "NO_DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "640,482 736,482 736,584 640,584" }, "labelPoint": { "x": 688, "y": 533 } },
+    { "id": "VA1-31", "order": 31, "label": "Manzana D — Lote 31", "surfaceLabel": "390 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "744,482 840,482 840,584 744,584" }, "labelPoint": { "x": 792, "y": 533 } },
+    { "id": "VA1-32", "order": 32, "label": "Manzana D — Lote 32", "surfaceLabel": "450 m²", "status": "DISPONIBLE", "price": "A consultar", "geometry": { "kind": "polygon", "points": "848,482 944,482 944,584 848,584" }, "labelPoint": { "x": 896, "y": 533 } }
+  ],
+  "galleryPhotos": [
+    {
+      "id": "va1-gal-1",
+      "status": "pending",
+      "alt": "Entorno natural de Vista Alta I en Villa Bastías",
+      "placeholderLabel": "Fotografía de entorno de Vista Alta I pendiente de entrega del cliente"
+    },
+    {
+      "id": "va1-gal-2",
+      "status": "pending",
+      "alt": "Accesos y vistas del predio Vista Alta I",
+      "placeholderLabel": "Fotografía de avance y accesos de Vista Alta I pendiente de entrega del cliente"
+    }
+  ],
+  "videos": [
+    {
+      "id": "va1-vid-1",
+      "title": "Recorrido aéreo y avance de obra — Vista Alta I",
+      "description": "Material audiovisual del predio y su entorno en Villa Bastías.",
+      "status": "pending",
+      "placeholderLabel": "Video de avance de obra de Vista Alta I pendiente de entrega del cliente"
+    }
+  ],
+  "closingBand": {
+    "eyebrow": "Asesoramiento personalizado",
+    "title": "¿Querés recibir más información sobre Vista Alta I?",
+    "ctaLabel": "Dejar una consulta"
+  }
+}
