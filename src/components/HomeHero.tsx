@@ -204,9 +204,9 @@ export function HomeHero() {
       <div className="relative w-full">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 -top-36 bottom-0 -z-10 bg-linear-to-b from-ink/0 via-ink/65 via-[9rem] to-ink/80 lg:mask-r-from-55%"
+          className="home-hero-shade pointer-events-none absolute inset-x-0 -top-36 bottom-0 -z-10"
         />
-        <div className="mx-auto max-w-editorial px-5 pb-9 sm:px-6 sm:pb-14 lg:px-10 lg:pb-[clamp(3rem,9svh,7rem)]">
+        <div className="home-hero-content mx-auto max-w-editorial px-5 pb-9 sm:px-6 sm:pb-14 lg:px-10">
           <Eyebrow tone="light" className="text-paper! home-horizon-eyebrow">{homeHero.eyebrow}</Eyebrow>
           <h1 className="mt-3 max-w-[9.6em] font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] tracking-[-0.025em] sm:mt-4">
             {homeHero.titlePrefix}{' '}

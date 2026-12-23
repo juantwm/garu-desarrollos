@@ -71,4 +71,24 @@ describe('Contexto de la consulta del Home', () => {
     fireEvent.change(screen.getByLabelText('Desarrollo de la consulta'), { target: { value: '' } });
     expect(whatsappMessage()).not.toContain('Villa Bastías');
   });
+  it('conserva la referencia real del plano fuente de Villa Bastías', async () => {
+    const fetchMock=vi.fn<typeof fetch>(async()=>new Response(JSON.stringify({ok:true,idConsulta:'MOCK'}),{status:201}));
+    vi.stubGlobal('fetch',fetchMock);
+    openHome('/?proyecto=vista-alta-i&parcela=villa-b-05#contacto');
+    expect(screen.getByText('Manzana B, lote 5')).toBeInTheDocument();
+    expect(whatsappMessage()).toContain('Manzana B, lote 5');
+    fireEvent.change(screen.getByLabelText(/nombre y apellido/i),{target:{value:'Prueba local'}});
+    fireEvent.change(screen.getByLabelText(/teléfono/i),{target:{value:'+54 9 2622 555123'}});
+    fireEvent.change(screen.getByLabelText(/localidad/i),{target:{value:'Tupungato'}});
+    fireEvent.change(screen.getByLabelText(/¿en qué podemos ayudarte\?/i),{target:{value:'Consulta sintética de prueba automatizada.'}});
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button',{name:'Enviar consulta'}));
+    await waitFor(()=>expect(screen.getByRole('status')).toHaveTextContent(/consulta recibida/i));
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)).consulta).toContain('Vista Alta Villa Bastías · Manzana B, lote 5');
+  });
+  it('valida la referencia fuente del lote El Peral', () => {
+    openHome('/?proyecto=vista-alta-el-peral&parcela=peral-f-15#contacto');
+    expect(screen.getByText('Manzana F, lote 15')).toBeInTheDocument();
+    expect(whatsappMessage()).toContain('Manzana F, lote 15 en Vista Alta El Peral');
+  });
 });

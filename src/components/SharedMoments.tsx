@@ -249,7 +249,7 @@ export function SharedMoments() {
       </div>
       <dialog className="viewer" ref={dialogRef} aria-labelledby={dialogId} onClose={closePhoto}>
         <div className="viewer-top">
-          <h3 className="viewer-title" id={dialogId}>{selected?.label ?? 'Foto ampliada'}</h3>
+          <h3 className="sr-only" id={dialogId}>{selected?.label ?? 'Foto ampliada'}</h3>
           <form method="dialog"><button className="close" autoFocus aria-label="Cerrar foto y volver a la galería">Volver <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" strokeWidth="1.4"/></svg></button></form>
         </div>
         {selected && <img ref={imageRef} className="viewer-image" width={selected.width} height={selected.height} alt={selected.alt} src={url(selected)} hidden={imageError} onError={() => setImageError(true)} />}

@@ -5,7 +5,8 @@ import { SiteLayout } from './components/layout/SiteLayout';
 import { ContactSection } from './features/contact-form/ContactSection';
 import { PrivacyModal } from './features/contact-form/PrivacyModal';
 import { HomePage } from './pages/HomePage';
-const ProjectPage = lazy(() => import('./pages/ProjectPage').then((module) => ({ default: module.ProjectPage })));
+const ElPeralPage = lazy(() => import('./pages/ElPeralPage').then((module) => ({ default: module.ElPeralPage })));
+const VillaBastiasPage = lazy(() => import('./pages/VillaBastiasPage').then((module) => ({ default: module.VillaBastiasPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
 
 function RouteLoading() {
@@ -278,11 +279,11 @@ export function App() {
         />
         <Route
           path="/vista-alta-i"
-          element={<Suspense fallback={<RouteLoading />}><ProjectPage projectId="vista-alta-i" /></Suspense>}
+          element={<Suspense fallback={<RouteLoading />}><VillaBastiasPage /></Suspense>}
         />
         <Route
           path="/vista-alta-el-peral"
-          element={<Suspense fallback={<RouteLoading />}><ProjectPage projectId="vista-alta-el-peral" /></Suspense>}
+          element={<Suspense fallback={<RouteLoading />}><ElPeralPage /></Suspense>}
         />
         <Route path="*" element={<Suspense fallback={<RouteLoading />}><NotFoundPage /></Suspense>} />
       </Routes>

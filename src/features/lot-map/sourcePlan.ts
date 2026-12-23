@@ -39,9 +39,9 @@ function isPath(value: unknown): value is string {
     /^[Mm][MmLlHhVvCcSsQqTtAaZz0-9Ee+.,\s-]+$/.test(value);
 }
 
-export function getLocalSourcePlan(projectId: ProjectSlug): SourcePlan | undefined {
-  if (!isLocalPlanPreview()) return undefined;
-  const raw = asRecord(documents[`./source-plans/${projectId}.json`]);
+/** Validación pura del plano fuente, reutilizable por una ruta dedicada. */
+export function parseSourcePlan(value: unknown): SourcePlan | undefined {
+  const raw = asRecord(value);
   if (!raw || typeof raw.viewBox !== 'string' || !Array.isArray(raw.parcels) || !raw.parcels.length) {
     return undefined;
   }
@@ -82,4 +82,10 @@ export function getLocalSourcePlan(projectId: ProjectSlug): SourcePlan | undefin
   }
 
   return { viewBox: dimensions.join(' '), width, height, parcels, linework };
+}
+
+/** Conserva el comportamiento original: solo devuelve planos en el preview local. */
+export function getLocalSourcePlan(projectId: ProjectSlug): SourcePlan | undefined {
+  if (!isLocalPlanPreview()) return undefined;
+  return parseSourcePlan(documents[`./source-plans/${projectId}.json`]);
 }

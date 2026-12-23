@@ -139,3 +139,46 @@ ALLOWED_ORIGIN=https://tudominio.com
 * \[ \] Entradas que comiencen con `=`, `+`, `-` o `@` se guardan como texto plano sin ejecutarse como fórmulas.
 
 * \[ \] Hacer clic en cualquier botón de WhatsApp **no** genera filas en Google Sheets.
+
+## Revisión editorial de Vista Alta Villa Bastías (22/12/2026)
+
+Alcance autorizado: únicamente /vista-alta-i, siete secciones (identidad, presentación, entorno, infraestructura, explorador de parcelas, ubicación y cierre comercial). Se conserva Inicio, El Peral, navegación global, rutas, integración del formulario y backend. La referencia cartográfica procede del plano fuente: las parcelas de ejemplo del MVP no representan superficies ni disponibilidades definitivas. Sin coordenada exacta confirmada, la ubicación será la localidad y se identificará explícitamente lo pendiente. Material real de obra no equivale a certificación de servicio ejecutado. La consulta de parcela por WhatsApp conserva la referencia del plano; el formulario de Inicio sigue usando su contrato actual y queda pendiente validar la correspondencia oficial de identificadores. Sin commit, push o deploy para esta revisión.
+
+### Iteración editorial 2 (Villa Bastías)
+
+La presentación y el entorno se reúnen en una única sección territorial, sustituyendo dos bloques extensos por una composición variada y compacta. Se mantienen seis secciones, incluido el explorador protagonista. El mapa fuente, sus referencias, CTAs y anclas existentes no se alteran por esta renovación. Se preservan Home, El Peral, layout global y backend. Solo revisión local: sin commit, push ni deploy.
+
+### Iteración editorial 3 (Villa Bastías)
+
+Orden aprobado: hero intacto, presentación e infraestructura integrada sin fotografías, plano inmediato, galería de material real, ubicación concisa, cierre y footer intactos. Componentes editoriales parametrizados para reutilización futura en El Peral, sin modificar esa ruta. No cambiar geometría ni interacciones del plano, ni introducir datos comerciales o duplicar imágenes; sin publicación.
+
+### Plano técnico Villa Bastías — cotas documentadas
+
+El PDF aportado el 23/12/2026 es un anteproyecto de loteo de octubre de 2024, exportado en agosto de 2025. Las cinco manzanas y 100 referencias coinciden con el trazado actual; no figura visación o revisión definitiva. Incorporar solo superficies y cotas transcritas y cotejadas, marcar discrepancias/no legibles y disponibilidad pendiente. Sin inferir medidas de coordenadas SVG. Cotas únicamente en parcela seleccionada, con lista accesible y zoom. Sin publicación.
+
+RVB-12: reemplazo exclusivo de la fotografia del hero de Villa Bastias con el recurso provisto por el usuario; Home y El Peral permanecen intactos.
+
+
+### RVB-13 — Presentación e infraestructura prevista
+
+Alcance aprobado: refinar exclusivamente el bloque reutilizable de presentación e infraestructura de Villa Bastías. Conservar hero, plano, demás secciones, Home y El Peral. Copy literal suministrado, tres diagramas originales sin fotos ni afirmaciones de ejecución y aviso conjunto. Animación breve de lectura editorial al entrar al viewport, sin controlar el desplazamiento; alternativas estáticas con movimiento reducido o sin IntersectionObserver. Solo revisión local; sin dependencias ni publicación.
+
+RVB-14/15: retirar solo galeria Villa Bastias, preservar fotos y componente reutilizable; conectar plano con localidad y cierre arena. El usuario eligio enlace Google Maps sin previsualizacion por ahora.
+
+RVB-16: alternativas del laboratorio descartadas; conservar Hero actual y modificar solo encuadre/sombreado neutro del texto y etiqueta inferior.
+
+RVB-16 ajuste final aprobado: retirar tambien la sombra localizada y el text-shadow. Mantener posicion, composicion y foto sin capas ni filtros.
+
+RVB-17: nueva indicacion del usuario: recuperar cielo y cordillera, priorizar equilibrio con el predio; leve aumento de altura desktop si hace falta, degradado negro neutro 45-55% a la izquierda y transparente cerca del centro. Mobile conserva foto y bloque de texto separados.
+
+RVB-17 detalle: header reserva 77/65px pero barra compacta usa 68/58px. Ajustar altura del wrapper al alto real exclusivamente en ruta Villa Bastias mediante selector :has, mantener navbar y demas rutas sin cambios.
+
+RVB-18: retirar solo leyenda introductoria del plano editorial Villa Bastias, conservar datos del anteproyecto, cotas y disponibilidad a confirmar; vista no editorial intacta.
+
+RVB-19: integrar A+B simplificado en ruta Villa Bastias; plano completo sin zoom/pan/filtros, selector y limpieza, ficha aislada con cotas literales, datos de fuente y disponibilidad, contexto WA/formulario validado por ID. Componente reusable, resto intacto. QA responsive y capturas.
+
+RVB-20: titular principal de portadas individuales Villa Bastias y El Peral sin prefijo Vista Alta; nombres comerciales de datos, Home, SEO, rutas y contacto intactos.
+
+RVB-21: refinar A+B aprobado; aumentar encuadre completo y contraste de manzanas, ampliar dibujo de lote entre 30-40%, cotas accesibles, retirar tabla visual si son legibles, restaurar observaciones plegadas y explicitar aristas pendientes, mantener seleccion verde y contactos. No cambios en datos ni otras secciones.
+
+REP-01: implementar El Peral reutilizando la pagina individual, contenido y fotografia propios, plano fuente cotejado con PDF 5-Proyecto (98 referencias dibujadas, nota de 97 pendiente), cotas y superficies solo literales, consultas contextuales, sin galerias ni publicacion. Mantener Villa y Home visualmente intactos.

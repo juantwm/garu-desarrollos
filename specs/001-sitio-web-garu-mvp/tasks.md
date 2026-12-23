@@ -212,3 +212,80 @@ Plan de ejecución atómico derivado de `specs/001-sitio-web-garu-mvp/spec.md` y
 
 - [x] **T-34 - Integrar el video de Ga/Ru en Inicio (RF-2.4)**
   - Verificar en escritorio y celular el encuadre, el título, ambas acciones, la pausa y la imagen fija ante error o movimiento reducido.
+
+## Revisión local de Villa Bastías (RVB)
+
+- [x] **T-RVB-01 — Composición editorial de siete secciones:** componentes propios, recursos reales, sin datos nuevos sin confirmar.
+- [x] **T-RVB-02 — Explorador fuente y CTA contextual:** geometría existente sin cambios, selección y zoom accesibles, consulta con contexto válido; sin superficies/estados inventados.
+- [x] **T-RVB-03 — Integración aislada y navegación:** lazy route dedicada, deep links, foco, CTA; preservar Home/El Peral/Header/Footer/backend.
+- [x] **T-RVB-04 — QA local:** typechecks, pruebas, build, navegador desktop/mobile, teclado, reducción de movimiento y regresiones; sin publicación.
+
+Validación local: TypeScript frontend/Worker, 71 pruebas Vitest, build de producción temporal, Chrome y WebKit automatizado (320–1920 px, horizontal, movimiento reducido), 100 referencias del plano intactas, foco/anclas, selección lista/teclado, zoom y enlaces WhatsApp contextuales; Inicio y El Peral sin regresiones en los flujos probados. No se realizaron envíos comerciales ni publicación. Pendientes antes de producción: Safari físico, pin/accesos exactos, inventario comercial y su enlace validado con el formulario, y evidencia/estado de servicios definitivo.
+
+### Iteración 2 — RVB-06 y RVB-07
+
+- [x] **T-RVB-05 — Composición compacta:** fusionar territorio, reducir altura y variar composiciones; conservar recursos aprobados.
+- [x] **T-RVB-06 — QA local de iteración 2:** repetir typecheck, pruebas y build; comparar altura, mapa, accesibilidad, movimiento reducido, navegación y aislamiento.
+
+Validación iteración 2: typecheck frontend/Worker, 71/71 pruebas Vitest y build temporal correctos; 10/10 combinaciones de Chrome y WebKit automatizado, 320–1920 px, orientación horizontal y movimiento reducido. Comparación de altura total Villa (sin Header/Footer): escritorio 1440×900, 4738→3924 px (-17,2 %), territorio 1420→577 px, SVG 813×558→1049×849 px; móvil 393×852, 4905→4422 px (-9,85 %), territorio 1223→1024 px y SVG 359×291 px. Seis secciones, H1 e ID de plano únicos, 100 referencias, estados de selección/zoom, anclas accesibles y WhatsApp contextual; Home/El Peral conservados en ambas compilaciones. Cero solicitudes comerciales. Safari físico, pin del desarrollo, accesos e inventario definitivo siguen pendientes. Sin commit, push ni deploy.
+
+### Iteración 3 — RVB-08 a RVB-10
+
+- [x] **T-RVB-07 — Recorrido comercial:** fusionar información y servicios; plano antes de galería; ubicación compacta; componentes independientes.
+- [x] **T-RVB-08 — QA local:** validar estructura y recursos únicos, responsive, anclas, mapa y regresiones; typecheck, pruebas y build.
+
+Validación iteración 3: TypeScript frontend/Worker y build temporal correctos; 76/76 pruebas (5 nuevas, incluidos casos galería vacía, 1/2/3 fotos y duplicados). Chrome a 320, 393, 768 y 1440 px y WebKit automatizado a 393 px: orden aprobado, 4 fotos únicas (hero + 3 galería), 3 ilustraciones, 100 referencias de parcela, selección/zoom/anclas y movimiento reducido; sin desbordamientos, errores ni envíos. Home y El Peral comprobados sin secciones nuevas. Altura 1440: 3924 a 3463 px; 393: 4422 a 4069 px. Sin commit, push ni deploy.
+
+### Plano técnico — RVB-11
+
+- [x] **T-RVB-09 — Cotejo y catálogo:** leer PDF, cotejar independientemente, registrar superficies/cotas verificadas y pendientes.
+- [x] **T-RVB-10 — Representación:** cotas de selección y ficha, zoom, accesibilidad y controles existentes.
+- [x] **T-RVB-11 — QA local:** pruebas de parser, polígonos de 4/5/6 lados, selección/zoom/estado inicial, build y regresiones.
+
+Validacion RVB-11: 100 superficies del anteproyecto, 392 de 412 segmentos con cotas cotejadas; 20 sin asociacion por simplificaciones del trazado en 9 lotes. 86/86 Vitest, TypeScript y build correctos. Chrome 320/393/1440 y WebKit 393: 12 parcelas por configuracion, sin colisiones de cotas ni numeros en la muestra. Vigencia documental y disponibilidad pendientes.
+
+- [x] **T-RVB-12 - Hero Villa Bastias:** optimizar imagen nueva y validar desktop/mobile sin afectar otras paginas.
+
+
+### RVB-13 — Refinamiento de presentación e infraestructura
+
+- [x] **T-RVB-13 — Bloque compacto y entrada editorial:** copy literal, aviso común, infraestructura prevista, SVG originales, composición horizontal adaptable, transición única sin scroll forzado, fallback accesible, pruebas y verificación local. Solo datos, componente/CSS de overview y tests correspondientes; sin commits ni deploy.
+
+Validación RVB-13: TypeScript frontend/Worker, 89/89 Vitest (13 suites, tres pruebas nuevas), build de producción temporal correcto. Chrome 320/393/768/1024/1440/1920 px y WebKit automatizado 393/1440 px: sin desbordamiento, etiquetas completas y tres diagramas sin fotos. Altura anterior→nueva: 320 711→485 px, 393 665→466 px, 768 430→374 px, 1024 345→306 px y 1440 417→378 px. Secuencia única de 920 ms observada en Chrome/WebKit, no repite al regresar; preferencia reducida y cambio en vivo muestran contenido completo. Home y El Peral cargan sin el módulo nuevo, sin errores ni desbordamiento en los recorridos probados. Sin commit, push, deploy ni solicitudes externas.
+
+- [x] **T-RVB-14 - Retirar galeria:** instancia y ancla retiradas; fotos intactas, Chrome y WebKit 393/1440 sin hueco residual ni errores.
+
+- [x] **T-RVB-15 - Ubicacion y cierre:** enlace a localidad, sin mapa; cierre arena con CTA primario verde y secundario borde verde. QA local.
+
+Validacion RVB-15: Chrome 320/393/1440 y WebKit 393/1440; enlace localidad y WhatsApp sin solicitudes comerciales; fondo arena, footer intacto, galeria ausente, cero desbordes, TypeScript y build correctos.
+
+- [x] **T-RVB-16 - Refinar Hero original:** foto sin tinte, sombra localizada, encuadre y caption retirado; QA local.
+
+Validacion RVB-16: Chrome 393/1024/1440/1920 y WebKit 393/1440, imagen decodificada, sin filtro ni etiqueta, sombra neutra solo bajo el texto en desktop, sin desbordes ni errores, altura conservada, TypeScript, Vitest y build correctos. Safari fisico pendiente. Sin commit, push ni deploy.
+
+RVB-16 ajuste final aprobado: retirar tambien la sombra localizada y el text-shadow. Mantener posicion, composicion y foto sin capas ni filtros.
+
+- [x] **T-RVB-17 - Encuadre equilibrado:** conservar Hero original, cielo/cordillera y predio, sombra negra progresiva solo desktop. QA local.
+
+RVB-17 detalle: header reserva 77/65px pero barra compacta usa 68/58px. Ajustar altura del wrapper al alto real exclusivamente en ruta Villa Bastias mediante selector :has, mantener navbar y demas rutas sin cambios.
+
+QA RVB-17: encuadre y contraste visual Chrome 393/1024/1440/1920 y WebKit 393/1440; franja 7/9px eliminada, gap 0px, reserva El Peral intacta; typecheck/build correctos. Sin commit ni push.
+
+RVB-18: retirar solo leyenda introductoria del plano editorial Villa Bastias, conservar datos del anteproyecto, cotas y disponibilidad a confirmar; vista no editorial intacta.
+
+RVB-19: integrar A+B simplificado en ruta Villa Bastias; plano completo sin zoom/pan/filtros, selector y limpieza, ficha aislada con cotas literales, datos de fuente y disponibilidad, contexto WA/formulario validado por ID. Componente reusable, resto intacto. QA responsive y capturas.
+
+RVB-20: titular principal de portadas individuales Villa Bastias y El Peral sin prefijo Vista Alta; nombres comerciales de datos, Home, SEO, rutas y contacto intactos.
+
+RVB-20 ajustes: bloque Villa hero subido 28px desktop; notas tecnicas individuales no visibles, se conservan en catalogo y la ficha conserva la aclaracion de anteproyecto y cotas no confirmadas.
+
+RVB-21: refinar A+B aprobado; aumentar encuadre completo y contraste de manzanas, ampliar dibujo de lote entre 30-40%, cotas accesibles, retirar tabla visual si son legibles, restaurar observaciones plegadas y explicitar aristas pendientes, mantener seleccion verde y contactos. No cambios en datos ni otras secciones.
+
+RVB-22: eliminar avisos repetitivos del plano y referencia visible en cierre. Disponibilidad desconocida se presenta Sin informacion; lados no documentados Sin cota y conteo documental. Datos fuente, observaciones plegadas y contexto de consultas intactos.
+
+REP-01: implementar El Peral reutilizando la pagina individual, contenido y fotografia propios, plano fuente cotejado con PDF 5-Proyecto (98 referencias dibujadas, nota de 97 pendiente), cotas y superficies solo literales, consultas contextuales, sin galerias ni publicacion. Mantener Villa y Home visualmente intactos.
+
+REP-01 completado: 98 referencias SVG cotejadas, 34 superficies y 115/410 cotas impresas; 64 superficies y 295 aristas sin dato individual; visacion vacia, discrepancia 97/98. TypeScript frontend/worker, 95/95 Vitest y build OK. Chrome 320/393/768/1366/1440 y WebKit 393/1440 sin desbordes; 98 selecciones con cotas y enlaces contextuales sin solicitudes reales; Home/Villa verificados. Sin commit, push ni deploy.
+
+
+REP-02: Revisión de cotas repetidas en El Peral, mediante congruencia de tramos del PDF vectorial original y cotejo de cotas literales. 133 cotas adicionales trazadas a su referencia impresa (248/410 en total). Superficies, disponibilidad y geometría sin cambios. Se conservan 162 aristas sin dato suficiente; sin publicación.

@@ -8,6 +8,9 @@
 .garu-nav[data-compact]{--nav-height:58px}
 .garu-nav-bar{position:relative;isolation:isolate;height:var(--nav-height);pointer-events:auto;transition:height 240ms var(--ease-editorial);background:linear-gradient(to bottom, rgb(35 45 41 / 85%),rgb(35 45 41 / 72%))}
 .garu-nav-bar::before{content:"";position:absolute;inset:100% 0 auto;height:68px;background:linear-gradient(to bottom,rgb(35 45 41 / 72%),transparent);opacity:1;pointer-events:none;transition:opacity 240ms var(--ease-editorial);z-index:-1}
+/* Soften only the transparent Home state; keep the solid bar and its transition. */
+.garu-nav[data-navbar-home]:not([data-solid]) .garu-nav-bar{background:linear-gradient(to bottom,rgb(0 0 0 / 64%),rgb(0 0 0 / 58%))}
+.garu-nav[data-navbar-home]:not([data-solid]) .garu-nav-bar::before{height:38px;background:linear-gradient(to bottom,rgb(0 0 0 / 58%),transparent)}
 .garu-nav[data-solid] .garu-nav-bar{background:var(--color-cream);box-shadow:0 1px 0 var(--color-line)}
 .garu-nav[data-solid] .garu-nav-bar::before{opacity:0}
 .garu-nav-inner{max-width:var(--container-editorial);height:100%;margin-inline:auto;padding-inline:16px;display:flex;align-items:center;justify-content:space-between;gap:20px}

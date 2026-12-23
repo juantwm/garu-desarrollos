@@ -1,0 +1,983 @@
+{
+  "source": {
+    "title": "Anteproyecto de loteo Ga/Ru",
+    "date": "octubre de 2024",
+    "status": "anteproyecto",
+    "filename": "Villa bastias plano.pdf",
+    "sha256": "1E5E7DFA124C91022219ADD36C827A7B5C1C9D6E84DBB25BC104F07C6FCD273C",
+    "exportDate": "2025-08-23",
+    "notes": "100 parcelas cotejadas con dos lecturas; geometría simplificada, visación no confirmada. La suma de las áreas impresas de C da 8410.99 m², total impreso 8411.00 m²; preservar valores por lote."
+  },
+  "parcels": {
+    "villa-a-01": {
+      "surfaceM2": "272.51",
+      "sides": [
+        "10.00",
+        "27.16",
+        "10.00",
+        "27.34"
+      ]
+    },
+    "villa-a-02": {
+      "surfaceM2": "270.76",
+      "sides": [
+        "10.00",
+        "26.99",
+        "10.00",
+        "27.16"
+      ]
+    },
+    "villa-a-03": {
+      "surfaceM2": "269.02",
+      "sides": [
+        "10.00",
+        "26.81",
+        "10.00",
+        "26.99"
+      ]
+    },
+    "villa-a-04": {
+      "surfaceM2": "267.27",
+      "sides": [
+        "10.00",
+        "26.64",
+        "10.00",
+        "26.81"
+      ]
+    },
+    "villa-a-05": {
+      "surfaceM2": "265.53",
+      "sides": [
+        "10.00",
+        "26.47",
+        "10.00",
+        "26.64"
+      ]
+    },
+    "villa-a-06": {
+      "surfaceM2": "263.78",
+      "sides": [
+        "26.47",
+        "10.00",
+        "26.29",
+        "10.00"
+      ]
+    },
+    "villa-a-07": {
+      "surfaceM2": "262.04",
+      "sides": [
+        "26.29",
+        "10.00",
+        "26.12",
+        "10.00"
+      ]
+    },
+    "villa-a-08": {
+      "surfaceM2": "260.29",
+      "sides": [
+        "10.00",
+        "25.94",
+        "10.00",
+        "26.12"
+      ]
+    },
+    "villa-a-09": {
+      "surfaceM2": "258.55",
+      "sides": [
+        "10.00",
+        "25.77",
+        "10.00",
+        "25.94"
+      ]
+    },
+    "villa-a-10": {
+      "surfaceM2": "256.80",
+      "sides": [
+        "10.00",
+        "25.59",
+        "10.00",
+        "25.77"
+      ]
+    },
+    "villa-a-11": {
+      "surfaceM2": "255.06",
+      "sides": [
+        "10.00",
+        "25.42",
+        "10.00",
+        "25.59"
+      ]
+    },
+    "villa-a-12": {
+      "surfaceM2": "253.31",
+      "sides": [
+        "10.00",
+        "25.24",
+        "10.00",
+        "25.42"
+      ]
+    },
+    "villa-a-13": {
+      "surfaceM2": "251.57",
+      "sides": [
+        "10.00",
+        "25.07",
+        "10.00",
+        "25.24"
+      ]
+    },
+    "villa-a-14": {
+      "surfaceM2": "249.82",
+      "sides": [
+        "10.00",
+        "24.90",
+        "10.00",
+        "25.07"
+      ]
+    },
+    "villa-a-15": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "10.48",
+        "24.71",
+        "10.48",
+        "24.90"
+      ]
+    },
+    "villa-a-16": {
+      "surfaceM2": "316.91",
+      "sides": [
+        "12.88",
+        "24.49",
+        "12.88",
+        "24.71"
+      ]
+    },
+    "villa-a-17": {
+      "surfaceM2": "272.92",
+      "sides": [
+        "2.33",
+        "8.84",
+        "24.45",
+        "11.16",
+        "24.49"
+      ]
+    },
+    "villa-a-18": {
+      "surfaceM2": "272.92",
+      "sides": [
+        "11.16",
+        "24.45",
+        "11.16",
+        "24.45"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (4,00 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-b-01": {
+      "surfaceM2": "1739.90",
+      "sides": [
+        "26.59",
+        "68.84",
+        "23.99",
+        "68.79"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (4,00 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-b-02": {
+      "surfaceM2": "238.05",
+      "sides": [
+        "23.99",
+        "10.01",
+        "23.62",
+        "10.00"
+      ]
+    },
+    "villa-b-03": {
+      "surfaceM2": "234.28",
+      "sides": [
+        "23.62",
+        "10.01",
+        "23.24",
+        "10.00"
+      ]
+    },
+    "villa-b-04": {
+      "surfaceM2": "318.92",
+      "sides": [
+        "23.24",
+        "6.08",
+        "11.88",
+        "23.08",
+        "10.00"
+      ]
+    },
+    "villa-b-05": {
+      "surfaceM2": "336.99",
+      "sides": [
+        "23.08",
+        null,
+        "27.52",
+        "11.42"
+      ],
+      "notes": [
+        "El fondo figura dividido en tramos de 10,29 m y 1,59 m en el PDF; el trazado digital los reúne en una sola arista. Pendiente de ajuste geométrico.",
+        "El anteproyecto incluye un detalle separado de ochava (4,00 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-c-01": {
+      "surfaceM2": "253.54",
+      "sides": [
+        "10.00",
+        "25.05",
+        "9.94",
+        "25.66"
+      ]
+    },
+    "villa-c-02": {
+      "surfaceM2": "247.45",
+      "sides": [
+        "10.00",
+        "24.44",
+        "10.02",
+        "25.05"
+      ]
+    },
+    "villa-c-03": {
+      "surfaceM2": "241.36",
+      "sides": [
+        "24.44",
+        "10.00",
+        "23.83",
+        "10.02"
+      ]
+    },
+    "villa-c-04": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "11.07",
+        "23.16",
+        "11.09",
+        "23.83"
+      ]
+    },
+    "villa-c-05": {
+      "surfaceM2": "315.00",
+      "sides": [
+        "21.74",
+        "27.82",
+        null,
+        null,
+        "23.16"
+      ],
+      "notes": [
+        "El tramo de 5,81 m del PDF se subdivide en el trazado digital. No se distribuye esa cota entre aristas."
+      ]
+    },
+    "villa-c-06": {
+      "surfaceM2": "375.00",
+      "sides": [
+        "27.82",
+        null,
+        null,
+        "17.99",
+        "27.46",
+        "6.66"
+      ],
+      "notes": [
+        "El tramo de 3,17 m del PDF se subdivide en el trazado digital; correspondencia pendiente."
+      ]
+    },
+    "villa-c-07": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "27.46",
+        "9.48",
+        "27.38",
+        "9.48"
+      ]
+    },
+    "villa-c-08": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "27.38",
+        "9.51",
+        "27.32",
+        "9.51"
+      ]
+    },
+    "villa-c-09": {
+      "surfaceM2": "272.83",
+      "sides": [
+        "27.32",
+        "10.00",
+        "27.24",
+        "10.00"
+      ]
+    },
+    "villa-c-10": {
+      "surfaceM2": "272.04",
+      "sides": [
+        "27.24",
+        "10.00",
+        "27.16",
+        "10.00"
+      ]
+    },
+    "villa-c-11": {
+      "surfaceM2": "271.26",
+      "sides": [
+        "27.16",
+        "10.00",
+        "27.09",
+        "10.00"
+      ]
+    },
+    "villa-c-12": {
+      "surfaceM2": "270.47",
+      "sides": [
+        "27.09",
+        "10.00",
+        "27.01",
+        "10.00"
+      ]
+    },
+    "villa-c-13": {
+      "surfaceM2": "269.69",
+      "sides": [
+        "27.01",
+        "10.00",
+        "26.93",
+        "10.00"
+      ]
+    },
+    "villa-c-14": {
+      "surfaceM2": "268.90",
+      "sides": [
+        "26.93",
+        "10.00",
+        "26.85",
+        "10.00"
+      ]
+    },
+    "villa-c-15": {
+      "surfaceM2": "268.11",
+      "sides": [
+        "26.85",
+        "10.00",
+        "26.77",
+        "10.00"
+      ]
+    },
+    "villa-c-16": {
+      "surfaceM2": "270.42",
+      "sides": [
+        "26.77",
+        "10.12",
+        "26.69",
+        "10.12"
+      ]
+    },
+    "villa-c-17": {
+      "surfaceM2": "266.60",
+      "sides": [
+        "26.69",
+        "10.00",
+        "26.76",
+        "10.00"
+      ]
+    },
+    "villa-c-18": {
+      "surfaceM2": "267.12",
+      "sides": [
+        "26.76",
+        null,
+        "29.30",
+        "10.07"
+      ],
+      "notes": [
+        "El documento indica dos tramos de 8,15 m y 1,85 m donde el SVG tiene una sola arista."
+      ]
+    },
+    "villa-c-19": {
+      "surfaceM2": "641.20",
+      "sides": [
+        "29.30",
+        null,
+        "22.48",
+        "30.37",
+        "11.41"
+      ],
+      "notes": [
+        "El documento indica tramos de 5,13 m y 5,18 m donde el SVG tiene una arista continua."
+      ]
+    },
+    "villa-c-20": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "11.62",
+        "22.28",
+        "11.62",
+        "22.48"
+      ]
+    },
+    "villa-c-21": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "22.28",
+        "11.72",
+        "22.09",
+        "11.72"
+      ]
+    },
+    "villa-c-22": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "22.09",
+        "11.82",
+        "21.89",
+        "11.82"
+      ]
+    },
+    "villa-c-23": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "11.93",
+        "21.70",
+        "11.93",
+        "21.89"
+      ]
+    },
+    "villa-c-24": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.04",
+        "21.50",
+        "12.04",
+        "21.70"
+      ]
+    },
+    "villa-c-25": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.15",
+        "21.30",
+        "12.15",
+        "21.50"
+      ]
+    },
+    "villa-c-26": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.27",
+        "21.09",
+        "12.27",
+        "21.30"
+      ]
+    },
+    "villa-c-27": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "21.09",
+        "12.39",
+        "20.89",
+        "12.39"
+      ]
+    },
+    "villa-c-28": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.51",
+        "20.68",
+        "12.51",
+        "20.89"
+      ]
+    },
+    "villa-c-29": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.64",
+        "20.47",
+        "12.64",
+        "20.68"
+      ]
+    },
+    "villa-c-30": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.63",
+        "20.26",
+        "12.90",
+        "20.47"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (3,95 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-d-01": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "30.25",
+        "9.35",
+        "25.35",
+        "10.56"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (6,61 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-d-02": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "25.35",
+        "11.66",
+        "19.24",
+        "13.16"
+      ]
+    },
+    "villa-d-03": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.37",
+        "21.01",
+        "12.37",
+        "21.01"
+      ]
+    },
+    "villa-d-04": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.37",
+        "21.01",
+        "12.37",
+        "21.01"
+      ]
+    },
+    "villa-d-05": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.37",
+        "21.01",
+        "12.37",
+        "21.01"
+      ]
+    },
+    "villa-d-06": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.37",
+        null,
+        null,
+        null,
+        "21.01"
+      ],
+      "notes": [
+        "El PDF muestra un lote de lados 12,37 m y 21,01 m; el trazado incluye segmentos artificiales por una marca gráfica. No se asignan cotas a los fragmentos."
+      ]
+    },
+    "villa-d-07": {
+      "surfaceM2": "260.00",
+      "sides": [
+        null,
+        "12.37",
+        "21.01",
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "El PDF muestra un lote de lados 12,37 m y 21,01 m; el trazado incluye segmentos artificiales por una marca gráfica. No se asignan cotas a los fragmentos."
+      ]
+    },
+    "villa-d-08": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "21.01",
+        "12.37",
+        "21.01",
+        "12.37"
+      ]
+    },
+    "villa-d-09": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.37",
+        "21.01",
+        "12.37",
+        "21.01"
+      ]
+    },
+    "villa-d-10": {
+      "surfaceM2": "520.00",
+      "sides": [
+        "24.75",
+        "21.01",
+        "24.75",
+        "21.01"
+      ]
+    },
+    "villa-d-11": {
+      "surfaceM2": "157.80",
+      "sides": [
+        "21.01",
+        "4.00",
+        "21.19",
+        "13.30"
+      ]
+    },
+    "villa-d-12": {
+      "surfaceM2": "238.44",
+      "sides": [
+        "21.50",
+        "5.28",
+        "24.44",
+        "16.90"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (6,71 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-d-13": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.09",
+        "21.50",
+        "12.09",
+        "21.50"
+      ]
+    },
+    "villa-d-14": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.09",
+        "21.50",
+        "12.09",
+        "21.50"
+      ]
+    },
+    "villa-d-15": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.09",
+        "21.50",
+        "12.09",
+        "21.50"
+      ]
+    },
+    "villa-d-16": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.09",
+        "21.50",
+        "12.09",
+        "21.50"
+      ]
+    },
+    "villa-d-17": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "21.50",
+        "12.09",
+        "21.50",
+        "12.09"
+      ]
+    },
+    "villa-d-18": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.09",
+        "21.50",
+        "12.09",
+        "21.50"
+      ]
+    },
+    "villa-d-19": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.09",
+        "21.50",
+        "12.09",
+        "21.50"
+      ]
+    },
+    "villa-d-20": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.09",
+        "21.50",
+        "12.09",
+        "21.50"
+      ]
+    },
+    "villa-d-21": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "12.09",
+        "21.50",
+        "12.09",
+        "21.50"
+      ]
+    },
+    "villa-d-22": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "24.83",
+        "11.99",
+        "18.55",
+        "13.53"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (2,42 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-d-23": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "29.82",
+        "9.52",
+        "24.83",
+        "10.74"
+      ]
+    },
+    "villa-e-01": {
+      "surfaceM2": "277.04",
+      "sides": [
+        "29.39",
+        "10.39",
+        "23.95",
+        "11.73"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (6,61 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-e-02": {
+      "surfaceM2": "277.04",
+      "sides": [
+        "23.95",
+        "13.59",
+        "16.83",
+        "15.34"
+      ]
+    },
+    "villa-e-03": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "10.85",
+        "23.97",
+        "10.85",
+        "23.97"
+      ]
+    },
+    "villa-e-04": {
+      "surfaceM2": "520.00",
+      "sides": [
+        "21.69",
+        "23.97",
+        "21.69",
+        "23.97"
+      ]
+    },
+    "villa-e-05": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "10.85",
+        "23.97",
+        "10.85",
+        "23.97"
+      ]
+    },
+    "villa-e-06": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "10.85",
+        "23.97",
+        "10.85",
+        "23.97"
+      ]
+    },
+    "villa-e-07": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "23.97",
+        "10.85",
+        "23.97",
+        "10.85"
+      ]
+    },
+    "villa-e-08": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "10.85",
+        "23.97",
+        "10.85",
+        "23.97"
+      ]
+    },
+    "villa-e-09": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "10.85",
+        "23.97",
+        "10.85",
+        "23.97"
+      ]
+    },
+    "villa-e-10": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "10.85",
+        "23.97",
+        "10.85",
+        "23.97"
+      ]
+    },
+    "villa-e-11": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "10.85",
+        "23.97",
+        "10.85",
+        "23.97"
+      ]
+    },
+    "villa-e-12": {
+      "surfaceM2": "315.35",
+      "sides": [
+        "6.68",
+        "27.25",
+        "19.63",
+        "23.97"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (2,38 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-e-13": {
+      "surfaceM2": "319.61",
+      "sides": [
+        "11.41",
+        "6.80",
+        "16.42",
+        "14.80",
+        "22.40"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (4,04 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-e-14": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "11.60",
+        "22.40",
+        "11.60",
+        "22.40"
+      ]
+    },
+    "villa-e-15": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "11.60",
+        "22.40",
+        "11.60",
+        "22.40"
+      ]
+    },
+    "villa-e-16": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "11.60",
+        "22.40",
+        "11.60",
+        "22.40"
+      ]
+    },
+    "villa-e-17": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "11.60",
+        "22.40",
+        "11.60",
+        "22.40"
+      ]
+    },
+    "villa-e-18": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "11.60",
+        "22.40",
+        "11.60",
+        "22.40"
+      ]
+    },
+    "villa-e-19": {
+      "surfaceM2": "260.00",
+      "sides": [
+        null,
+        null,
+        "22.40",
+        "11.60",
+        null
+      ],
+      "notes": [
+        "El PDF muestra un lote de lados 11,60 m y 22,40 m; el trazado incluye segmentos artificiales por una marca gráfica. No se asignan cotas a los fragmentos."
+      ]
+    },
+    "villa-e-20": {
+      "surfaceM2": "260.00",
+      "sides": [
+        null,
+        null,
+        null,
+        "11.60",
+        "22.40"
+      ],
+      "notes": [
+        "El PDF muestra un lote de lados 11,60 m y 22,40 m; el trazado incluye segmentos artificiales por una marca gráfica. No se asignan cotas a los fragmentos."
+      ]
+    },
+    "villa-e-21": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "11.60",
+        "22.40",
+        "11.60",
+        "22.40"
+      ]
+    },
+    "villa-e-22": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "22.40",
+        "11.60",
+        "22.40",
+        "11.60"
+      ]
+    },
+    "villa-e-23": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "23.94",
+        "12.60",
+        "17.34",
+        "14.22"
+      ],
+      "notes": [
+        "El anteproyecto incluye un detalle separado de ochava (2,42 m²). La superficie mostrada es la de la tabla; no se descontó ni modificó el trazado."
+      ]
+    },
+    "villa-e-24": {
+      "surfaceM2": "260.00",
+      "sides": [
+        "29.08",
+        "9.81",
+        "23.94",
+        "11.07"
+      ]
+    }
+  }
+}

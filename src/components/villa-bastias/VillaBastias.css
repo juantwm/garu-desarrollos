@@ -1,0 +1,309 @@
+/* Villa Bastías — an editorial land survey. Strictly scoped to this route. */
+.villa-bastias {
+  --villa-gutter: clamp(20px, 5vw, 76px);
+  --villa-section-space: clamp(45px, 6.7vw, 96px);
+  --villa-gap: clamp(24px, 4vw, 66px);
+  --villa-ease: var(--ease-editorial, cubic-bezier(.22, 1, .36, 1));
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+.villa-bastias .villa-wrap,
+.villa-bastias .villa-bastias__closing-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--villa-gutter);
+}
+.villa-bastias :is(.villa-hero,.villa-bastias__map,.villa-bastias__closing) {
+  scroll-margin-top: 88px;
+}
+.villa-bastias :is(.villa-hero__copy,.villa-bastias__closing-copy) {
+  min-width: 0;
+}
+.villa-bastias .villa-eyebrow,
+.villa-bastias .villa-bastias__closing-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--color-green);
+  font: 600 12px/1.55 var(--font-sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.villa-bastias .villa-eyebrow::before,
+.villa-bastias .villa-bastias__closing-eyebrow::before {
+  content: '';
+  width: 25px;
+  height: 1px;
+  flex: none;
+  align-self: center;
+  background: var(--color-clay);
+}
+.villa-bastias .villa-section-title {
+  max-width: 17ch;
+  margin-top: 0;
+  font: 400 clamp(2.55rem, 4.15vw, 4.1rem)/.99 var(--font-display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.villa-bastias .villa-body,
+.villa-bastias .villa-hero__description {
+  max-width: 56ch;
+  margin-top: 16px;
+  font: 400 clamp(15px, 1.1vw, 16.5px)/1.65 var(--font-sans);
+  text-wrap: pretty;
+}
+.villa-bastias .villa-body + .villa-body { margin-top: 12px; }
+.villa-bastias .villa-hero__image { margin: 0; min-width: 0; }
+.villa-bastias .villa-hero__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.villa-bastias .villa-arrow {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  transition: transform 180ms var(--villa-ease);
+}
+@media(hover: hover) {
+  .villa-bastias .villa-button:hover .villa-arrow,
+
+  .villa-bastias .villa-hero__actions .villa-button--primary:hover .villa-arrow { transform: translateY(3px); }
+  .villa-bastias .villa-back:hover .villa-arrow { transform: translateX(-3px); }
+}
+/* Full-width survey of the real terrain: the right-hand horizon is deliberately untouched. */
+.villa-bastias .villa-hero {
+  background: var(--color-green-footer);
+  color: var(--color-cream);
+  border-bottom: 1px solid var(--color-line);
+}
+.villa-bastias .villa-hero__inner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: end;
+  min-height: clamp(520px, 69svh, 700px);
+  max-width: none;
+  padding-inline: 0;
+}
+.villa-bastias .villa-hero__image {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+  isolation: isolate;
+}
+.villa-bastias .villa-hero__image img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 56% 20%;
+  animation: villa-horizon-image 640ms var(--villa-ease) both;
+}
+/* Keep the right half of the photograph natural; neutral contrast only behind desktop copy. */
+.villa-bastias .villa-hero__copy {
+  grid-area: 1 / 1;
+  z-index: 3;
+  justify-self: start;
+  align-self: end;
+  width: min(49%, 600px);
+  margin-inline-start: max(var(--villa-gutter), calc((100% - 1288px) / 2));
+  padding-block: clamp(34px, 5vw, 70px);
+  color: var(--color-paper);
+}
+.villa-bastias .villa-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: clamp(16px, 2.3vw, 30px);
+  font: 500 13px/1.4 var(--font-sans);
+  color: var(--color-paper);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.villa-bastias .villa-hero__title {
+  font: 400 clamp(4.2rem, 7.1vw, 7rem)/.89 var(--font-display);
+  letter-spacing: -.036em;
+  text-wrap: balance;
+  max-width: 11ch;
+  margin: 0;
+  animation: villa-title-arrive 500ms var(--villa-ease) both;
+}
+.villa-bastias .villa-hero__title span { display: block; }
+.villa-bastias .villa-hero__copy .villa-eyebrow { margin-top: 18px; color: var(--color-sand); }
+.villa-bastias .villa-hero__description { max-width: 42ch; margin-top: 16px; }
+.villa-bastias .villa-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 24px;
+}
+.villa-bastias .villa-button,
+.villa-bastias .villa-bastias__closing-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  font: 600 14px/1.35 var(--font-sans);
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.villa-bastias .villa-button--primary {
+  border: 1px solid var(--color-green-close);
+  background: var(--color-green-close);
+  color: var(--color-paper);
+}
+.villa-bastias .villa-button--primary:hover { background: var(--color-green-footer); border-color: var(--color-green-footer); }
+.villa-bastias .villa-hero .villa-button--primary {
+  background: var(--color-cream);
+  border-color: var(--color-cream);
+  color: var(--color-green-footer);
+}
+.villa-bastias .villa-hero .villa-button--primary:hover { background: var(--color-sand); border-color: var(--color-sand); }
+.villa-bastias .villa-button--text {
+  color: var(--color-green-close);
+  border-bottom: 1px solid var(--color-green-close);
+  justify-content: flex-start;
+  padding-inline: 0;
+}
+.villa-bastias .villa-button--text:hover { color: var(--color-ink); border-color: var(--color-ink); }
+.villa-bastias .villa-hero .villa-button--text { color: var(--color-paper); border-color: var(--color-sand); }
+.villa-bastias .villa-hero .villa-button--text:hover { color: var(--color-sand); border-color: var(--color-paper); }
+@keyframes villa-horizon-image {
+  from { transform: scale(1.018); }
+  to { transform: none; }
+}
+@keyframes villa-title-arrive {
+  from { opacity: .8; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+.villa-bastias .villa-bastias__closing {
+  padding-block: clamp(34px, 4.6vw, 66px);
+  background: var(--color-sand);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-green-footer);
+}
+.villa-bastias .villa-bastias__closing-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  gap: 30px var(--villa-gap);
+  align-items: center;
+}
+.villa-bastias .villa-bastias__closing-eyebrow { color: var(--color-green-close); }
+.villa-bastias .villa-bastias__closing-title {
+  font: 400 clamp(2.7rem, 5.4vw, 5.3rem)/.98 var(--font-display);
+  letter-spacing: -.035em;
+  max-width: 16ch;
+  margin-block: 12px 18px;
+}
+.villa-bastias .villa-bastias__closing-description { color: var(--color-green-footer); font-size: 16px; line-height: 1.65; max-width: 50ch; }
+.villa-bastias .villa-bastias__closing-reference { color: var(--color-green-close); font-size: 13px; margin-top: 10px; }
+.villa-bastias .villa-bastias__closing-actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; max-width: 340px; justify-self: end; width: 100%; }
+.villa-bastias .villa-bastias__closing-cta { background: var(--color-green); color: var(--color-paper); border: 1px solid var(--color-green); }
+.villa-bastias .villa-bastias__closing-cta:hover { background: var(--color-green-hover); }
+.villa-bastias .villa-bastias__closing-cta--secondary { color: var(--color-green-footer); background: transparent; border-color: var(--color-green); }
+.villa-bastias .villa-bastias__closing-cta--secondary:hover { background: var(--color-green-close); color: var(--color-paper); }
+.villa-bastias :is(.villa-button,.villa-back,.villa-bastias__closing-cta):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+@media(max-width: 1199px) and (min-width: 900px) {
+  .villa-bastias .villa-hero__title { font-size: clamp(3.75rem, 7.35vw, 5.4rem); }
+
+}
+@media(max-width: 899px) {
+  .villa-bastias .villa-hero__inner {
+    display: block;
+    min-height: 0;
+  }
+  .villa-bastias .villa-hero__image {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .villa-bastias .villa-hero__image img { object-position: 60% center; }
+  .villa-bastias .villa-hero__copy {
+    width: auto;
+    margin: 0;
+    padding: 22px var(--villa-gutter) 36px;
+  }
+  .villa-bastias .villa-back { margin-bottom: 11px; min-height: 44px; }
+  .villa-bastias .villa-hero__title { font-size: clamp(3.25rem, 8.9vw, 5.5rem); max-width: 13ch; }
+  .villa-bastias .villa-hero__copy .villa-eyebrow { margin-top: 13px; }
+  .villa-bastias .villa-hero__description { margin-top: 13px; }
+  .villa-bastias .villa-hero__actions { margin-top: 18px; gap: 10px 20px; }
+
+}
+@media(max-width: 767px) {
+  .villa-bastias {
+    --villa-gutter: clamp(18px, 6vw, 32px);
+    --villa-section-space: clamp(38px, 7vw, 58px);
+    --villa-gap: 24px;
+  }
+  .villa-bastias .villa-bastias__closing-inner { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .villa-bastias .villa-hero__image { aspect-ratio: 4 / 3; }
+  .villa-bastias .villa-hero__title { font-size: clamp(3.35rem, 11.5vw, 5rem); }
+  .villa-bastias .villa-section-title { font-size: clamp(2.45rem, 8vw, 3.75rem); }
+  .villa-bastias .villa-body { margin-top: 12px; }
+
+  .villa-bastias .villa-bastias__closing-actions { max-width: 360px; justify-self: start; }
+}
+@media(max-width: 379px) {
+  .villa-bastias .villa-hero__title { font-size: clamp(2.95rem, 13vw, 3.4rem); }
+  .villa-bastias .villa-hero__actions { flex-direction: column; align-items: stretch; }
+  .villa-bastias .villa-button--text { justify-content: center; align-self: start; }
+  .villa-bastias .villa-eyebrow { letter-spacing: .1em; font-size: 11px; }
+  .villa-bastias .villa-eyebrow::before { width: 18px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .villa-bastias :is(.villa-hero__title,.villa-hero__image img) {
+    animation: none !important;
+    transform: none;
+    opacity: 1;
+  }
+  .villa-bastias :is(.villa-button,.villa-bastias__closing-cta,.villa-arrow) { transition: none; }
+  .villa-bastias .villa-arrow { transform: none !important; }
+}
+
+@media (min-width: 900px) {
+  .villa-bastias .villa-hero__image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgb(0 0 0 / .54) 0%, rgb(0 0 0 / .49) 23%, rgb(0 0 0 / .34) 37%, rgb(0 0 0 / .13) 49%, transparent 59%);
+  }
+}
+@media (min-width: 1200px) {
+  .villa-bastias .villa-hero__inner { min-height: clamp(520px, 82svh, 840px); }
+}
+@media (min-width: 1680px) {
+  .villa-bastias .villa-hero__image img { object-position: 56% 14%; }
+}
+
+/* The project header is always compact; remove its reserved Home transition space here only. */
+.garu-nav:has(+ main > .villa-bastias) { height: var(--nav-height); }
+
+@media (min-width: 900px) {
+  .villa-bastias .villa-hero__copy { align-self: center; transform: translateY(-12px); }
+}
+/* El Peral uses its own panorama, retaining the horizon and landscape. */
+@media(min-width:900px){.villa-bastias[data-development='vista-alta-el-peral'] .villa-hero__image img{object-position:50% 12%}}
+@media(max-width:899px){.villa-bastias[data-development='vista-alta-el-peral'] .villa-hero__image img{object-position:50% 50%}}
+/* El Peral's plan has a wider source aspect ratio; avoid unused vertical canvas on phones. */
+@media(max-width:767px){.villa-bastias[data-development='vista-alta-el-peral'] .arch-map__master{height:auto;aspect-ratio:1500/800}}

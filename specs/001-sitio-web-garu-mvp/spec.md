@@ -215,3 +215,58 @@ Todas las dependencias listadas a continuación corresponden a definiciones y en
 3. `[NECESITA ACLARACIÓN]` **Inventario definitivo de parcelas (~60 en total):** entrega del listado aprobado por desarrollo con identificación exacta de cada parcela/sector, superficie final en m² y estado inicial (`Disponible` / `No disponible`). *(Dependencia de Ga/Ru — bloqueante solo para publicación en producción, no para el desarrollo del MVP).*
 4. `[NECESITA ACLARACIÓN]` **Activos fotográficos y audiovisuales definitivos:** provisión de las fotografías reales, vistas aéreas y videos definitivos de ambos desarrollos para reemplazar los marcadores inertes de contenido pendiente. *(Dependencia de Ga/Ru — bloqueante solo para publicación en producción, no para el desarrollo del MVP).*
 5. `[NECESITA ACLARACIÓN]` **Aviso de privacidad final (Ley 25.326):** texto legal completo definitivo aprobado por Ga/Ru Desarrollos, identificador de versión del aviso y canal de contacto para ejercer derechos de acceso, rectificación o supresión de datos. *(Dependencia de Ga/Ru — bloqueante solo para publicación en producción, no para el desarrollo del MVP).*
+
+## 10. Revisión local autorizada — Vista Alta Villa Bastías
+
+- RVB-01: /vista-alta-i presenta una apertura propia, contexto editorial del predio, entorno y servicios previstos (Agua, Electricidad, Cordón cuneta), distinguiendo evidencia fotográfica de obra de servicios operativos. Se utilizan únicamente recursos y nombres confirmados; la información faltante se identifica.
+- RVB-02: el explorador usa el trazado fuente existente, sin recrear ni cambiar identificadores o geometría. Selección sincronizada por plano/lista, zoom accesible, ficha y WhatsApp contextual. No listar superficies ni disponibilidad de la maqueta como hechos. La leyenda representa únicamente selección y referencia cartográfica hasta confirmar datos reales.
+- RVB-03: sección Ubicación con Villa Bastías, Tupungato, Mendoza; mapa de localidad diferido o acceso externo identificado como localidad, sin inventar pin, distancias ni tiempos. Pin exacto, accesos definitivos y alineación foto/plano requieren confirmación.
+- RVB-04: cierre con Coordinar una visita y Consultar por WhatsApp asociados al desarrollo y, cuando exista, a la referencia seleccionada. El enlace al formulario conserva el proyecto; no afirmar contexto automático de una referencia cuyo ID fuente no pertenece al inventario actual. Pendiente correspondencia oficial para preselección en formulario.
+- RVB-05: mantener Home, El Peral, Header, Footer, rutas y backend intactos; no deps nuevas. Responsive 320–1920 px, teclado, foco, movimiento reducido y rendimiento Safari; versión solo local para revisión. RVB-02 y RVB-03 precisan el alcance de esta revisión sin modificar reglas comerciales generales del MVP ni autorizar publicación.
+
+### RVB — Iteración 2
+
+- RVB-06: compactar la ruta Villa Bastías y fusionar presentación + entorno en una sección territorial, con composiciones distintas por bloque, sin repetir estructura de tarjetas ni ampliar innecesariamente alturas. Mantener el contenido y hechos confirmados, la identidad visual, seis secciones (hero, territorio, infraestructura, explorador, ubicación, cierre) y todos los controles del plano.
+- RVB-07: preservar identificación, trazado y contexto de parcela, anclas externas existentes, responsive, teclado, movimiento reducido y los límites comerciales de RVB-01–05. No rediseñar otras rutas, alterar contratos ni publicar.
+
+### Iteración 3 — recorrido comercial y reutilización
+
+- RVB-08: el plano sigue inmediatamente al bloque compacto de presentación/infraestructura, con los tres servicios e ilustraciones existentes y sin fotografías adicionales; hero y cierre conservados.
+- RVB-09: una galería única de fotografías reales y obra, adaptable a 0, 1, 2 o más recursos, sin repetir la imagen del hero; ubicación sin datos repetidos ni coordenadas no verificadas.
+- RVB-10: componentes tipados independientes del loteo, sin implementar El Peral ni cambiar Home, layout, contratos, mapa o backend.
+
+### RVB-11 — Plano técnico con cotas
+
+- Usar exclusivamente cotas y superficies explícitas del PDF técnico, revisadas de manera independiente; asociar por manzana/lote y arista de geometría existente. Los casos sin correspondencia de segmento se informan sin estimar; anteproyecto no equivale a mensura aprobada.
+- Al elegir una parcela, conservar selección y CTA y mostrar únicamente sus cotas verificadas, orientadas por las aristas, junto con ficha de superficie y lados pendientes, sin inventar disponibilidad.
+- Mantener intactos trazado, IDs, zoom, navegación accesible, Home, El Peral y demás secciones. No cotas simultáneas ni overlay aéreo; movimiento reducido; no commit/push/deploy.
+
+RVB-12: usar la nueva vista panoramica suministrada para el hero de Villa Bastias, sin alterar el diseno, textos comerciales ni otras vistas.
+
+
+### RVB-13 — Refinamiento de presentación e infraestructura
+
+- Título: «Un lugar para construir tu futuro.». Introducción: «Vista Alta Villa Bastías es un desarrollo residencial ubicado en Tupungato, en el Valle de Uco, pensado para quienes buscan acceder a un terreno propio.».
+- Infraestructura prevista: Agua, Electricidad y Cordón cuneta, sin aclaraciones individuales. Aviso único: «Consultanos por el estado actual de las obras y los servicios.».
+- Mantener composición marfil, ilustraciones vectoriales originales, separadores finos, márgenes existentes y altura no mayor en tamaños representativos. Adaptación a mobile sin recortes.
+- Dibujar filete horizontal y revelar ilustraciones y nombres en secuencia izquierda a derecha al entrar en viewport, una sola vez en 800–1000 ms (tres servicios), sin scroll forzado ni dependencia. Con movimiento reducido, contenido estático completo. El componente recibe datos tipados para reutilización futura en El Peral; no aplicar cambios a otras secciones ni rutas.
+
+RVB-14: sin galeria en Villa Bastias, conservar recursos y conectar plano y ubicacion. RVB-15: ubicacion de localidad (acceso exacto no confirmado), enlace Google Maps sin imagen ni iframe por decision del usuario. Cierre arena, texto/CTA verde, altura reducida, footer intacto.
+
+RVB-16: Hero existente sin cambio de composicion, medidas, texto, CTA ni tipografia; fotografia sin tinte verde, sombra neutra localizada para lectura, encuadre hacia predio y sin pie visual.
+
+RVB-16 ajuste final aprobado: retirar tambien la sombra localizada y el text-shadow. Mantener posicion, composicion y foto sin capas ni filtros.
+
+RVB-17: nueva indicacion del usuario: recuperar cielo y cordillera, priorizar equilibrio con el predio; leve aumento de altura desktop si hace falta, degradado negro neutro 45-55% a la izquierda y transparente cerca del centro. Mobile conserva foto y bloque de texto separados.
+
+RVB-17 detalle: header reserva 77/65px pero barra compacta usa 68/58px. Ajustar altura del wrapper al alto real exclusivamente en ruta Villa Bastias mediante selector :has, mantener navbar y demas rutas sin cambios.
+
+RVB-18: retirar solo leyenda introductoria del plano editorial Villa Bastias, conservar datos del anteproyecto, cotas y disponibilidad a confirmar; vista no editorial intacta.
+
+RVB-19: integrar A+B simplificado en ruta Villa Bastias; plano completo sin zoom/pan/filtros, selector y limpieza, ficha aislada con cotas literales, datos de fuente y disponibilidad, contexto WA/formulario validado por ID. Componente reusable, resto intacto. QA responsive y capturas.
+
+RVB-20: titular principal de portadas individuales Villa Bastias y El Peral sin prefijo Vista Alta; nombres comerciales de datos, Home, SEO, rutas y contacto intactos.
+
+RVB-21: refinar A+B aprobado; aumentar encuadre completo y contraste de manzanas, ampliar dibujo de lote entre 30-40%, cotas accesibles, retirar tabla visual si son legibles, restaurar observaciones plegadas y explicitar aristas pendientes, mantener seleccion verde y contactos. No cambios en datos ni otras secciones.
+
+REP-01: implementar El Peral reutilizando la pagina individual, contenido y fotografia propios, plano fuente cotejado con PDF 5-Proyecto (98 referencias dibujadas, nota de 97 pendiente), cotas y superficies solo literales, consultas contextuales, sin galerias ni publicacion. Mantener Villa y Home visualmente intactos.

@@ -42,7 +42,7 @@ export function HomeInstitutional() {
             <img src="/institutional/equipo-garu-hd.webp" alt="Cinco personas posan en el predio con un cartel de Vista Alta, Villa Bastías." width={1200} height={900} loading="lazy" decoding="async" />
           </figure>
           <div className="home-institutional__statement">
-            <p>En Ga/Ru Desarrollos creemos que acceder a un terreno propio es el comienzo de un futuro mejor. Impulsamos proyectos residenciales en el Valle de Uco, acompañando el crecimiento de las familias y la comunidad.</p>
+            <p>En Ga/Ru Desarrollos impulsamos proyectos residenciales en el Valle de Uco, acompañando a las familias en el camino hacia su terreno propio.</p>
             <div className="home-institutional__principles">
               <article><h3>Nuestra misión</h3><p>Generar oportunidades para que más familias puedan acceder a un terreno propio, construir su patrimonio y proyectar su futuro.</p></article>
               <article><h3>Nuestra visión</h3><p>Ser una desarrolladora de referencia en la región, reconocida por la calidad de sus proyectos, la atención personalizada y su compromiso con la comunidad.</p></article>

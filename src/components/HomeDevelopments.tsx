@@ -149,7 +149,7 @@ export function HomeDevelopments() {
       <div className="home-developments__mast" ref={mastRef}>
         <p className="home-developments__eyebrow">Desarrollos vigentes</p>
         <h2 id={headingId}>Dos loteos <em>en Tupungato</em></h2>
-        <p className="home-developments__description">Explorá el plano interactivo de cada emprendimiento para conocer disponibilidad actualizada y superficies por parcela.</p>
+        <p className="home-developments__description">Explorá los planos de cada desarrollo y conocé las superficies de sus parcelas.</p>
       </div>
       <div className="home-developments__spread" ref={spreadRef}>
         {PROJECTS_LIST.map((project) => <DevelopmentCard key={project.id} project={project} />)}

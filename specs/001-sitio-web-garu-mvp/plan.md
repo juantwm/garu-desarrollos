@@ -684,3 +684,50 @@ Todo el plan respeta `docs/constitucion.md`, `AGENTS.md` y `DESIGN.md`, mantenie
 | **RNF-4** (Seguridad, secretos Cloudflare, Ley 25.326) | `functions/*`, `wrangler.toml`, CORS estricto, KV con IP hasheada | `contactos.test.ts` + auditoría de bundle sin secretos |
 | **RNF-5** (Mantenibilidad por datos estructurados sin tocar vistas) | `src/data/projects/*.json`, `src/data/*.ts` | Edición de estado de lote sin tocar componentes `.tsx` |
 | **RNF-6** (Español rioplatense/argentino consistente) | `src/data/siteCopy.ts`, `src/data/privacyPolicy.ts`, mensajes de validación/API | Revisión editorial completa en Hito A |
+
+## Revisión editorial local de Villa Bastías — Plan RVB
+
+1. Aisolar la ruta existente mediante lazy import de VillaBastiasPage y CSS scoped; no tocar Home, El Peral ni layout global.
+2. Componer secciones reutilizables con datos editoriales tipados y recursos reales locales. La animación inicia visible, se reduce respetando preferencias y no usa recorridos de scroll adicionales.
+3. Exportar parser puro del plano fuente y cargar directamente solo el JSON de Villa en su chunk. Reutilizar SourceLotMap con variante editorial y callback opcional; no alterar su comportamiento por defecto. Los datos orientativos del MVP no son datos comerciales.
+4. Integrar anclas directas y foco, CTA contextual por WhatsApp y formularios según contrato vigente; mapa diferido de la localidad sin coordenadas inventadas.
+5. Validar typecheck frontend/worker, tests y build local; visitar las rutas, verificar plano/lista, navegación, zoom, teclado, orientación y movimiento reducido. Validación física Safari y datos definitivos quedan pendientes.
+
+### Iteración 2 — compactación y variedad de Villa Bastías
+
+Fusionar presentación y entorno en VillaTerritory, conservando su ancla y fotografías verificadas; compactar únicamente CSS editorial de Villa, mantener el mapa fuente y sus interacciones, integración lazy, cierre contextual y ubicaciones sin inventar. Revisar dimensiones y proporciones en desktop/mobile frente a la iteración anterior, y repetir pruebas locales y build temporal.
+
+### Iteración 3 — simplificación del recorrido
+
+Extraer los componentes reutilizables de información/servicios, galería y ubicación en un módulo de desarrollo; recibir contenido tipado desde datos, conservar el hero y cierre aprobados, colocar el mapa existente antes de la galería y mantener las anclas. Validar orden, imágenes únicas, tamaños responsive, interacciones del plano, pruebas y compilación local.
+
+### RVB-11 — Cotas documentadas
+
+Separar catálogo dimensional tipado y procedencia del PDF de la representación SVG. Validar ID, número de aristas y formato de medidas; orientar/posicionar etiquetas solo mediante geometría de pantalla (sin calcular longitudes comerciales), adaptar tamaño al zoom, resolver colisiones. Ficha con medidas literales, pendientes y estado a confirmar; respetar fuentes y no montar datos fuera de Villa Bastías. QA de selección, zoom, 100 IDs, irregularidad, responsive y build.
+
+RVB-12: generar derivados WebP responsive sin ampliar ni modificar la imagen original; actualizar solo los datos editoriales del hero de Villa Bastias y verificar encuadre y carga.
+
+
+### RVB-13 — Presentación e infraestructura prevista
+
+Actualizar datos editoriales tipados y eliminar detalle por servicio del contrato (solo nombre/diagrama, más aviso común). Preservar los tres SVG originales. En DevelopmentOverview, conservar alineaciones y grilla editorial; equilibrar servicios horizontales con separadores y adaptar a pantallas estrechas. Sustituir borde de introducción por filete de idéntica huella que se dibuja con scaleX. Un IntersectionObserver desconectado tras primera aparición inicia la coreografía declarativa CSS de 920 ms como máximo: filete y luego cada ilustración/nombre escalonados con opacity/transform sin cambiar layout, sin RAF ni manipular scroll. El estado por defecto es visible; con movimiento reducido o sin soporte permanece estático. Añadir prueba de copy, ausencia de fotos/detalles y preferencia reducida; validar tamaño previo/posterior, animación única, regresiones, tipos frontend/Worker, Vitest y build temporal.
+
+RVB-14: retirar instancia y ancla de galeria, conservar archivos y componente; QA del recorrido. RVB-15: mantener ubicacion compacta con enlace directo a localidad y ajustar estilos scoped del cierre. Sin API, deps ni publicacion.
+
+RVB-16: mantener layout y animacion original, ajuste CSS scoped del foco de imagen, pseudo-elemento de sombra neutra bajo el copy solo desktop; mobile imagen independiente sin sombra y copy intacto. Quitar figcaption del hero.
+
+RVB-16 ajuste final aprobado: retirar tambien la sombra localizada y el text-shadow. Mantener posicion, composicion y foto sin capas ni filtros.
+
+RVB-17: nueva indicacion del usuario: recuperar cielo y cordillera, priorizar equilibrio con el predio; leve aumento de altura desktop si hace falta, degradado negro neutro 45-55% a la izquierda y transparente cerca del centro. Mobile conserva foto y bloque de texto separados.
+
+RVB-17 detalle: header reserva 77/65px pero barra compacta usa 68/58px. Ajustar altura del wrapper al alto real exclusivamente en ruta Villa Bastias mediante selector :has, mantener navbar y demas rutas sin cambios.
+
+RVB-18: retirar solo leyenda introductoria del plano editorial Villa Bastias, conservar datos del anteproyecto, cotas y disponibilidad a confirmar; vista no editorial intacta.
+
+RVB-19: integrar A+B simplificado en ruta Villa Bastias; plano completo sin zoom/pan/filtros, selector y limpieza, ficha aislada con cotas literales, datos de fuente y disponibilidad, contexto WA/formulario validado por ID. Componente reusable, resto intacto. QA responsive y capturas.
+
+RVB-20: titular principal de portadas individuales Villa Bastias y El Peral sin prefijo Vista Alta; nombres comerciales de datos, Home, SEO, rutas y contacto intactos.
+
+RVB-21: refinar A+B aprobado; aumentar encuadre completo y contraste de manzanas, ampliar dibujo de lote entre 30-40%, cotas accesibles, retirar tabla visual si son legibles, restaurar observaciones plegadas y explicitar aristas pendientes, mantener seleccion verde y contactos. No cambios en datos ni otras secciones.
+
+REP-01: implementar El Peral reutilizando la pagina individual, contenido y fotografia propios, plano fuente cotejado con PDF 5-Proyecto (98 referencias dibujadas, nota de 97 pendiente), cotas y superficies solo literales, consultas contextuales, sin galerias ni publicacion. Mantener Villa y Home visualmente intactos.

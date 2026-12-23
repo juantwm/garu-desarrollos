@@ -80,3 +80,28 @@
     transition: none !important;
   }
 }
+
+/* Home-only composition: preserve the video framing and reserve the original height.
+   A neutral scrim is limited to the reading area, not the panorama. */
+[data-home-horizon] .home-hero-shade {
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 62%) 9rem, rgb(0 0 0 / 67%));
+}
+
+@media (min-width: 1024px) {
+  [data-home-horizon] {
+    --home-hero-lift: clamp(0px, calc(50svh - 270px), 92px);
+    --home-hero-bottom: calc(clamp(3rem, 9svh, 7rem) + var(--home-hero-lift));
+    --home-hero-copy-edge: calc(max(0px, (100% - var(--container-editorial)) / 2) + 735px);
+  }
+  [data-home-horizon] .home-hero-content {
+    padding-bottom: var(--home-hero-bottom);
+  }
+  [data-home-horizon] .home-hero-shade {
+    background: linear-gradient(90deg,
+      rgb(0 0 0 / 60%) var(--home-hero-copy-edge),
+      rgb(0 0 0 / 24%) calc(var(--home-hero-copy-edge) + 180px),
+      transparent calc(var(--home-hero-copy-edge) + 360px));
+    mask-image: linear-gradient(to bottom, transparent, #000 9rem,
+      #000 calc(100% - var(--home-hero-bottom) + 12px), transparent);
+  }
+}

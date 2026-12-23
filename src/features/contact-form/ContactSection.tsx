@@ -6,6 +6,8 @@ import { WHATSAPP_CONFIG } from '../../data/whatsapp';
 import { buildContextWhatsAppUrl } from '../../lib/whatsappUrl';
 import type { ProjectSlug } from '../../types/project';
 import { ContactForm } from './ContactForm';
+import villaSource from '../lot-map/source-plans/vista-alta-i.json';
+import peralSource from '../lot-map/source-plans/vista-alta-el-peral.json';
 
 function isProjectSlug(value: string | undefined): value is ProjectSlug {
   return value === 'vista-alta-i' || value === 'vista-alta-el-peral';
@@ -30,7 +32,7 @@ export function ContactSection() {
   const lotEntries = params?.getAll('parcela') ?? [];
   const requestedLotId = lotEntries.length === 1 ? lotEntries[0] : undefined;
   const incomingLot = incomingProject && requestedLotId
-    ? getProjectBySlug(incomingProject).lots.find((lot) => lot.id === requestedLotId)
+    ? ((incomingProject === 'vista-alta-i' ? villaSource : peralSource).parcels.find((parcel) => parcel.id === requestedLotId)) ?? getProjectBySlug(incomingProject).lots.find((lot) => lot.id === requestedLotId)
     : undefined;
   const hasProjectChoice = projectChoice?.locationKey === location.key;
   const selectedProject = incomingProject && hasProjectChoice

@@ -38,7 +38,7 @@ function PreviewProjectIntro({
         <div className="mt-3 grid items-end gap-6 sm:gap-8 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.48fr)] lg:gap-16">
           <div>
             <h1 className="text-balance font-display text-[clamp(3rem,7vw,6rem)] leading-[0.9] tracking-[-0.045em] text-ink">
-              {project.name}
+              {project.id === 'vista-alta-el-peral' ? 'El Peral' : project.name}
             </h1>
             <p className="mt-4 font-sans text-[15px] font-medium leading-relaxed text-green-close">
               {project.location}
@@ -121,10 +121,7 @@ export function ProjectPage({ projectId }: ProjectPageProps) {
               <div className="lg:col-span-7">
                 <Eyebrow>{project.eyebrow}</Eyebrow>
                 <h1 className="mt-4 font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.02] tracking-[-0.025em] text-ink">
-                  {project.headline}{' '}
-                  <em className="font-normal italic">
-                    {project.headlineEmphasis}
-                  </em>
+                  {project.id === 'vista-alta-el-peral' ? 'El Peral' : <>{project.headline}{' '}<em className="font-normal italic">{project.headlineEmphasis}</em></>}
                 </h1>
                 <p className="mt-5 max-w-[56ch] font-sans text-[15px] leading-[1.65] text-ink">
                   {project.summary}
