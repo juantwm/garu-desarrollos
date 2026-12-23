@@ -17,16 +17,18 @@ const url = (photo: Photo) => '/institutional/momentos/garu-galeria-' + photo.id
 const printVariant = (photo: Photo, width: number) => url(photo).replace('.webp', '-' + width + '.webp');
 const printSourceSet = (photo: Photo) => [400, 640, 960, 1280].map(width => printVariant(photo, width) + ' ' + width + 'w').join(', ');
 const printSizes: Record<Photo['id'], string> = {
-  '05': '(max-width: 374px) calc(100vw - 56px), (max-width: 620px) calc(62vw - 33px), (max-width: 820px) 36vw, 355px',
-  '06': '(max-width: 374px) calc(54vw - 30px), (max-width: 620px) calc(38vw - 26px), (max-width: 820px) 25vw, 240px',
-  '04': '(max-width: 620px) calc(100vw - 56px), (max-width: 820px) 32vw, 315px',
-  '01': '(max-width: 620px) calc(50vw - 34px), (max-width: 820px) 21vw, 205px',
-  '02': '(max-width: 620px) calc(50vw - 34px), (max-width: 820px) 25vw, 245px',
-  '03': '(max-width: 620px) calc(53vw - 36px), (max-width: 820px) 25vw, 240px',
+  '05': '(max-width: 620px) calc(62vw - 37px), (max-width: 820px) 36vw, 355px',
+  '06': '(max-width: 620px) calc(38vw - 23px), (max-width: 820px) 25vw, 240px',
+  '04': '(max-width: 620px) calc(55vw - 33px), (max-width: 820px) 32vw, 315px',
+  '01': '(max-width: 620px) calc(45vw - 27px), (max-width: 820px) 21vw, 205px',
+  '02': '(max-width: 620px) calc(55vw - 33px), (max-width: 820px) 25vw, 245px',
+  '03': '(max-width: 620px) calc(45vw - 27px), (max-width: 820px) 25vw, 240px',
 };
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const smooth = (t: number) => t*t*(3-2*t);
-type Card = { el: HTMLElement; dx: number; dy: number; scale: number; rot: number; delay: number; arcX: number; arcY: number; z: number };
+type MobileMotion = { start: number; end: number; left: number; right: number; top: number; bottom: number; width: number; height: number };
+type Card = { el: HTMLElement; dx: number; dy: number; scale: number; rot: number; delay: number; arcX: number; arcY: number; z: number; mobile?: MobileMotion };
+const bounded = (value: number, min: number, max: number) => min <= max ? Math.max(min, Math.min(max, value)) : (min + max) / 2;
 
 export function SharedMoments() {
   const headingId = useId();
@@ -78,16 +80,38 @@ export function SharedMoments() {
       const pileWidth = small.matches ? Math.min(158, box.width * .45) : Math.min(220, box.width * .29);
       const offsetScale = small.matches ? .68 : 1;
       const stickyStart = outer.top + scroll - headerHeight;
+      // At handset sizes each collection unfolds inside its own panel. This
+      // preserves the editorial labels and avoids crossing another collection.
+      const mobilePlanes = small.matches ? Array.from(stage.querySelectorAll<HTMLElement>('.plane')).map(el => {
+        const rect = el.getBoundingClientRect();
+        const label = el.querySelector('.key')!.getBoundingClientRect();
+        const top = label.bottom + 6;
+        return {
+          el, left: rect.left + 5, right: rect.right - 5, top, bottom: rect.bottom - 5,
+          start: rect.top + scroll - viewport * .78,
+          end: rect.top + scroll - viewport * .15,
+        };
+      }) : [];
       geometry = {
-        start: pin ? stickyStart - viewport * .55 : box.top + scroll - viewport * (small.matches ? .38 : .66),
-        end: pin ? stickyStart + section.offsetHeight - layout.offsetHeight - 54 : box.top + scroll + viewport * (small.matches ? .38 : -.02),
+        start: mobilePlanes.length ? Math.min(...mobilePlanes.map(plane => plane.start)) : pin ? stickyStart - viewport * .55 : box.top + scroll - viewport * .66,
+        end: mobilePlanes.length ? Math.max(...mobilePlanes.map(plane => plane.end)) : pin ? stickyStart + section.offsetHeight - layout.offsetHeight - 54 : box.top + scroll - viewport * .02,
         cards: prints.map(({el, values}) => {
           const r = el.getBoundingClientRect();
           const [ox, oy, rot, delay, arcX, arcY, z] = values;
-          return { el, dx: cx - (r.left-box.left+r.width/2) + ox*offsetScale,
-            dy: cy - (r.top-box.top+r.height/2) + oy*offsetScale,
+          const plane = mobilePlanes.find(item => item.el === el.parentElement);
+          const centerX = r.left + r.width/2, centerY = r.top + r.height/2;
+          const targetX = plane ? (plane.left + plane.right) / 2 : box.left + cx;
+          const targetY = plane ? (plane.top + plane.bottom) / 2 : box.top + cy;
+          return { el, dx: targetX-centerX+ox*offsetScale,
+            dy: targetY-centerY+oy*offsetScale,
             scale: Math.min(1, pileWidth/r.width)*(1-(6-z)*.016),
-            rot, delay, arcX: arcX*offsetScale, arcY: arcY*offsetScale, z };
+            rot, delay, arcX: arcX*offsetScale, arcY: arcY*offsetScale, z,
+            mobile: plane ? {
+              start: plane.start, end: plane.end,
+              left: plane.left-centerX, right: plane.right-centerX,
+              top: plane.top-centerY, bottom: plane.bottom-centerY,
+              width: r.width, height: r.height,
+            } : undefined };
         }),
       };
       dirty = false;
@@ -108,18 +132,29 @@ export function SharedMoments() {
       stage.dataset.progress = p.toFixed(3);
       for (const c of geometry.cards) {
         // The approved three-stage choreography is fully reversible and scroll-driven.
-        const raw = clamp((p-.20-c.delay)/(.65-c.delay));
-        const spread = .92*smooth(raw)+.08*smooth(clamp((p-.85)/.15));
+        const progress = c.mobile ? clamp((window.scrollY-c.mobile.start)/Math.max(1,c.mobile.end-c.mobile.start)) : p;
+        const raw = clamp((progress-.20-c.delay)/(.65-c.delay));
+        const spread = .92*smooth(raw)+.08*smooth(clamp((progress-.85)/.15));
         const curve = Math.sin(Math.PI*smooth(raw));
-        if (p >= 1) {
+        if (progress >= 1) {
           c.el.style.removeProperty('transform'); c.el.style.removeProperty('will-change'); c.el.style.removeProperty('z-index');
         } else {
-          const x = c.dx*(1-spread)+c.arcX*curve;
-          const dy = c.dy*(1-spread)+c.arcY*curve;
+          let x = c.dx*(1-spread)+c.arcX*curve;
+          let dy = c.dy*(1-spread)+c.arcY*curve;
           const scale = c.scale+(1-c.scale)*spread;
+          if (c.mobile) {
+            // Clamp the rotated print's bounding box, not just its center,
+            // using cached geometry; no per-frame layout reads or clipping.
+            const angle = c.rot*(1-spread)*Math.PI/180;
+            const cos = Math.abs(Math.cos(angle)), sin = Math.abs(Math.sin(angle));
+            const halfW = (c.mobile.width*cos+c.mobile.height*sin)*scale/2;
+            const halfH = (c.mobile.width*sin+c.mobile.height*cos)*scale/2;
+            x = bounded(x,c.mobile.left+halfW,c.mobile.right-halfW);
+            dy = bounded(dy,c.mobile.top+halfH,c.mobile.bottom-halfH);
+          }
           c.el.style.zIndex = String(c.z);
           c.el.style.transform = 'translate3d('+x.toFixed(2)+'px,'+dy.toFixed(2)+'px,0) rotate('+(c.rot*(1-spread)).toFixed(3)+'deg) scale('+scale.toFixed(4)+')';
-          if (p > .2) c.el.style.willChange = 'transform'; else c.el.style.removeProperty('will-change');
+          if (progress > .2) c.el.style.willChange = 'transform'; else c.el.style.removeProperty('will-change');
         }
       }
     }

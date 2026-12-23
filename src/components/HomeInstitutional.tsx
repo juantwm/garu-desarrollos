@@ -39,7 +39,10 @@ export function HomeInstitutional() {
         </div>
         <div className="home-institutional__body">
           <figure className="home-institutional__team">
-            <img src="/institutional/equipo-garu-hd.webp" alt="Cinco personas posan en el predio con un cartel de Vista Alta, Villa Bastías." width={1200} height={900} loading="lazy" decoding="async" />
+            <picture>
+              <source media="(max-width: 639px)" srcSet="/institutional/equipo-garu-400.webp 400w, /institutional/equipo-garu-800.webp 800w, /institutional/equipo-garu-hd.webp 1200w" sizes="calc(100vw - 40px)" />
+              <img src="/institutional/equipo-garu-hd.webp" alt="Cinco personas posan en el predio con un cartel de Vista Alta, Villa Bastías." width={1200} height={900} loading="lazy" decoding="async" />
+            </picture>
           </figure>
           <div className="home-institutional__statement">
             <p>En Ga/Ru Desarrollos impulsamos proyectos residenciales en el Valle de Uco, acompañando a las familias en el camino hacia su terreno propio.</p>

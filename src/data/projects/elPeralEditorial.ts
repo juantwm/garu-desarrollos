@@ -28,7 +28,7 @@ export const elPeralEditorial = {
   location: {
     title: 'El Peral, Tupungato.',
     description: 'En el Valle de Uco, Mendoza. El enlace muestra la localidad. Consultanos para coordinar una visita y confirmar el acceso exacto al desarrollo.',
-    linkLabel: 'Cómo llegar a El Peral',
+    linkLabel: 'Ver localidad en Google Maps',
     linkUrl: 'https://www.google.com/maps/search/?api=1&query=El%20Peral%2C%20Tupungato%2C%20Mendoza%2C%20Argentina',
   } satisfies DevelopmentLocationData,
   metaDescription: 'Conocé Vista Alta El Peral, desarrollo residencial en Tupungato, Valle de Uco, Mendoza. Explorá el plano de parcelas y consultá con Ga/Ru Desarrollos.',

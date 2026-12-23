@@ -40,6 +40,33 @@ describe('Plano arquitectónico A+B',()=>{
     expect(container.querySelector('[data-isolated-parcel]')).toBeNull();
     expect(select).toHaveValue('');
   });
+  it('solo desplaza y enfoca la ficha cuando el visitante solicita verla',()=>{
+    const original=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'scrollIntoView');
+    const scroll=vi.fn();
+    Object.defineProperty(HTMLElement.prototype,'scrollIntoView',{configurable:true,value:scroll});
+    try{
+      render(<MemoryRouter><ArchitecturalLotMap project={project} plan={plan} dimensionCatalog={dimensionCatalog}/></MemoryRouter>);
+      expect(screen.queryByRole('button',{name:/Ver ficha de/})).not.toBeInTheDocument();
+      fireEvent.change(screen.getByLabelText('Elegí una parcela'),{target:{value:'villa-b-05'}});
+      expect(scroll).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole('button',{name:'Ver ficha de Manzana B, lote 5'}));
+      expect(scroll).toHaveBeenCalledOnce();
+      expect(scroll).toHaveBeenCalledWith(expect.objectContaining({block:'start'}));
+      expect(screen.getByRole('heading',{name:'Lote 5'})).toHaveFocus();
+      scroll.mockClear();
+      fireEvent.click(screen.getByRole('button',{name:'Manzana A, lote 18'}));
+      expect(scroll).not.toHaveBeenCalled();
+      const mapAccess=screen.getAllByRole('button',{name:'Ver ficha de Manzana A, lote 18'});
+      expect(mapAccess).toHaveLength(1);
+      expect(mapAccess[0]?.closest('.arch-map__mobile-access--map')).not.toBeNull();
+      fireEvent.click(mapAccess[0]!);
+      expect(scroll).toHaveBeenCalledOnce();
+      expect(screen.getByRole('heading',{name:'Lote 18'})).toHaveFocus();
+    }finally{
+      if(original)Object.defineProperty(HTMLElement.prototype,'scrollIntoView',original);
+      else Reflect.deleteProperty(HTMLElement.prototype,'scrollIntoView');
+    }
+  });
   it('permite elegir desde el SVG con teclado',()=>{
     const {container}=render(<MemoryRouter><ArchitecturalLotMap project={project} plan={plan} dimensionCatalog={dimensionCatalog}/></MemoryRouter>);
     const first=container.querySelector('[data-source-parcel="villa-a-01"]')!;

@@ -289,3 +289,8 @@ REP-01 completado: 98 referencias SVG cotejadas, 34 superficies y 115/410 cotas 
 
 
 REP-02: Revisión de cotas repetidas en El Peral, mediante congruencia de tramos del PDF vectorial original y cotejo de cotas literales. 133 cotas adicionales trazadas a su referencia impresa (248/410 en total). Superficies, disponibilidad y geometría sin cambios. Se conservan 162 aristas sin dato suficiente; sin publicación.
+
+
+- [x] REF-23: D01-D06,D08,D09 (auditoria 23/12), verificar seis anchos en las tres rutas, capturas comparativas y puntuacion. Sin publicacion.
+
+REF-23 completado 23/12: D01-D06, D08-D09; TSC frontend/worker, 96/96 Vitest, build y 18/18 combinaciones de las tres rutas. Sin overflow, imagen rota ni pageerror. Safari fisico pendiente. Sin commit/push/deploy.

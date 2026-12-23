@@ -71,7 +71,7 @@ export const villaBastiasSections = {
   location: {
     title: 'Villa Bastías, Tupungato.',
     description: 'En el Valle de Uco, Mendoza. El enlace muestra la localidad. Consultanos para coordinar una visita y confirmar el acceso exacto al desarrollo.',
-    linkLabel: 'Cómo llegar a Villa Bastías',
+    linkLabel: 'Ver localidad en Google Maps',
     linkUrl: villaBastiasEditorial.locationSearchUrl,
   },
 } as const;

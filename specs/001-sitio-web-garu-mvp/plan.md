@@ -731,3 +731,6 @@ RVB-20: titular principal de portadas individuales Villa Bastias y El Peral sin 
 RVB-21: refinar A+B aprobado; aumentar encuadre completo y contraste de manzanas, ampliar dibujo de lote entre 30-40%, cotas accesibles, retirar tabla visual si son legibles, restaurar observaciones plegadas y explicitar aristas pendientes, mantener seleccion verde y contactos. No cambios en datos ni otras secciones.
 
 REP-01: implementar El Peral reutilizando la pagina individual, contenido y fotografia propios, plano fuente cotejado con PDF 5-Proyecto (98 referencias dibujadas, nota de 97 pendiente), cotas y superficies solo literales, consultas contextuales, sin galerias ni publicacion. Mantener Villa y Home visualmente intactos.
+
+
+REF-23: Aplicar cambios aislados en plano/ficha, galeria Home, hero/ubicacion y recursos responsive. Comparar con version publicada 8810cc9; verificar 1920,1440,1024,768,393,360, teclado, reduced motion, pruebas y build. Evaluacion independiente de antes/despues.

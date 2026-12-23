@@ -69,9 +69,11 @@ interface Props {
 export function ArchitecturalLotMap({project,plan,dimensionCatalog,onParcelSelect}:Props) {
   const headingId=useId(), selectId=useId(), detailId=useId(), keyboardHint=useId();
   const [selectedId,setSelectedId]=useState('');
+  const [selectionOrigin,setSelectionOrigin]=useState<'selector'|'map'>('selector');
   const [activeIndex,setActiveIndex]=useState(0);
   const shapeRefs=useRef<(SVGPathElement|null)[]>([]);
   const selector=useRef<HTMLSelectElement>(null);
+  const selectedHeading=useRef<HTMLHeadingElement>(null);
   const groups=useMemo(()=>{
     const result=new Map<string,SourcedParcel[]>();
     for(const p of plan.parcels){const g=groupName(p);result.set(g,[...(result.get(g)??[]),p]);}
@@ -81,11 +83,11 @@ export function ArchitecturalLotMap({project,plan,dimensionCatalog,onParcelSelec
   const selected=plan.parcels.find(p=>p.id===selectedId);
   const dimensions=selected ? dimensionCatalog?.parcels[selected.id] : undefined;
   const markerSize=Math.min(plan.width/70,plan.height/47);
-  function choose(id:string){
+  function choose(id:string,origin:'selector'|'map'='map'){
     const index=plan.parcels.findIndex(p=>p.id===id);
     if(index<0){setSelectedId('');onParcelSelect?.(undefined);return;}
     const parcel=plan.parcels[index]!;
-    setSelectedId(id);setActiveIndex(index);onParcelSelect?.(parcel);
+    setSelectionOrigin(origin);setSelectedId(id);setActiveIndex(index);onParcelSelect?.(parcel);
   }
   function key(event:KeyboardEvent<SVGPathElement>,index:number){
     if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(plan.parcels[index]!.id);return;}
@@ -95,6 +97,14 @@ export function ArchitecturalLotMap({project,plan,dimensionCatalog,onParcelSelec
     event.preventDefault();setActiveIndex(next);shapeRefs.current[next]?.focus({preventScroll:true});
   }
   function clear(){choose('');selector.current?.focus({preventScroll:true});}
+  function showSelectedSheet(){
+    const heading=selectedHeading.current;
+    if(!heading)return;
+    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView?.({block:'start',behavior:reduced?'instant':'smooth'});
+  }
+  const selectedSheetButton=selected ? <button type="button" aria-controls={detailId} aria-label={'Ver ficha de '+selected.label} onClick={showSelectedSheet}>Ver ficha <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v11m-4-4 4 4 4-4" /></svg></button> : null;
   return (
     <section className="arch-map" aria-labelledby={headingId}>
       <div className="arch-map__wrap">
@@ -102,10 +112,15 @@ export function ArchitecturalLotMap({project,plan,dimensionCatalog,onParcelSelec
           <h2 id={headingId}>Encontrá tu lugar.</h2>
           <div className="arch-map__selector">
             <label htmlFor={selectId}>Elegí una parcela</label>
-            <select id={selectId} ref={selector} value={selectedId} onChange={e=>choose(e.currentTarget.value)}>
+            <select id={selectId} ref={selector} value={selectedId} onChange={e=>choose(e.currentTarget.value,'selector')}>
               <option value="">Sin selección</option>
               {groups.map(([name,parcels])=><optgroup key={name} label={name}>{parcels.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>)}
             </select>
+            <div className="arch-map__mobile-access">
+              {selected ? (
+                <><span>Parcela seleccionada</span>{selectionOrigin==='selector' && selectedSheetButton}</>
+              ) : <span>También podés elegir por manzana y número en la lista.</span>}
+            </div>
           </div>
         </div>
         <div className="arch-map__workspace">
@@ -114,7 +129,7 @@ export function ArchitecturalLotMap({project,plan,dimensionCatalog,onParcelSelec
               {groups.map(([name])=><span key={name}><i aria-hidden="true" style={{background:groupColors.get(name)}} />{name}</span>)}
             </div>
             <p id={keyboardHint} className="sr-only">Usá flechas para recorrer las parcelas, Enter o espacio para elegir. También podés usar el selector.</p>
-            <svg viewBox={plan.viewBox} preserveAspectRatio="xMidYMid meet" className="arch-map__master" role="group" aria-label={'Plano interactivo de '+project.name} aria-describedby={keyboardHint}>
+            <svg viewBox={plan.viewBox} preserveAspectRatio="xMidYMid meet" className="arch-map__master" style={{'--arch-map-aspect':plan.width+' / '+plan.height} as CSSProperties} role="group" aria-label={'Plano interactivo de '+project.name} aria-describedby={keyboardHint}>
               {plan.linework.map((line,i)=><path key={i} d={line.d} className={'arch-map__line arch-map__line--'+line.kind} fill="none" vectorEffect="non-scaling-stroke" aria-hidden="true"/>)}
               {plan.parcels.map((parcel,index)=>{
                 const active=parcel.id===selectedId, unavailable=dimensionCatalog?.parcels[parcel.id]?.availability==='NO DISPONIBLE';
@@ -125,18 +140,19 @@ export function ArchitecturalLotMap({project,plan,dimensionCatalog,onParcelSelec
                     style={{'--parcel-fill':groupColors.get(groupName(parcel))} as CSSProperties}
                     vectorEffect="non-scaling-stroke" onClick={()=>choose(parcel.id)} onFocus={()=>setActiveIndex(index)} onKeyDown={event=>key(event,index)}/>
                   <text aria-hidden="true" x={parcel.labelPoint.x} y={parcel.labelPoint.y}
-                    className={'arch-map__number'+(active||unavailable?' arch-map__number--light':'')} fontSize={lotNumber(parcel).length>1?markerSize*.91:markerSize*.99}
+                    className={'arch-map__number'+(active||unavailable?' arch-map__number--light':'')} fontSize={lotNumber(parcel).length>1?markerSize*.91:markerSize*.99} style={{'--arch-map-number-size':(lotNumber(parcel).length>1?markerSize*.91:markerSize*.99)+'px'} as CSSProperties}
                     textAnchor="middle" dominantBaseline="central" pointerEvents="none">{groupLetter(parcel)}{lotNumber(parcel)}</text>
                 </g>;
               })}
             </svg>
+            {selected && selectionOrigin==='map' && <div className="arch-map__mobile-access arch-map__mobile-access--map"><span>{selected.label}</span>{selectedSheetButton}</div>}
           </div>
           <aside className="arch-map__sheet" aria-label="Ficha de parcela" id={detailId}>
             <p className="arch-map__eyebrow">Ficha arquitectónica</p>
             <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{selected ? selected.label+' seleccionada. Superficie '+measure(dimensions?.surfaceM2,'m²') : 'Sin parcela seleccionada'}</p>
             {selected ? (
               <div key={selected.id} className="arch-map__selected">
-                <div className="arch-map__sheet-head"><div><h3>Lote {lotNumber(selected)}</h3><p>{groupName(selected)}</p></div><button type="button" className="arch-map__clear" onClick={clear}>Limpiar</button></div>
+                <div className="arch-map__sheet-head"><div><h3 ref={selectedHeading} tabIndex={-1} className="arch-map__sheet-title">Lote {lotNumber(selected)}</h3><p>{groupName(selected)}</p></div><button type="button" className="arch-map__clear" onClick={clear}>Limpiar</button></div>
                 <dl className="arch-map__facts">
                   <div><dt>Superficie documentada</dt><dd>{measure(dimensions?.surfaceM2,'m²')}</dd></div>
                   <div><dt>Disponibilidad</dt><dd className="arch-map__availability" data-unavailable={dimensions?.availability==='NO DISPONIBLE'||undefined}>{dimensions?.availability==='DISPONIBLE'?'Disponible':dimensions?.availability==='NO DISPONIBLE'?'No disponible':'Sin información'}</dd></div>

@@ -64,3 +64,23 @@
 .arch-map__sheet:has(.arch-map__selected){min-height:0}
 .arch-map__sheet:has(.arch-map__selected) .arch-map__selected{flex:0}
 .arch-map__sheet:has(.arch-map__selected) .arch-map__actions{margin-top:0}
+
+/* Responsive: keep the full masterplan, but use the available width on tablets. */
+.arch-map__mobile-access{display:none}
+@media(max-width:960px){
+  .arch-map__workspace{grid-template-columns:minmax(0,1fr);gap:10px}
+  .arch-map__master{height:auto;aspect-ratio:var(--arch-map-aspect)}
+  .arch-map__sheet{min-height:0}
+  .arch-map__empty{padding:20px 5px}
+  .arch-map__empty svg{width:76px}
+  .arch-map__mobile-access{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px;color:var(--color-green-close);font-size:12px;line-height:1.4}
+  .arch-map__mobile-access span{min-width:0}
+  .arch-map__mobile-access button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;min-height:44px;flex:none;padding:0 2px;font:600 13px var(--font-sans);color:var(--color-green-close);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .arch-map__mobile-access svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .arch-map__sheet-title{scroll-margin-block-start:88px}
+  .arch-map__sheet-title:focus-visible{outline:3px solid var(--color-focus);outline-offset:5px}
+}
+@media(max-width:767px){
+  .arch-map__number{font-size:calc(var(--arch-map-number-size) * 1.12);font-weight:700;letter-spacing:-.035em}
+}
+@media(max-width:960px){.arch-map__mobile-access--map{padding-inline:9px;border-top:1px solid var(--color-line)}}

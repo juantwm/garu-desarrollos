@@ -286,7 +286,13 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(90deg, rgb(0 0 0 / .54) 0%, rgb(0 0 0 / .49) 23%, rgb(0 0 0 / .34) 37%, rgb(0 0 0 / .13) 49%, transparent 59%);
+    background: radial-gradient(ellipse 46% 43% at 19% 53%, rgb(0 0 0 / .43) 0%, rgb(0 0 0 / .40) 48%, rgb(0 0 0 / .24) 72%, transparent 100%), linear-gradient(90deg, rgb(0 0 0 / .54) 0%, rgb(0 0 0 / .49) 23%, rgb(0 0 0 / .34) 37%, rgb(0 0 0 / .13) 49%, transparent 59%);
+  }
+}
+/* The copy spans proportionally more of the image near the desktop breakpoint. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .villa-bastias .villa-hero__image::after {
+    background: radial-gradient(ellipse 49% 46% at 25% 53%, rgb(0 0 0 / .57) 0%, rgb(0 0 0 / .53) 57%, rgb(0 0 0 / .30) 78%, transparent 100%), linear-gradient(90deg, rgb(0 0 0 / .54) 0%, rgb(0 0 0 / .49) 23%, rgb(0 0 0 / .34) 37%, rgb(0 0 0 / .13) 49%, transparent 59%);
   }
 }
 @media (min-width: 1200px) {
