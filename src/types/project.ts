@@ -63,14 +63,17 @@ export interface ProjectClosingBand {
   readonly ctaLabel: 'Dejar una consulta';
 }
 
-export interface ProjectData {
+export interface ProjectSummary {
   readonly id: ProjectSlug;
   readonly name: string;
   readonly location: string;
+  readonly summary: string;
+}
+
+export interface ProjectData extends ProjectSummary {
   readonly eyebrow: string;
   readonly headline: string;
   readonly headlineEmphasis: string;
-  readonly summary: string;
   readonly highlights: ReadonlyArray<ProjectHighlight>;
   readonly heroPhoto: MediaPhoto;
   readonly mapConfig: ProjectMapConfig;

@@ -91,195 +91,176 @@ Fuente de verdad visual obligatoria para el sitio web comercial de **Ga/Ru Desar
 
 ## 1. Principios y Dirección Estética
 
-- **Estrella polar creativa:** *Monografía Arquitectónica de Montaña*. La interfaz se comporta como un cuaderno editorial impreso sobre papel natural que presenta desarrollos territoriales en Tupungato y el Valle de Uco (Mendoza): *Vista Alta I* y *Vista Alta El Peral*.
-- **Personalidad visual:** Sobria, territorial, luminosa y de alto aire visual. Reemplaza el ruido comercial inmobiliario y los patrones genéricos de SaaS por composición editorial, tipografía serif expresiva y rigor cartográfico.
-- **Jerarquía por superficie y línea (sin sombras):** La separación entre niveles no usa `box-shadow` ni `backdrop-filter`. Se construye contrastando superficies cálidas (`paper` sobre `cream`, `sand` o `sage-soft`) y filetes estructurales de `1px` en `line` (`#dadcd3`).
-- **Geometría recta con una sola excepción:** Todo contenedor, botón, input, tarjeta, imagen y modal usa bordes rectos (`0px`). La única excepción admitida son los badges/pills de estado de parcela (`rounded-full`).
-- **Alineación con el negocio:** La estética comunica transparencia comercial: estados binarios claros (`Disponible` / `No disponible`), precio fijo `"A consultar"`, consulta contextual directa a WhatsApp desde el plano y formulario independiente para registro en Google Sheets.
+- **Estrella polar creativa:** *Monografía Arquitectónica de Montaña*. La interfaz se comporta como un cuaderno editorial impreso sobre papel natural que presenta desarrollos territoriales en Tupungato y el Valle de Uco (Mendoza): *Vista Alta I* (Villa Bastías) y *Vista Alta El Peral* (El Peral).
+- **Personalidad visual:** Sobria, territorial, luminosa y de alto aire visual. Reemplaza el ruido comercial inmobiliario y los patrones genéricos de SaaS por composición editorial, tipografía serif expresiva, portadas panorámicas y rigor cartográfico con cotas documentadas.
+- **Jerarquía por superficie y línea (sin sombras):** La separación entre niveles no usa `box-shadow` pesados ni `backdrop-filter`. Se construye contrastando superficies cálidas (`paper` sobre `cream`, `sand` o `sage-soft`) y filetes estructurales de `1px` en `line` (`#dadcd3`). En portadas a sangre completa con fotografía o video, la legibilidad tipográfica se resuelve con un velo neutro localizado únicamente en el área de lectura.
+- **Geometría recta con una sola excepción:** Todo contenedor, botón, input, tarjeta, imagen y modal usa bordes rectos (`0px`). La única excepción admitida son los badges/pills de estado (`rounded-full`).
+- **Alineación con el negocio:** La estética comunica transparencia comercial: trazado fiel por manzana con cotas documentadas, disponibilidad binaria (`Disponible` / `No disponible`, o `"Sin información"` mientras esté pendiente de confirmación del cliente), sin precios numéricos ni financiación, consultas directas a WhatsApp y formulario único en Inicio.
 - **Idioma y tono:** Interfaz y microcopy en español rioplatense/argentino, conciso y sin grandilocuencia promocional. Tokens, clases y nombres técnicos en inglés.
 
 ### Reglas doctrinales
-- **Regla de Tono sobre Sombra:** Ningún componente estructural puede elevarse con sombras proyectadas ni transparencias difuminadas; el contraste entre `#fffef9` (`paper`) y `#f6f4ed` (`cream`) / `#e9e6d9` (`sand`) junto al borde `1px` de `#dadcd3` resuelve toda la profundidad.
-- **Regla de Dos Estados:** En todo el sitio, una parcela solo puede ser `Disponible` o `No disponible`. No existen matices visuales intermedios.
-- **Regla de Sobriedad Multimedia:** El contenido visual (fotografía del paisaje y plano SVG) lidera la atención; el cromo de interfaz retrocede y los videos de Google Drive jamás se precargan en la página.
+- **Regla de Tono sobre Sombra:** Ningún componente estructural puede elevarse con sombras proyectadas ni glassmorphism; el contraste entre `#fffef9` (`paper`) y `#f6f4ed` (`cream`) / `#e9e6d9` (`sand`) junto al borde `1px` de `#dadcd3` resuelve toda la profundidad.
+- **Regla de Transparencia Territorial:** Los colores de manzanas en el plano distinguen agrupaciones geográficas (nunca se confunden con disponibilidad); la disponibilidad comercial admite solo `Disponible` y `No disponible` (o `"Sin información"` cuando aún no fue confirmada por Ga/Ru) y jamás se exhiben precios numéricos.
+- **Regla de Sobriedad Multimedia:** El video de portada de Inicio se carga solo tras pintar su póster WebP inmediato y se omite bajo `prefers-reduced-motion: reduce`; las vistas de proyecto priorizan fotografía territorial limpia y planimetría arquitectónica sin reproductores embebidos de terceros.
 
 ---
 
-## 2. Tokens de Diseño (Colores, Tipografía, Espaciado, Radios)
+## 2. Tokens de Diseño (Colores, Tipografía, Espaciado, Radios y Arquitectura CSS)
 
-Los desarrolladores deben definir estos tokens una sola vez en el tema de Tailwind (`@theme` en Tailwind v4 o `theme.extend` en Tailwind v3) y consumir únicamente utilidades semánticas derivadas de ellos.
+Los tokens globales viven una sola vez en `src/styles/theme.css` (`@theme` de Tailwind v4).
 
 ### 2.1 Paleta de colores
 
-| Rol | Token semántico (Tailwind) | Hex | Uso obligatorio |
+| Rol | Token semántico (Tailwind / CSS) | Hex | Uso obligatorio |
 | :--- | :--- | :--- | :--- |
-| Tinta principal | `ink` (`text-ink`, `bg-ink`) | `#232d29` | Títulos, texto principal, íconos primarios, botones secundarios outlined |
-| Verde marca | `green` (`bg-green`, `text-green`) | `#42584a` | Botones primarios, enlaces activos, acentos de marca |
-| Verde marca hover | `green-hover` (`hover:bg-green-hover`) | `#2a4033` | Estado `:hover` / `:active` de botones primarios |
-| Cierre de proyecto | `green-close` (`bg-green-close`) | `#334639` | Banda de cierre editorial al final de cada página de proyecto |
-| Fondo de footer | `green-footer` (`bg-green-footer`) | `#25352c` | Fondo del footer institucional |
-| Texto secundario | `muted` (`text-muted`) | `#68736b` | Bajadas, captions, metadatos y etiquetas secundarias sobre `paper`/`cream` |
-| Fondo base | `cream` (`bg-cream`) | `#f6f4ed` | Lienzo principal del sitio y bandas editoriales base |
-| Superficie arena | `sand` (`bg-sand`) | `#e9e6d9` | Bandas alternas cálidas para separar secciones |
-| Superficie salvia suave | `sage-soft` (`bg-sage-soft`) | `#e9e9df` | Bandas alternas neutras de apoyo (ej. pasos del proceso o métricas) |
-| Fondo hero proyecto | `hero-project` (`bg-hero-project`) | `#f0f0e8` | Fondo del hero dividido en *Vista Alta I* y *Vista Alta El Peral* |
-| Lienzo del plano | `map-canvas` (`bg-map-canvas`) | `#e2e7db` | Fondo exclusivo del contenedor del plano SVG interactivo |
-| Superficie elevada | `paper` (`bg-paper`) | `#fffef9` | Tarjetas, panel lateral de lote, contenedor del formulario, modales |
-| Acento editorial | `clay` (`text-clay`, `bg-clay`) | `#b18e78` | Eyebrows, filete editorial `23px × 1px`, numeración de pasos |
-| Líneas y bordes | `line` (`border-line`) | `#dadcd3` | Divisores horizontales/verticales y bordes `1px` de tarjetas y contenedores |
-| Borde de inputs | `input-line` (`border-input-line`) | `#afb7ab` | Borde inferior (`border-b`) en inputs y textareas en reposo |
-| Foco accesible | `focus` (`outline-focus`) | `#a98b58` | Anillo `:focus-visible` (`3px solid #a98b58`, `outline-offset: 4px`) |
+| Tinta principal | `ink` (`--color-ink`) | `#232d29` | Títulos, texto principal, íconos primarios, botones secundarios outlined, fondo base de hero multimedia |
+| Verde marca | `green` (`--color-green`) | `#42584a` | Botones primarios, enlaces activos, acentos de marca, selección activa de parcela |
+| Verde marca hover | `green-hover` (`--color-green-hover`) | `#2a4033` | Estado `:hover` / `:active` de botones primarios |
+| Cierre de proyecto | `green-close` (`--color-green-close`) | `#334639` | Banda de cierre editorial o contraste profundo de proyecto |
+| Fondo de footer | `green-footer` (`--color-green-footer`) | `#25352c` | Fondo del footer institucional |
+| Texto secundario | `muted` (`--color-muted`) | `#68736b` | Bajadas, captions, metadatos y placeholders sobre `paper` (`4.89:1`) |
+| Fondo base | `cream` (`--color-cream`) | `#f6f4ed` | Lienzo principal del sitio y bandas editoriales base |
+| Superficie arena | `sand` (`--color-sand`) | `#e9e6d9` | Bandas alternas cálidas (contacto, cierre y separación de secciones) |
+| Superficie salvia suave | `sage-soft` (`--color-sage-soft`) | `#e9e9df` | Bandas alternas neutras de apoyo |
+| Fondo hero proyecto | `hero-project` (`--color-hero-project`) | `#f0f0e8` | Superficie de respaldo editorial en vistas de proyecto |
+| Lienzo del plano | `map-canvas` (`--color-map-canvas`) | `#e2e7db` | Fondo del plano arquitectónico interactivo |
+| Superficie elevada | `paper` (`--color-paper`) | `#fffef9` | Tarjetas, ficha arquitectónica, contenedor del formulario, modales |
+| Acento editorial | `clay` (`--color-clay`) | `#b18e78` | Filete editorial `23px × 1px`, indicador sutil de navegación, acentos decorativos |
+| Líneas y bordes | `line` (`--color-line`) | `#dadcd3` | Divisores horizontales/verticales y bordes `1px` estructurales |
+| Borde de inputs | `input-line` (`--color-input-line`) | `#afb7ab` | Borde inferior (`border-b`) de inputs y textareas en reposo |
+| Foco accesible | `focus` (`--color-focus`) | `#a98b58` | Anillo `:focus-visible` (`3px solid #a98b58`, `outline-offset: 4px`) |
 
-#### Colores semánticos del plano interactivo (estrictamente binarios)
+#### Colores semánticos de estado y paleta de manzanas del plano arquitectónico
 
-| Estado / Interacción | Token semántico (Tailwind) | Hex | Uso obligatorio |
+| Uso | Token / Valor | Hex | Regla de aplicación |
 | :--- | :--- | :--- | :--- |
-| Disponible — fondo pill | `lot-available-bg` | `#dce9d8` | Fondo del badge `Disponible` y alertas de éxito del formulario |
-| Disponible — texto pill | `lot-available-text` | `#2e6138` | Texto del badge `Disponible` y mensajes de éxito del formulario |
-| Disponible — mapa SVG | `lot-available-fill` | `#87aa88` | Relleno (`fill`) de parcelas disponibles y swatch de leyenda |
-| No disponible — fondo pill | `lot-unavailable-bg` | `#f4dcd7` | Fondo del badge `No disponible` y alertas de error del formulario |
-| No disponible — texto pill | `lot-unavailable-text` | `#964d3e` | Texto del badge `No disponible` y mensajes de error/validación |
-| No disponible — mapa SVG | `lot-unavailable-fill` | `#c58b7b` | Relleno (`fill`) de parcelas no disponibles y swatch de leyenda |
-| Borde hover en SVG | `lot-stroke-hover` | `#19291e` | Trazo (`stroke`) al pasar el puntero sobre una parcela SVG |
-| Borde selección en SVG | `lot-stroke-active` | `#25352c` | Trazo (`stroke`) de la parcela actualmente seleccionada |
+| Disponible — fondo pill / éxito | `lot-available-bg` | `#dce9d8` | Fondo de badge `Disponible` y alertas de éxito del formulario |
+| Disponible — texto pill / éxito | `lot-available-text` | `#2e6138` | Texto de badge `Disponible` y confirmación del formulario |
+| Disponible — acento mapa | `lot-available-fill` | `#87aa88` | Indicador semántico de disponibilidad positiva |
+| No disponible — fondo pill / error | `lot-unavailable-bg` | `#f4dcd7` | Fondo de badge `No disponible` y alertas de error/validación |
+| No disponible — texto pill / error | `lot-unavailable-text` | `#964d3e` | Texto de badge `No disponible` y mensajes de error |
+| No disponible — mapa | `lot-unavailable-fill` | `#c58b7b` | Tono semántico cuando una parcela tiene `availability: 'NO DISPONIBLE'` |
+| Borde hover en SVG | `lot-stroke-hover` | `#19291e` | Trazo al pasar el puntero sobre una parcela |
+| Borde selección en SVG | `lot-stroke-active` | `#25352c` | Trazo destacado de parcela seleccionada |
+| Paleta tonal por manzana (`ArchitecturalLotMap`) | Local al componente | `#efdfbf`, `#dcd5c7`, `#d5dfc1`, `#cccfca`, `#f8f0df`, `#e6d6cd` | Diferenciación visual de manzanas con leyenda explícita (*"Colores por manzana, no indican disponibilidad"*) |
 
-> **Nota de contraste:** Sobre `green`, `green-hover`, `green-close` y `green-footer`, usar texto principal en `paper` (`#fffef9`) o `cream` (`#f6f4ed`) y texto secundario en `line` (`#dadcd3`) para asegurar relación >= 4.5:1. Sobre `sand` (`#e9e6d9`), preferir `ink` (`#232d29`) para texto de cuerpo de `14px` y reservar `muted` (`#68736b`) para texto sobre `paper` o `cream`.
+> **Nota de contraste:** Sobre `green`, `green-hover`, `green-close`, `green-footer` e `ink` usar texto principal en `paper` (`#fffef9`) o `cream` (`#f6f4ed`) y texto secundario en `line` (`#dadcd3`). Sobre `cream`, `sand`, `sage-soft` y `hero-project`, usar `ink` (`#232d29`) o `green` (`#42584a`) para texto pequeño y reservar `muted` (`#68736b`) para superficie `paper` (`4.89:1`).
 
 ### 2.2 Tipografía
 
-| Rol | Familia y fallback | Token Tailwind | Peso | Tamaño | Line-height | Tracking | Uso |
+| Rol | Familia y fallback | Token | Peso | Tamaño | Line-height | Tracking | Uso |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Display Hero Home (`h1`) | `'Instrument Serif', Georgia, serif` | `font-display` | `400` (regular e *italic*) | `clamp(2.5rem, 6vw, 4.5rem)` (`40px–72px`) | `1.02` | `-0.025em` | Titular principal de Inicio; énfasis con `<i>` o `<em>` |
-| Display Hero Proyecto (`h1`) | `'Instrument Serif', Georgia, serif` | `font-display` | `400` (regular e *italic*) | `clamp(2.25rem, 5vw, 3.75rem)` (`36px–60px`) | `1.02` | `-0.025em` | Titular en *Vista Alta I* y *Vista Alta El Peral* |
+| Display Hero Home (`h1`) | `'Instrument Serif', Georgia, serif` | `font-display` | `400` (regular e *italic*) | `clamp(2.5rem, 6vw, 4.5rem)` (`40px–72px`) | `1.02` | `-0.025em` | Titular principal de Inicio; énfasis con `<em>` |
+| Display Hero Proyecto (`h1`) | `'Instrument Serif', Georgia, serif` | `font-display` | `400` (regular e *italic*) | `clamp(2.25rem, 5vw, 3.75rem)` (`36px–60px`) | `1.02` | `-0.025em` | Titular de *Villa Bastías* y *El Peral* |
 | Título de sección (`h2`) | `'Instrument Serif', Georgia, serif` | `font-display` | `400` | `clamp(1.875rem, 3.5vw, 2.75rem)` (`30px–44px`) | `1.05` | `-0.025em` | Encabezados de sección editorial |
-| Subtítulo / Tarjeta (`h3`) | `'Instrument Serif', Georgia, serif` | `font-display` | `400` | `clamp(1.375rem, 2vw, 1.75rem)` (`22px–28px`) | `1.12` | `-0.02em` | Títulos de tarjetas, panel lateral y modales |
-| Bajada editorial (`lead`) | `'DM Sans', system-ui, sans-serif` | `font-sans` | `400` | `1rem` (`16px`) | `1.65` | `0em` | Introducciones bajo `h1`/`h2` (máx. `60ch`) |
-| Cuerpo base (`body`) | `'DM Sans', system-ui, sans-serif` | `font-sans` | `400` / `500` | `0.875rem` (`14px`) | `1.65` | `0em` | Párrafos, descripciones, tabla de datos de lote |
-| UI / Botones / Enlaces | `'DM Sans', system-ui, sans-serif` | `font-sans` | `500` / `600` | `0.8125rem–0.875rem` (`13px–14px`) | `1.2` | `0.02em` | Navegación, botones y labels de formulario |
+| Subtítulo / Tarjeta (`h3`) | `'Instrument Serif', Georgia, serif` | `font-display` | `400` | `clamp(1.375rem, 2vw, 1.75rem)` (`22px–28px`) | `1.12` | `-0.02em` | Títulos de fichas, bloques y modales |
+| Bajada editorial (`lead`) | `'DM Sans', system-ui, sans-serif` | `font-sans` | `400` | `1rem` (`16px`) | `1.65` | `0em` | Introducciones bajo `h1`/`h2` |
+| Cuerpo base (`body`) | `'DM Sans', system-ui, sans-serif` | `font-sans` | `400` / `500` | `0.875rem` (`14px`) | `1.65` | `0em` | Párrafos, ficha de parcela, textos legales |
+| UI / Botones / Enlaces | `'DM Sans', system-ui, sans-serif` | `font-sans` | `500` / `600` | `0.8125rem–0.875rem` (`13px–14px`) | `1.2` | `0.02em–0.04em` | Navegación, botones y labels |
 | Eyebrow editorial | `'DM Sans', system-ui, sans-serif` | `font-sans` | `700` | `0.625rem` (`10px`) | `1.4` | `0.21em` | Antetítulos en `uppercase`, con línea opcional `23px × 1px` |
-| Metadatos / Legales | `'DM Sans', system-ui, sans-serif` | `font-sans` | `400` / `500` | `0.75rem` (`12px`) | `1.5` | `0.01em` | Ley 25.326, notas de ayuda, leyenda del plano |
+| Metadatos / Cotas / Legales | `'DM Sans', system-ui, sans-serif` | `font-sans` | `400` / `500` | `0.75rem` (`12px`) | `1.5` | `0.01em` | Cotas arquitectónicas, ayudas y Ley 25.326 |
 
-**Regla de cursiva editorial:** En `Instrument Serif` nunca aplicar `font-bold` (`700`) ni síntesis de negrita. El énfasis dentro de un título se resuelve exclusivamente con `italic` (`font-normal italic`) sobre 1 a 3 palabras clave.
+**Regla de cursiva editorial:** En `Instrument Serif` nunca aplicar `font-bold` (`700`). El énfasis dentro de un título se resuelve exclusivamente con `italic` (`font-normal italic`).
 
 ### 2.3 Espaciado, radios y bordes
 
-| Categoría | Token sugerido | Valor | Uso |
+| Categoría | Token / Regla | Valor | Uso |
 | :--- | :--- | :--- | :--- |
-| Contenedor máximo | `max-w-container` | `1240px` | Ancho máximo del contenido centrado (`mx-auto`) |
-| Padding horizontal | `px-page` | `16px` (`360px`) / `24px` (`md`) / `40px` (`lg`) | Margen lateral de todas las secciones |
-| Ritmo vertical de sección | `py-section` | `56px` (`base`) / `80px` (`md`) / `112px` (`lg`) | Aire superior e inferior entre bandas |
-| Padding de tarjeta / panel | `p-card` | `20px` (`base`) / `28px–32px` (`md+`) | Tarjetas de desarrollos, panel lateral, formulario |
-| Separación entre grillas | `gap-editorial` | `20px` (`base`) / `32px` (`lg`) | Grillas de tarjetas, hero dividido y plano + panel |
-| Separación de campos | `gap-field` | `24px` | Distancia vertical entre campos de formulario |
+| Contenedor máximo | `--container-editorial` (`max-w-editorial`) | `1240px` | Ancho máximo centrado (`mx-auto`) |
+| Padding horizontal | `px-4 sm:px-6 lg:px-10` | `16px` / `24px` / `40px` | Margen lateral progresivo |
+| Ritmo vertical de sección | `py-14 md:py-20 lg:py-28` | `56px` / `80px` / `112px` | Aire editorial entre bandas |
+| Padding de tarjeta / ficha | `p-5 sm:p-7 lg:p-8` | `20px` / `28px` / `32px` | Tarjetas, ficha arquitectónica y formulario |
 | Radio estructural | `rounded-none` | `0px` | **Obligatorio** en botones, tarjetas, inputs, modales, imágenes y plano |
-| Radio de estado | `rounded-full` | `9999px` | **Exclusivo** para pills `Disponible` / `No disponible` |
-| Borde estructural | `border-line` | `1px solid #dadcd3` | Separadores de sección, marcos de tarjeta y modal |
-| Borde de input | `border-input-line` | `1px solid #afb7ab` | Solo borde inferior (`border-b`) en campos de texto |
-| Línea de eyebrow | `w-[23px] h-px` | `23px × 1px` | Filete horizontal opcional antes del texto del eyebrow (`bg-clay` o `bg-green`) |
-| Sombras | `shadow-none` | `none` | Prohibido usar sombras proyectadas o glassmorphism |
+| Radio de estado | `rounded-full` | `9999px` | **Exclusivo** para pills de estado |
+| Borde estructural | `border-line` | `1px solid #dadcd3` | Separadores de sección, marcos y modales |
+| Borde de input | `border-input-line` / `border-muted` | `1px solid #afb7ab` | Solo borde inferior (`border-b`) en inputs |
+| Sombras | `shadow-none` | `none` | Sin sombras proyectadas ni glassmorphism |
+
+### 2.4 Convivencia de Tailwind v4 y hojas CSS modulares
+El proyecto combina dos capas estilísticas complementarias y estrictamente aisladas:
+1. **Capa de tokens y utilidades (`src/styles/theme.css`):** define todas las variables `--color-*`, `--font-*`, `--container-editorial` y `--ease-editorial` en `@theme`, las reglas base en `@layer base` (`overflow-x: clip`, `:focus-visible`, `scroll-margin-top`, `text-wrap: balance`) y la anulación global de animaciones para `prefers-reduced-motion: reduce`.
+2. **Hojas CSS modulares por sección/vista:** `Header.css`, `HomeHeroMotion.css`, `HomeDevelopments.css`, `HomeInstitutional.css`, `HomeInfrastructure.css`, `SharedMoments.css`, `VillaBastias.css`, `DevelopmentSections.css` y `ArchitecturalLotMap.css`.
+   - **Regla de encapsulación:** Toda hoja CSS modular debe usar prefijos de clase o atributos `data-*` exclusivos de su bloque (ej. `.home-developments__*`, `.development-info__*`, `.arch-map__*`, `.villa-bastias__*`, `[data-home-horizon]`), consumir las variables CSS de `src/styles/theme.css` y **nunca** declarar resets globales ni estilos de etiquetas sueltas que afecten otros módulos.
 
 ---
 
 ## 3. Layout, Grillas y Responsive (Mobile-First)
 
-El diseño se construye desde `360px` hacia arriba y se valida en `360px`, `768px`, `1024px` y `1440px` sin scroll horizontal (`overflow-x` limpio).
+Validación obligatoria en `360px`, `768px`, `1024px` y `1440px` con `0px` de desborde horizontal (`overflow-x: clip`).
 
-| Breakpoint Tailwind | Ancho mínimo | Referencia de prueba | Comportamiento de layout |
+| Breakpoint | Ancho mínimo | Referencia | Comportamiento de layout |
 | :--- | :--- | :--- | :--- |
-| Base (sin prefijo) | `0px` | `360px` | 1 columna apilada; padding horizontal `16px`; navegación colapsada en menú mobile; plano SVG arriba y panel de lote debajo; objetivos táctiles >= `44×44px` |
-| `sm` | `640px` | `640px` | Padding horizontal `24px`; pares compactos de metadatos en 2 columnas si mantienen legibilidad |
-| `md` | `768px` | `768px` | Grilla de 2 columnas para tarjetas de proyectos, pasos del proceso y pares de inputs del formulario (`Nombre`/`Teléfono`, `Localidad`/`E-mail`) |
-| `lg` | `1024px` | `1024px` | Padding horizontal `40px`; navegación horizontal completa; grillas editoriales asimétricas: Hero de proyecto (`7/5`), Plano SVG + Panel lateral (`minmax(0, 1fr) 360px` o `8/4`), Contacto (`5/7`) |
-| `xl` | `1280px` | `1440px` | Contenedor bloqueado en `1240px` centrado; fondos de banda a sangre completa (`100%` viewport) con márgenes editoriales generosos |
+| Base | `0px` | `360px` | 1 columna apilada; padding `16px–20px`; menú móvil autocerrable; plano completo arriba + acceso rápido `"Ver ficha"` hacia la ficha arquitectónica debajo; targets `>= 44×44px` |
+| `sm` | `640px` | `640px` | Padding `24px`; CTAs en fila horizontal cuando el ancho lo permite |
+| `md` | `768px` | `768px` | Grillas de 2 columnas en desarrollos, servicios de infraestructura y pares de inputs (`Nombre`/`Teléfono`, `Localidad`/`E-mail`) |
+| `lg` | `1024px` | `1024px` | Padding `40px`; navegación desktop completa; plano arquitectónico y ficha lado a lado; sección de contacto asimétrica `5/7` |
+| `xl` | `1280px` | `1440px` | Contenedor centrado en `1240px` con fondos y portadas a sangre completa (`100%` viewport) |
 
-### Cadencia de bandas de página
-Alternar fondos de ancho completo separados por `border-b border-line` para evitar bloques monótonos:
-- **Home:** `cream` (Hero) -> `sand` o `sage-soft` (Desarrollos con tarjetas en `paper`) -> `cream` (Proceso / Propuesta editorial) -> `sand` (Contacto con tarjeta en `paper`) -> `green-footer` (Footer).
-- **Vista de Proyecto (*Vista Alta I* / *Vista Alta El Peral*):** `hero-project` (Hero dividido) -> `cream` (Plano interactivo: `map-canvas` + panel `paper`) -> `sand` / `sage-soft` (Galería y videos a pedido) -> `green-close` (Cierre de proyecto) -> `green-footer` (Footer).
+### Cadencia real de bandas por vista
+- **Inicio (`/`):** `HomeHero` (video adaptable a sangre completa sobre `ink`) → `HomeDevelopments` (`#desarrollos`) → `HomeInstitutional` (`#nuestra-desarrolladora`) → `HomeInfrastructure` (`#del-camino-a-la-parcela`) → `SharedMoments` (`#momentos-compartidos`) → `ContactSection` (`#contacto`, `sand` + tarjeta `paper`) → `Footer` (`green-footer`).
+- **Vistas de desarrollo (`/vista-alta-i` y `/vista-alta-el-peral` vía `DevelopmentProjectPage`):** `DevelopmentHero` (portada fotográfica a sangre completa) → `DevelopmentOverview` (resumen + infraestructura prevista con 3 diagramas vectoriales) → `ArchitecturalLotMap` (`#plano-<id>`) → `DevelopmentLocation` (`#ubicacion-<id>`, enlace a Google Maps) → Banda de cierre comercial (CTAs WhatsApp) → `Footer` (`green-footer`).
 
 ---
 
 ## 4. Especificación de Componentes Clave
 
 ### 4.1 Header y Navegación Responsive
-- **Superficie:** Fondo `cream` (`#f6f4ed`), borde inferior `1px solid #dadcd3` (`border-line`), altura `64px` en mobile y `76px` en `lg+`. Sin sombra ni `backdrop-blur`.
-- **Marca tipográfica:** Monograma `g/r` en `Instrument Serif` (`28px–32px`, `leading-none`, color `ink`; barra `/` opcionalmente en `clay` o `green`), envuelto en enlace a Inicio con `aria-label="Ga/Ru Desarrollos — Inicio"`.
-- **Navegación desktop (`lg+`):** Enlaces horizontales en `DM Sans` (`13px–14px`, peso `500`, color `ink`). En `:hover`, color `green` (`#42584a`); ruta activa marcada con borde inferior `1px solid #42584a` o peso `600` y `aria-current="page"`.
-- **Navegación mobile (`< lg`):** Botón menú de mínimo `44×44px` con `aria-expanded`, `aria-controls` y `aria-label`. El panel desplegable usa fondo `paper` (`#fffef9`) y enlaces de ancho completo separados por `border-b border-line`.
+- Fondo `cream` (`#f6f4ed`), borde inferior `1px solid #dadcd3`, altura compacta consistente y sin sombra ni `backdrop-blur`. En Inicio, señal sutil de transición de `1px` en `clay` al superar el hero (`[data-home-horizon-past]`).
+- Marca tipográfica `g/r` en `Instrument Serif` hacia `/`; enlaces desktop a Inicio, Vista Alta I, Vista Alta El Peral y Contacto (`/#contacto`); menú móvil (`>= 44×44px`) con autocierre al navegar, presionar `Escape` o pasar a `lg+`.
 
-### 4.2 Hero Principal (Home) y Hero Dividido de Proyecto
-- **Hero Home:** Fondo `cream` (`#f6f4ed`). Estructura: eyebrow (`10px` bold uppercase con filete `23px × 1px`), `h1` en `Instrument Serif` con énfasis en cursiva, bajada breve en `DM Sans`, par de botones de borde recto (`0px`) — primario `bg-green hover:bg-green-hover text-paper` y secundario `border border-ink text-ink hover:bg-ink hover:text-paper` — y fotografía territorial con `aspect-[16/10]` o `aspect-[4/3]` (`rounded-none`, dimensiones explícitas para evitar CLS).
-- **Hero Dividido de Proyecto:** Fondo `hero-project` (`#f0f0e8`) con `border-b border-line`. En mobile se apila bloque editorial arriba e imagen del predio abajo; en `lg+` ocupa grilla asimétrica `7/5` (`58%` texto + ficha resumida de ubicación/cantidad de lotes/superficies orientativas, `42%` fotografía principal).
-- **Banda de cierre de proyecto:** Fondo `green-close` (`#334639`), texto en `paper`/`cream`, eyebrow en `clay` o `line`, titular editorial breve y CTA **"Dejar una consulta"** que navega a **Inicio** y desplaza hasta el formulario de contacto.
+### 4.2 Portadas (`HomeHero` y `DevelopmentHero`) y Banda de Cierre
+- **`HomeHero`:** Contenedor de altura mínima de viewport (`calc(100svh - header)`) sobre `bg-ink` con `<picture>` de póster WebP inmediato (`fetchPriority="high"`) en variante `landscape` y `portrait` (`(max-aspect-ratio: 4/5)`). El `<video muted playsInline loop preload="none">` solo solicita bytes tras pintar el póster, se pausa automáticamente al salir del viewport (`IntersectionObserver`) o al ocultarse la pestaña, y no se monta bajo `prefers-reduced-motion: reduce`. Un velo neutro (`home-hero-shade`) asegura contraste del texto en `paper` sobre el área de lectura.
+- **`DevelopmentHero`:** Portada fotográfica a sangre completa con degradado lateral neutro acotado en desktop (preservando cielo y cordillera), titular sin prefijo comercial repetitivo (*Villa Bastías* / *El Peral*), bajada y enlaces a `#plano-<id>` y a la banda de cierre.
+- **Banda de cierre en proyectos:** Superficie editorial de cierre con titular *"Vení a conocer tu próximo lugar."* y dos CTAs directos a WhatsApp (**"Coordinar una visita"** y **"Consultar por WhatsApp"** con contexto del desarrollo o parcela elegida).
 
-### 4.3 Tarjetas de Desarrollos y Pasos del Proceso
-- **Tarjetas de Desarrollos:** Fondo `paper` (`#fffef9`), borde `1px solid #dadcd3`, `rounded-none`, `shadow-none`. Imagen superior sin redondeo (`aspect-[16/10]`, `object-cover`), cuerpo con padding `24px–28px`, eyebrow de ubicación, título en `Instrument Serif`, descripción concisa, metadatos separados por `border-t border-line` (sin precios numéricos ni botones de descarga) y CTA/enlace al proyecto. Hover: transición suave de borde a `#afb7ab` y desplazamiento de flecha `translateX(3px)` en `150ms`.
-- **Pasos del Proceso:** Sin fondo de tarjeta obligatorio o en `paper` con `border-t border-line`. Número ordinal (`01`, `02`, `03`) en `Instrument Serif` (`28px–32px`, color `clay`), título breve y párrafo en `DM Sans` (`14px`). 1 columna en mobile, 2 en `md`, 3 o 4 en `lg`.
+### 4.3 Secciones Editoriales de Inicio y Bloques de Proyecto
+- **Inicio:** `HomeDevelopments` (tarjetas hacia `/vista-alta-i` y `/vista-alta-el-peral` con restauración de scroll/foco al regresar), `HomeInstitutional` (historia, equipo y propósito), `HomeInfrastructure` (trazado y servicios) y `SharedMoments` (galería fotográfica WebP optimizada en múltiples anchos).
+- **Proyectos:**
+  - `DevelopmentOverview`: bloque unificado de resumen e infraestructura prevista con 3 diagramas SVG lineales (`water`, `electricity`, trazado vial) con reveal controlado por `IntersectionObserver` y degradación estática con movimiento reducido.
+  - `DevelopmentLocation`: descripción territorial y enlace externo directo a **Google Maps** (`target="_blank" rel="noopener noreferrer"`, sin mapa embebido).
 
-### 4.4 Plano SVG Interactivo + Panel Lateral de Lote
-- **Disposición:** En mobile, el plano SVG ocupa `100%` arriba y el panel de lote debajo; en `lg+`, grilla asimétrica con el plano a la izquierda (`minmax(0, 1fr)`) y panel lateral fijo a la derecha (`360px–380px`).
-- **Lienzo del plano:** Contenedor `bg-map-canvas` (`#e2e7db`), `border border-line`, `rounded-none`, con `svg` responsivo (`viewBox` preservado, sin recortes en `360px`).
-- **Leyenda binaria (obligatoria):** Ubicada en la cabecera del módulo del plano con exactamente dos ítems:
-  - Swatch `#87aa88` + etiqueta `Disponible`
-  - Swatch `#c58b7b` + etiqueta `No disponible`
-- **Polígonos de parcela en SVG:**
-  - `DISPONIBLE`: `fill="#87aa88"`
-  - `NO DISPONIBLE`: `fill="#c58b7b"`
-  - `:hover`: `stroke="#19291e"`, incremento sutil de `stroke-width` (`1.5` -> `2.25`), `cursor: pointer`.
-  - Seleccionado (`aria-pressed="true"`): `stroke="#25352c"`, trazo destacado.
-  - Teclado: cada parcela interactiva lleva `tabindex="0"`, `role="button"` y `aria-label` descriptivo (ej. `"Lote 12, 520 m², Disponible"`).
-- **Selector auxiliar de parcelas en pantallas angostas y teclado:** Desde `360px` (y disponible para acceso rápido por teclado sin recorrer secuencialmente todas las parcelas del SVG), incorporar un selector nativo o editorial sincronizado bidireccionalmente con el plano y el panel lateral que muestre identificación y estado (`Disponible` / `No disponible`). Estilo editorial obligatorio: `rounded-none`, fondo `paper` (`#fffef9`), borde `1px solid #dadcd3` (`border-line`) o borde inferior `border-b border-input-line`, altura mínima `44px`, tipografía `DM Sans` (`14px`, color `ink`) y anillo `:focus-visible` en `#a98b58`.
-- **Panel lateral de lote:**
-  - Superficie `paper` (`#fffef9`), `border border-line`, `rounded-none`, padding `24px–28px`, región `aria-live="polite"`.
-  - Estado inicial: preselección automática del primer lote `Disponible` en orden numérico ascendente de identificación (o del primer lote en orden ascendente si el 100% del proyecto está `No disponible`).
-  - Filas separadas por `border-b border-line`:
-    1. **Identificación:** Manzana / número de lote (título en `Instrument Serif`).
-    2. **Estado:** Pill `rounded-full` exclusivamente con `bg-lot-available-bg text-lot-available-text` (`Disponible`) o `bg-lot-unavailable-bg text-lot-unavailable-text` (`No disponible`).
-    3. **Superficie:** Valor en `m²` (`font-medium tabular-nums`).
-    4. **Precio:** Texto fijo literal **`"A consultar"`** (nunca cifras numéricas ni planes de cuotas).
-  - **Botón de consulta:** CTA de ancho completo `bg-green hover:bg-green-hover text-paper rounded-none` que abre **WhatsApp** en nueva pestaña (`target="_blank" rel="noopener noreferrer"`). Si el lote está `Disponible`, precarga mensaje contextual del proyecto y parcela seleccionada; si el lote está `No disponible`, permanece activo con un mensaje alternativo orientado a consultar por otros lotes disponibles en el mismo desarrollo. **Nunca redirige al formulario ni escribe en Google Sheets.**
+### 4.4 Plano Arquitectónico Interactivo (`ArchitecturalLotMap`)
+- **Cobertura:** **100 parcelas** en *Vista Alta I* y **98 parcelas** en *Vista Alta El Peral*, agrupadas por manzana.
+- **Estado inicial:** Sin parcela preseleccionada (`"Sin selección"` en el selector y estado vacío *"Elegí tu parcela."* en la ficha).
+- **Mapa general SVG:** Colores sobrios por manzana (`#efdfbf`, `#dcd5c7`, `#d5dfc1`, `#cccfca`, `#f8f0df`, `#e6d6cd`) con leyenda explícita (*"Colores por manzana, no indican disponibilidad"*), navegación por teclado mediante *roving `tabIndex`* (`ArrowLeft/Right/Up/Down`, `Home`, `End`, `Enter`/`Space`) y distinción visual (`data-unavailable`) cuando el catálogo registra `NO DISPONIBLE`.
+- **Selector auxiliar agrupado:** `<select>` con `<optgroup>` por manzana, altura `>= 44px`, `rounded-none`, sincronizado con el plano y con botón móvil `"Ver ficha"` que desplaza suavemente hacia el panel de detalle.
+- **Ficha arquitectónica (`<aside>` sobre `paper`, `border-line`, `rounded-none`):**
+  - Encabezado con `Lote X`, `Manzana Y` y botón `"Limpiar"`.
+  - Datos: **Superficie documentada** (`m²` o `"Sin información"`) y **Disponibilidad** (`Disponible`, `No disponible` o `"Sin información"` mientras el cliente no confirme estados). **No se exhibe precio numérico ni financiación.**
+  - **Dibujo ampliado (`ParcelArchitecturalDrawing`):** Encuadre uniforme de la parcela aislada con trazado de contorno y cotas literales por lado (nunca derivadas de coordenadas SVG) + lista accesible para lectores de pantalla y nota si faltan cotas documentadas.
+  - **Acciones:**
+    1. **Consultar por WhatsApp ↗** (`target="_blank" rel="noopener noreferrer"`, mensaje contextual del desarrollo y parcela, 0 registros en Sheets).
+    2. **Consultar mediante formulario ↗** (`/?proyecto=<id>&parcela=<parcelId>#contacto` hacia el formulario único en Inicio).
 
-### 4.5 Galería y Videos de Google Drive a Pedido (Modal Accesible)
-- **Tarjetas disparadoras:** Miniaturas ligeras (`rounded-none`, `border border-line`, `aspect-video`) con ícono de reproducción centrado en un botón sobrio (`bg-paper text-ink` o `bg-green text-paper`, `rounded-none`, >= `44×44px`) y título descriptivo en `DM Sans`. **Ningún `<iframe>` de Google Drive puede existir en el DOM antes de hacer clic.**
-- **Modal de video:**
-  - Atributos obligatorios: `role="dialog"`, `aria-modal="true"`, `aria-labelledby` apuntando al título del video.
-  - Overlay oscuro plano `rgba(35, 45, 41, 0.80)` (sin `backdrop-blur`).
-  - Ventana en `paper` (`#fffef9`) con `border border-line`, `rounded-none`, ancho máximo `960px`, cabecera con título + botón cerrar (`44×44px`, `aria-label="Cerrar video"`) y contenedor `aspect-video` donde se monta el `<iframe>` únicamente mientras el modal está abierto.
-  - **Limpieza y foco:** Cerrar con tecla `Escape`, clic en el overlay o botón cerrar; aplicar *focus trap* dentro del diálogo, devolver el foco al botón que abrió el modal y desmontar el `<iframe>` al cerrar.
+### 4.5 Multimedia Retirada del Alcance Activo
+- La galería y modal de videos de Google Drive (`DriveVideoModal` / `MediaGallerySection`) fueron retirados del alcance activo del producto y no forman parte de las vistas actuales.
 
-### 4.6 Formulario de Contacto Independiente
-- **Contenedor:** Superficie `paper` (`#fffef9`), `border border-line`, `rounded-none`, padding `24px` (mobile) / `36px–40px` (desktop). Ubicado **únicamente en Inicio** (las vistas de proyecto enlazan a esta sección desde navegación y desde el CTA `"Dejar una consulta"` en su banda de cierre), independiente del plano interactivo y sin envío de notificaciones por e-mail.
-- **Inputs editoriales:** Fondo transparente (`bg-transparent`), sin bordes superior ni laterales, solo borde inferior `1px solid #afb7ab` (`border-b border-input-line`), `rounded-none`, padding `py-2.5 px-0`, texto `ink` (`14px`). En `:focus`, el borde inferior cambia a `green` (`#42584a`) y `:focus-visible` respeta el anillo `#a98b58`. En error de validación, el borde inferior pasa a `#964d3e` con mensaje textual asociado vía `aria-describedby`.
-- **Campos y obligatoriedad (sincronizados con `docs/README.md` y `AGENTS.md`):**
-  1. **Nombre y Apellido (`nombre`)** — `<input type="text" required>` *(obligatorio, 2–100 caracteres)*
-  2. **Teléfono (`telefono`)** — `<input type="tel" required>` *(obligatorio, 7–25 caracteres, mínimo 7 dígitos)*
-  3. **Localidad (`localidad`)** — `<input type="text">` *(opcional, rotulado explícitamente como `"Localidad (opcional)"`, máx. 100 caracteres; permite enviar el formulario vacío)*
-  4. **E-mail (`email`)** — `<input type="email">` *(opcional, rotulado explícitamente como `"E-mail (opcional)"`, máx. 150 caracteres; permite enviar el formulario vacío)*
-  5. **¿En qué podemos ayudarte? (`consulta`)** — `<textarea rows="4" required>` *(obligatorio, 10–1000 caracteres)*
-  6. **Consentimiento de privacidad — Ley 25.326 (`consentimiento`)** — `<input type="checkbox" required>` de geometría recta (`rounded-none`, acento `green`), acompañado de un resumen breve junto a la casilla y un enlace que abre el texto legal completo en una ventana modal accesible (`role="dialog"`, `aria-modal="true"`, `bg-paper`, `border-line`, `rounded-none`) sin perder los datos ya cargados en el formulario.
-  7. **Campo honeypot (`_hp`)** — oculto visual y semánticamente (`aria-hidden="true"`, `tabIndex={-1}`, `autoComplete="off"`, debe enviarse vacío) para protección anti-spam en el Worker.
-- **Botón y feedback de estado:**
-  - Botón submit: `bg-green hover:bg-green-hover text-paper rounded-none min-h-[46px] px-7 font-medium`. En estado enviando: `disabled`, `aria-busy="true"`, opacidad controlada y texto `"Enviando consulta..."`.
-  - Feedback accesible: contenedor con `role="status"` y `aria-live="polite"` (para éxito) o `role="alert"` (para error), borde `1px`, `rounded-none`:
-    - **Éxito** (`bg-lot-available-bg text-lot-available-text border-lot-available-text/30`): se renderiza **únicamente** cuando `/api/contactos` responde `2xx` tras escribir en Google Sheets.
-    - **Error** (`bg-lot-unavailable-bg text-lot-unavailable-text border-lot-unavailable-text/30`): mensaje explícito y accionable si falla la red o el servidor, ofreciendo reintento o contacto directo por WhatsApp.
+### 4.6 Formulario de Contacto Independiente (`ContactSection` + `ContactForm`)
+- **Ubicación y contexto:** Vive **únicamente en Inicio (`#contacto`)** en grilla asimétrica `5/7` sobre `sand` con tarjeta en `paper` (`border-line`, `border-t-2 border-t-green`, `rounded-none`). Cuando el visitante llega desde una parcela (`/?proyecto=<slug>&parcela=<id>#contacto`), la columna izquierda muestra el bloque *"Referencia de la consulta"* con opción para cambiar de desarrollo o quitar la parcela antes de enviar (agregando esa referencia al encabezado de `consulta`).
+- **Inputs editoriales:** `bg-transparent border-0 border-b border-muted/input-line rounded-none min-h-11`, foco en `green` + anillo `:focus-visible` `#a98b58`, error en `#964d3e` con `aria-invalid` y `aria-describedby`.
+- **Campos reales sincronizados con `docs/README.md`, `contactValidation.ts`, `functions/lib/validate.ts` y `privacyPolicy.ts`:**
+  1. **Nombre y Apellido (`nombre`)** — obligatorio (`2–100` caracteres).
+  2. **Teléfono (`telefono`)** — obligatorio (`7–25` caracteres, mínimo `7` dígitos).
+  3. **Localidad (`localidad`)** — **obligatorio** (`1–100` caracteres).
+  4. **E-mail (`email`)** — **único campo opcional**, rotulado `"E-mail (opcional)"` (máx. `150` caracteres; formato estándar si se completa).
+  5. **¿En qué podemos ayudarte? (`consulta`)** — obligatorio (`10–1000` caracteres incluyendo contexto opcional de proyecto/parcela).
+  6. **Consentimiento de privacidad — Ley 25.326 (`consentimiento`)** — checkbox obligatorio (`h-6 w-6 rounded-none accent-green`) con resumen conciso; el aviso legal completo (`PrivacyModal`) es accesible desde el `Footer` (y sin pérdida de estado del formulario).
+  7. **Campo honeypot (`_hp`)** — oculto visual y semánticamente para filtrado anti-spam.
+- **Feedback accesible:** `role="status"` / `aria-live="polite"` solo tras `2xx` confirmado; `role="alert"` ante error, offline, timeout (`12 s`) o `429`, conservando datos y ofreciendo **Reintentar** y **WhatsApp genérico** sin datos personales.
 
 ### 4.7 Footer Sobrio
-- **Superficie:** Fondo `green-footer` (`#25352c`), texto principal en `cream` (`#f6f4ed`), texto secundario en `line` (`#dadcd3`), divisores `1px` en `rgba(218, 220, 211, 0.2)`.
-- **Estructura:** 1 columna en mobile, 3 columnas en `lg+`:
-  1. Marca tipográfica `g/r`, razón social **Ga/Ru Desarrollos S.A.S.** y ubicación (Tupungato, Valle de Uco, Mendoza).
-  2. Navegación principal (Inicio, Vista Alta I, Vista Alta El Peral, Contacto).
-  3. Canal directo de WhatsApp y enlace/resumen del aviso de privacidad (Ley 25.326).
-- **Franja inferior:** Copyright institucional y separación limpia sin enlaces a portales privados ni descargas de archivos.
+- Fondo `green-footer` (`#25352c`), texto en `cream`/`paper` y secundario en `line`, 3 columnas en `lg+` (identidad `g/r`, navegación principal, WhatsApp general + botón `Aviso de privacidad (Ley 25.326)` que abre `PrivacyModal`).
 
 ---
 
-## 5. Movimiento, Microinteracciones y Accesibilidad (a11y)
+## 5. Movimiento, Microinteracciones, Animaciones de Ambiente y Accesibilidad (a11y)
 
-### 5.1 Física de movimiento
-- **Duración:** `150ms` para cambios de color, trazo SVG y hover de botones; `200ms` para apertura de modal, menú mobile y transiciones de panel. Nunca exceder `200ms` en controles de UI.
-- **Curva:** `cubic-bezier(0.22, 1, 0.36, 1)` o `ease-out`. Prohibidos los rebotes elásticos (`bounce`/`spring`).
-- **Propiedades animables permitidas:** Exclusivamente `transform`, `opacity`, `background-color`, `border-color`, `stroke` y `fill`. Prohibido animar propiedades de layout (`width`, `height`, `margin`, `top`, `left`).
+### 5.1 Física de movimiento y animaciones de ambiente sutiles
+- **Controles de UI:** transiciones breves y contenidas (`150ms–220ms`) usando `--ease-editorial` (`cubic-bezier(0.22, 1, 0.36, 1)`), sin rebotes elásticos (`bounce`/`spring`).
+- **Animaciones de ambiente y entrada editorial:**
+  - **Portada de Inicio (`HomeHeroMotion.css`):** secuencia finita única al cargar (regla `scaleX`, entrada de texto con `opacity`/`transform` y recorte `clip-path` acotado en `h1`, más línea `1px` en `clay` en el header al pasar el hero). Se cancela/asienta inmediatamente ante foco (`:focus-within`) y no se reproduce de nuevo.
+  - **Secciones y plano arquitectónico:** reveal sutil de infraestructura en `DevelopmentOverview` disparado una única vez por `IntersectionObserver`, y entrada escalonada de cotas en `ParcelArchitecturalDrawing`.
+  - **Regla para nuevas animaciones de ambiente en portadas/secciones:** únicamente propiedades compuestas en GPU (**`transform` y `opacity`**), desplazamientos muy contenidos (`<= 12px` o escalas sutiles), sin secuestrar el scroll (*no scroll-jacking*), sin bucles distractores y sin impacto en FCP/CLS.
 - **Movimiento reducido obligatorio:**
   ```css
   @media (prefers-reduced-motion: reduce) {
@@ -291,48 +272,45 @@ Alternar fondos de ancho completo separados por `border-b border-line` para evit
     }
   }
   ```
+  Además, `HomeHero` no monta `<video>` cuando `prefers-reduced-motion: reduce` está activo, dejando visible el póster WebP estático.
 
 ### 5.2 Accesibilidad verificable (WCAG 2.1 AA)
-- **Foco visible global (`:focus-visible`):** `outline: 3px solid #a98b58; outline-offset: 4px;` en todos los controles (enlaces, botones, inputs, checkboxes y parcelas SVG). Nunca suprimir el foco con `outline-none` sin aplicar este anillo.
-- **Teclado:** Recorrido completo con `Tab`/`Shift+Tab`, activación con `Enter`/`Space`, cierre con `Escape` en modales y menú mobile, y enlace inicial `"Saltar al contenido principal"` visible al recibir foco.
-- **Semántica:** Landmarks obligatorios (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`), exactamente un `<h1>` por vista y orden secuencial de encabezados (`h1 -> h2 -> h3`).
-- **Contraste:** Mínimo `4.5:1` en texto normal y `3:1` en texto grande y controles gráficos. Verificar explícitamente el contraste de etiquetas sobre `sand`, `map-canvas` y `green-footer`.
-- **Lectores de pantalla:** `aria-label` y `aria-pressed` en cada lote del plano SVG; `aria-live="polite"` en el panel de detalle del lote y en la confirmación del formulario; `role="dialog"` + `aria-modal="true"` en el modal de video; textos `alt` descriptivos en fotografías (y `alt=""` en elementos puramente decorativos).
+- **Foco visible global (`:focus-visible`):** `outline: 3px solid #a98b58; outline-offset: 4px;`.
+- **Teclado:** Recorrido completo (`Tab`/`Shift+Tab`), roving `tabIndex` con flechas/`Home`/`End` en `ArchitecturalLotMap`, `Enter`/`Space`, `Escape` en modales y menú móvil, y enlace `"Saltar al contenido principal"`.
+- **Contraste:** Mínimo `4.5:1` en texto normal y `3:1` en texto grande y controles.
+- **Lectores de pantalla:** `aria-live="polite"` en ficha arquitectónica, referencia de contacto y confirmación de formulario; `role="alert"` en errores; `role="dialog"` + `aria-modal="true"` + *focus trap* en `PrivacyModal`; cotas accesibles en lista `sr-only`.
 
 ---
 
 ## 6. Reglas para Skills de Frontend (`impeccable`)
 
-Cualquier ejecución de skills de `impeccable` (`polish`, `layout`, `typeset`, `critique`, `audit`, `adapt`, `harden`, `animate`, `bolder`, `quieter`, `delight`, etc.) queda **estrictamente subordinada** a este `DESIGN.md`:
+Cualquier ejecución de skills de `impeccable` queda **estrictamente subordinada** a este `DESIGN.md`:
 
-1. **Alcance permitido para `impeccable`:** Refinar espaciado y ritmo vertical, corregir alineaciones de grilla, auditar contraste AA y foco visible, pulir microcopy en español rioplatense, verificar responsividad (`360px–1440px`), detectar estados borde/error y mejorar rendimiento de renderizado (LCP/CLS).
-2. **Prohibiciones absolutas para `impeccable`:**
-   - **Nunca** sustituir `Instrument Serif` o `DM Sans` ni agregar terceras fuentes (incluyendo monoespaciadas decorativas).
+1. **Alcance permitido:** Refinar espaciado y ritmo vertical, corregir alineaciones, auditar contraste AA y foco visible, pulir microcopy en español rioplatense, verificar responsividad (`360px–1440px`) y ajustar animaciones de ambiente sutiles dentro de `transform`/`opacity`.
+2. **Prohibiciones absolutas:**
+   - **Nunca** sustituir `Instrument Serif` o `DM Sans` ni agregar terceras fuentes.
    - **Nunca** introducir colores fuera de la Sección 2 ni grises azulados genéricos (`slate-*`, `gray-*`, `zinc-*`).
    - **Nunca** agregar `border-radius` distinto de `0px` a botones, tarjetas, inputs, imágenes o modales (única excepción: `rounded-full` en pills de estado).
-   - **Nunca** añadir sombras proyectadas (`shadow-sm/md/lg/xl`), gradientes decorativos, `backdrop-blur` / glassmorphism ni animaciones expansivas o de rebote.
-   - **Nunca** reescribir ni flexibilizar reglas de negocio (estados binarios, precio `"A consultar"`, flujo WhatsApp vs. formulario, carga bajo demanda de Drive, ausencia de PDFs).
-3. **Resolución de conflictos:** Si una recomendación genérica de `impeccable` contradice un token, radio, color o restricción de este archivo, **gana siempre `DESIGN.md`**.
+   - **Nunca** añadir sombras proyectadas (`shadow-sm/md/lg/xl`), gradientes decorativos en tarjetas/botones ni glassmorphism (`backdrop-blur`).
+   - **Nunca** reescribir reglas de negocio (sin precios numéricos, disponibilidad binaria o `"Sin información"`, sin PDFs, `localidad` obligatoria, `email` opcional).
+3. **Resolución de conflictos:** Ante cualquier contradicción entre una sugerencia genérica de `impeccable` y este archivo, **gana siempre `DESIGN.md`**.
 
 ---
 
 ## 7. Lista Estricta de Do's and Don'ts
 
 ### Do's
-- **Usar** únicamente los tokens de color y tipografía de la Sección 2 (`Instrument Serif` para títulos y `DM Sans` para cuerpo/UI).
-- **Construir** jerarquía visual combinando superficies cálidas (`paper` sobre `cream`/`sand`/`sage-soft`) y líneas finas de `1px` (`#dadcd3`).
+- **Usar** únicamente los tokens de `src/styles/theme.css` (`Instrument Serif` y `DM Sans`, paleta editorial) tanto en utilidades Tailwind como en hojas CSS modulares encapsuladas.
 - **Mantener** `0px` de radio en botones, tarjetas, inputs, modales y plano, reservando `rounded-full` solo para pills de estado.
-- **Usar** inputs editoriales con fondo transparente y borde inferior único (`#afb7ab`).
-- **Mostrar** en el plano interactivo únicamente los estados `Disponible` y `No disponible`, con precio fijo `"A consultar"` y acción directa a WhatsApp con mensaje contextual.
-- **Cargar** los videos de Google Drive exclusivamente al abrir el modal accesible (`role="dialog"`, `aria-modal="true"`) y desmontar el `<iframe>` al cerrarlo.
-- **Validar** navegación por teclado, anillo `:focus-visible` (`3px solid #a98b58`, `offset 4px`), `prefers-reduced-motion` y quiebres reales de `360px` a `1440px`.
+- **Exhibir** en `ArchitecturalLotMap` las cotas literales documentadas, disponibilidad binaria (`Disponible` / `No disponible`) o `"Sin información"` mientras esté pendiente, sin mostrar precios numéricos.
+- **Animar** portadas y secciones únicamente con `transform` y `opacity`, cancelables ante interacción y 100% desactivadas bajo `prefers-reduced-motion: reduce`.
+- **Garantizar** que todo activo en `public/` y `dist/` respete holgadamente el límite de **25 MiB por archivo** de Cloudflare Pages.
 
 ### Don'ts
-- **No incluir** ningún elemento del prototipo o maqueta en **publicación en producción**: prohibido `PROTOTIPO PARA REVISIÓN`, barra inferior `Descargar demo HTML`, botón `Simular envío`, marcas de agua `Imagen de referencia visual` y cualquier marcador de material pendiente sin reemplazar *(durante la etapa de **revisión interna** del MVP se admiten únicamente placeholders inertes y no clickeables para fotos/videos pendientes de provisión del cliente)*.
-- **No mostrar** precios numéricos, valores por `m²`, anticipos ni condiciones de financiación por lote (siempre `"A consultar"`).
-- **No agregar** estados de lote distintos de `Disponible` y `No disponible` (prohibidos "Reservado", "Señado", "En consulta" o "Próximamente").
+- **No incluir** ningún elemento del prototipo o maqueta en **publicación en producción**: prohibido `PROTOTIPO PARA REVISIÓN`, barra inferior `Descargar demo HTML`, botón `Simular envío`, marcas de agua `Imagen de referencia visual` y marcadores pendientes sin reemplazar.
+- **No mostrar** precios numéricos, valores por `m²`, anticipos ni condiciones de financiación por parcela.
+- **No agregar** estados comerciales de parcela distintos de `Disponible` y `No disponible` (salvo `"Sin información"` mientras Ga/Ru no entregue el estado confirmado).
 - **No agregar** botones de descarga de brochure/PDF ni referencias visuales a portales privados, inicios de sesión o paneles administrativos.
-- **No redirigir** el botón de consulta del plano interactivo hacia el formulario ni registrar clics de WhatsApp en Google Sheets.
-- **No prometer** confirmaciones ni notificaciones automáticas por correo electrónico en el copy del formulario.
-- **No precargar** iframes de Google Drive ni mostrar falsos mensajes de éxito antes de recibir respuesta `2xx` confirmada del Worker `/api/contactos`.
-- **No introducir** bordes redondeados en componentes estructurales, sombras pesadas, glassmorphism, gradientes ni fuentes o colores ajenos a este documento.
+- **No reintroducir** iframes de Google Drive ni mapas embebidos de terceros en las vistas de desarrollo.
+- **No registrar** clics de WhatsApp en Google Sheets ni prometer notificaciones automáticas por correo electrónico.
+- **No introducir** bordes redondeados en componentes estructurales, sombras pesadas, glassmorphism ni reglas CSS globales fuera de `src/styles/theme.css`.

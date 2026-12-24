@@ -25,11 +25,11 @@ describe('Contexto de la consulta del Home', () => {
       JSON.stringify({ ok: true, idConsulta: 'PRUEBA-MOCK' }), { status: 201 },
     ));
     vi.stubGlobal('fetch', fetchMock);
-    openHome('/?proyecto=vista-alta-i&parcela=VA1-01#contacto');
+    openHome('/?proyecto=vista-alta-i&parcela=villa-a-01#contacto');
 
     expect(screen.getByText('Vista Alta Villa Bastías', { selector: 'p' })).toBeInTheDocument();
-    expect(screen.getByText('Manzana A — Lote 01')).toBeInTheDocument();
-    expect(whatsappMessage()).toContain('por la parcela Manzana A — Lote 01 en Vista Alta Villa Bastías');
+    expect(screen.getByText('Manzana A, lote 1')).toBeInTheDocument();
+    expect(whatsappMessage()).toContain('por la parcela Manzana A, lote 1 en Vista Alta Villa Bastías');
 
     fireEvent.change(screen.getByLabelText(/nombre y apellido/i), { target: { value: 'Persona de prueba' } });
     fireEvent.change(screen.getByLabelText(/teléfono/i), { target: { value: '+54 9 2622 555123' } });
@@ -41,7 +41,7 @@ describe('Contexto de la consulta del Home', () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const init = fetchMock.mock.calls[0]?.[1];
-    expect(JSON.parse(String(init?.body)).consulta).toBe('Consulta sobre Vista Alta Villa Bastías · Manzana A — Lote 01.\n\nConsulta sintética de prueba automatizada.');
+    expect(JSON.parse(String(init?.body)).consulta).toBe('Consulta sobre Vista Alta Villa Bastías · Manzana A, lote 1.\n\nConsulta sintética de prueba automatizada.');
   });
 
   it.each([
@@ -64,7 +64,7 @@ describe('Contexto de la consulta del Home', () => {
   });
 
   it('permite quitar parcela y convertir la consulta a general', () => {
-    openHome('/?proyecto=vista-alta-i&parcela=VA1-01#contacto');
+    openHome('/?proyecto=vista-alta-i&parcela=villa-a-01#contacto');
     fireEvent.click(screen.getByRole('button', { name: 'Quitar parcela' }));
     expect(whatsappMessage()).toContain('por el desarrollo Vista Alta Villa Bastías');
     fireEvent.click(screen.getByText('Cambiar desarrollo'));

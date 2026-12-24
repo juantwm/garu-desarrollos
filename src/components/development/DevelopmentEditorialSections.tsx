@@ -1,10 +1,11 @@
-import { useId, useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { useId, useRef, type CSSProperties } from 'react';
 import type {
   DevelopmentGalleryData,
   DevelopmentLocationData,
   DevelopmentOverviewData,
   DevelopmentServiceDiagram,
 } from '../../data/projects/developmentEditorial';
+import { useEditorialReveal } from '../../lib/useEditorialReveal';
 import './DevelopmentSections.css';
 function ServiceIllustration({ diagram }: { readonly diagram: DevelopmentServiceDiagram }) {
   return (
@@ -40,36 +41,7 @@ export function DevelopmentOverview({ data }: { readonly data: DevelopmentOvervi
   const sectionRef = useRef<HTMLElement>(null);
   const registerRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    const register = registerRef.current;
-    if (!section || !register || !('IntersectionObserver' in window) || !window.matchMedia) return;
-
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
-
-    // Content is static by default. Only opt into the reveal when supported.
-    section.dataset.reveal = 'pending';
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        section.dataset.reveal = 'entered';
-        observer.disconnect();
-      }
-    }, { threshold: 0.12 });
-    observer.observe(register);
-    const onMotionChange = () => {
-      if (motion.matches) {
-        delete section.dataset.reveal;
-        observer.disconnect();
-      }
-    };
-    motion.addEventListener('change', onMotionChange);
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener('change', onMotionChange);
-      delete section.dataset.reveal;
-    };
-  }, []);
+  useEditorialReveal(sectionRef, { observeRef: registerRef, threshold: 0.12 });
 
   return (
     <section className="development-info" ref={sectionRef} aria-labelledby={headingId}>
@@ -136,10 +108,12 @@ export function DevelopmentLocation({ data, anchorId }: {
   readonly anchorId: string;
 }) {
   const headingId = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  useEditorialReveal(sectionRef);
   return (
-    <section className="development-location" id={anchorId} tabIndex={-1} aria-labelledby={headingId}>
+    <section className="development-location" ref={sectionRef} id={anchorId} tabIndex={-1} aria-labelledby={headingId}>
       <div className="development-wrap development-location__inner">
-        <div>
+        <div className="development-location__copy">
           <h2 className="development-title" id={headingId}>{data.title}</h2>
           <p className="development-body">{data.description}</p>
         </div>

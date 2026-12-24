@@ -70,10 +70,10 @@
   transition: transform 180ms var(--villa-ease);
 }
 @media(hover: hover) {
-  .villa-bastias .villa-button:hover .villa-arrow,
-
+  .villa-bastias .villa-button--text:hover .villa-arrow { transform: translateX(3px); }
   .villa-bastias .villa-hero__actions .villa-button--primary:hover .villa-arrow { transform: translateY(3px); }
   .villa-bastias .villa-back:hover .villa-arrow { transform: translateX(-3px); }
+  .villa-bastias .villa-bastias__closing-cta:hover svg { transform: translate3d(2px, -2px, 0); }
 }
 /* Full-width survey of the real terrain: the right-hand horizon is deliberately untouched. */
 .villa-bastias .villa-hero {
@@ -107,7 +107,6 @@
   width: 100%;
   object-fit: cover;
   object-position: 56% 20%;
-  animation: villa-horizon-image 640ms var(--villa-ease) both;
 }
 /* Keep the right half of the photograph natural; neutral contrast only behind desktop copy. */
 .villa-bastias .villa-hero__copy {
@@ -138,7 +137,6 @@
   text-wrap: balance;
   max-width: 11ch;
   margin: 0;
-  animation: villa-title-arrive 500ms var(--villa-ease) both;
 }
 .villa-bastias .villa-hero__title span { display: block; }
 .villa-bastias .villa-hero__copy .villa-eyebrow { margin-top: 18px; color: var(--color-sand); }
@@ -184,19 +182,108 @@
 .villa-bastias .villa-button--text:hover { color: var(--color-ink); border-color: var(--color-ink); }
 .villa-bastias .villa-hero .villa-button--text { color: var(--color-paper); border-color: var(--color-sand); }
 .villa-bastias .villa-hero .villa-button--text:hover { color: var(--color-sand); border-color: var(--color-paper); }
-@keyframes villa-horizon-image {
-  from { transform: scale(1.018); }
-  to { transform: none; }
+.villa-bastias .villa-bastias__closing-cta svg {
+  transition: transform 180ms var(--villa-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Subtle continuous Ken Burns drift strictly contained inside overflow: hidden (desktop & mobile). */
+  .villa-bastias .villa-hero__image img {
+    transform-origin: center center;
+    animation:
+      villa-hero-photo-in 640ms var(--villa-ease) both,
+      villa-horizon-drift 24s ease-in-out 200ms infinite alternate;
+  }
+
+  /* Staggered editorial entrance for hero copy; never blocks pointer/keyboard interaction. */
+  .villa-bastias .villa-back {
+    animation: villa-copy-arrive 420ms var(--villa-ease) 40ms backwards;
+  }
+  .villa-bastias .villa-hero__title {
+    animation: villa-title-arrive 520ms var(--villa-ease) 60ms backwards;
+  }
+  .villa-bastias .villa-hero__copy .villa-eyebrow {
+    animation: villa-copy-arrive 440ms var(--villa-ease) 150ms backwards;
+  }
+  .villa-bastias .villa-hero__copy .villa-eyebrow::before {
+    transform-origin: left center;
+    animation: villa-rule-draw 380ms var(--villa-ease) 130ms backwards;
+  }
+  .villa-bastias .villa-hero__description {
+    animation: villa-copy-arrive 460ms var(--villa-ease) 230ms backwards;
+  }
+  .villa-bastias .villa-hero__actions {
+    animation: villa-copy-arrive 440ms var(--villa-ease) 310ms backwards;
+  }
+  .villa-bastias .villa-hero__copy:focus-within :is(.villa-back, .villa-hero__title, .villa-eyebrow, .villa-eyebrow::before, .villa-hero__description, .villa-hero__actions) {
+    animation: none;
+  }
+
+  /* Closing band scroll-reveal + top architectural rule. */
+  .villa-bastias .villa-bastias__closing[data-reveal="pending"]::before {
+    transform: scaleX(0);
+  }
+  .villa-bastias .villa-bastias__closing[data-reveal="pending"] :is(.villa-bastias__closing-copy, .villa-bastias__closing-actions) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .villa-bastias .villa-bastias__closing[data-reveal="pending"]:focus-within::before {
+    transform: scaleX(1);
+  }
+  .villa-bastias .villa-bastias__closing[data-reveal="pending"]:focus-within :is(.villa-bastias__closing-copy, .villa-bastias__closing-actions) {
+    opacity: 1;
+    transform: none;
+  }
+  .villa-bastias .villa-bastias__closing[data-reveal="entered"]::before {
+    animation: villa-rule-draw 480ms var(--villa-ease) both;
+  }
+  .villa-bastias .villa-bastias__closing[data-reveal="entered"] .villa-bastias__closing-copy {
+    animation: villa-section-arrive 520ms var(--villa-ease) both;
+  }
+  .villa-bastias .villa-bastias__closing[data-reveal="entered"] .villa-bastias__closing-actions {
+    animation: villa-section-arrive 500ms var(--villa-ease) 120ms both;
+  }
+}
+
+@keyframes villa-hero-photo-in {
+  from { opacity: .92; }
+  to { opacity: 1; }
+}
+@keyframes villa-horizon-drift {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.055) translate3d(-1.2%, -0.8%, 0); }
 }
 @keyframes villa-title-arrive {
-  from { opacity: .8; transform: translateY(9px); }
+  from { opacity: .01; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes villa-copy-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes villa-section-arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes villa-rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 .villa-bastias .villa-bastias__closing {
+  position: relative;
   padding-block: clamp(34px, 4.6vw, 66px);
   background: var(--color-sand);
   border-bottom: 1px solid var(--color-line);
   color: var(--color-green-footer);
+}
+.villa-bastias .villa-bastias__closing::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-input-line);
+  transform-origin: left center;
+  pointer-events: none;
 }
 .villa-bastias .villa-bastias__closing-inner {
   display: grid;
@@ -271,13 +358,24 @@
   .villa-bastias .villa-eyebrow::before { width: 18px; }
 }
 @media(prefers-reduced-motion: reduce) {
-  .villa-bastias :is(.villa-hero__title,.villa-hero__image img) {
+  .villa-bastias :is(
+    .villa-hero__image img,
+    .villa-back,
+    .villa-hero__title,
+    .villa-hero__copy .villa-eyebrow,
+    .villa-hero__copy .villa-eyebrow::before,
+    .villa-hero__description,
+    .villa-hero__actions,
+    .villa-bastias__closing::before,
+    .villa-bastias__closing-copy,
+    .villa-bastias__closing-actions
+  ) {
     animation: none !important;
-    transform: none;
-    opacity: 1;
+    transform: none !important;
+    opacity: 1 !important;
   }
-  .villa-bastias :is(.villa-button,.villa-bastias__closing-cta,.villa-arrow) { transition: none; }
-  .villa-bastias .villa-arrow { transform: none !important; }
+  .villa-bastias :is(.villa-button,.villa-bastias__closing-cta,.villa-bastias__closing-cta svg,.villa-arrow) { transition: none !important; }
+  .villa-bastias :is(.villa-arrow,.villa-bastias__closing-cta svg) { transform: none !important; }
 }
 
 @media (min-width: 900px) {

@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { WHATSAPP_CONFIG } from '../data/whatsapp';
+import { useEditorialReveal } from '../lib/useEditorialReveal';
 import { buildContextWhatsAppUrl, buildWhatsAppUrl } from '../lib/whatsappUrl';
 import { ArchitecturalLotMap } from '../features/lot-map/ArchitecturalLotMap';
 import type { SourcePlan, SourcedParcel } from '../features/lot-map/sourcePlan';
@@ -96,6 +97,8 @@ interface Props {
 }
 export function DevelopmentProjectPage({project,titleLines,hero,heroCopy,overview,location,plan,dimensionCatalog,inquiryAnchorId,headingPrefix,metaDescription}:Props) {
   const [selectedParcel, setSelectedParcel] = useState<SourcedParcel>();
+  const closingRef = useRef<HTMLElement>(null);
+  useEditorialReveal(closingRef);
   const mapAnchorId='plano-'+project.id;
   const locationAnchorId='ubicacion-'+project.id;
   useDevelopmentAnchors(project.id,mapAnchorId,inquiryAnchorId,locationAnchorId);
@@ -144,6 +147,7 @@ export function DevelopmentProjectPage({project,titleLines,hero,heroCopy,overvie
 
       <section
         id={inquiryAnchorId}
+        ref={closingRef}
         className="villa-bastias__closing"
         tabIndex={-1}
         aria-labelledby={headingPrefix+"-closing-title"}

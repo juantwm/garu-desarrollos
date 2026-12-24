@@ -13,8 +13,8 @@
 .arch-map__master{display:block;width:100%;height:clamp(420px,64svh,620px);background:var(--color-map-canvas);user-select:none;padding:8px;overflow:visible}
 .arch-map__line{stroke:#68736b;stroke-width:1}
 .arch-map__line--boundary{stroke:var(--color-green-close);stroke-width:1.5}
-.arch-map__parcel{fill:var(--parcel-fill,var(--color-paper));stroke:#68736b;stroke-width:.9;cursor:pointer;transition:fill 160ms ease,stroke 160ms ease}
-.arch-map__parcel:hover{fill:#c7d3c5;stroke:var(--color-green-close);stroke-width:1.4}
+.arch-map__parcel{fill:var(--parcel-fill,var(--color-paper));stroke:#68736b;stroke-width:.9;cursor:pointer;touch-action:manipulation;transition:fill 160ms var(--ease-editorial),stroke 160ms var(--ease-editorial)}
+@media(hover:hover){.arch-map__parcel:hover{fill:#c7d3c5;stroke:var(--color-green-close);stroke-width:1.4}}
 .arch-map__parcel[aria-pressed=true]{fill:var(--color-green);stroke:var(--color-green-close);stroke-width:1.1}
 .arch-map__parcel[data-unavailable=true]{fill:#a75049;stroke:#783d39}
 .arch-map__parcel[data-unavailable=true][aria-pressed=true]{fill:#964d3e;stroke:#783d39;stroke-width:1.1}
@@ -23,7 +23,7 @@
 .arch-map__number--light{fill:#fffef9;font-weight:600}
 .arch-map__sheet{padding:12px 14px;display:flex;flex-direction:column;min-height:calc(clamp(420px,64svh,620px) + 39px)}
 .arch-map__eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--color-green);margin:0 0 9px;padding-bottom:8px;border-bottom:1px solid var(--color-line);font-weight:600}
-.arch-map__selected{flex:1;display:flex;flex-direction:column;animation:arch-sheet-in 220ms cubic-bezier(.16,1,.3,1) both}
+.arch-map__selected{flex:1;display:flex;flex-direction:column;animation:arch-sheet-in 260ms var(--ease-editorial) both}
 .arch-map__sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .arch-map__sheet h3{font:400 37px/.98 var(--font-display);letter-spacing:-.025em;margin:0;color:var(--color-green-close)}
 .arch-map__sheet-head p{margin:3px 0 0;font-size:12px;color:var(--color-green)}
@@ -35,10 +35,10 @@
 .arch-map__facts .arch-map__availability{font-family:var(--font-sans);line-height:1.35;font-size:12px;font-weight:600}
 .arch-map__availability[data-unavailable=true]{color:#964d3e}
 .arch-map__drawing{display:block;width:100%;height:clamp(190px,24svh,210px);background:var(--color-cream);margin-top:10px}
-.arch-map__drawing-fill{fill:var(--color-sage-soft,#e9e9df);stroke:none}
-.arch-map__drawing-outline{stroke:var(--color-green);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:0;animation:arch-stroke 420ms cubic-bezier(.22,1,.36,1) both}
-.arch-map__drawing-number{font-size:13px;font-family:var(--font-sans);font-weight:600;fill:var(--color-green-close)}
-.arch-map__cota{animation:arch-cota 190ms ease-out both;animation-delay:var(--cota-delay)}
+.arch-map__drawing-fill{fill:var(--color-sage-soft,#e9e9df);stroke:none;animation:arch-fade-in 320ms var(--ease-editorial) 70ms both}
+.arch-map__drawing-outline{stroke:var(--color-green);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:0;animation:arch-stroke 420ms var(--ease-editorial) both}
+.arch-map__drawing-number{font-size:13px;font-family:var(--font-sans);font-weight:600;fill:var(--color-green-close);animation:arch-fade-in 260ms var(--ease-editorial) 110ms both}
+.arch-map__cota{animation:arch-cota 240ms var(--ease-editorial) both;animation-delay:var(--cota-delay)}
 .arch-map__cota-line{stroke:var(--color-green);stroke-width:.75}
 .arch-map__cota-label{font:600 12px var(--font-sans);fill:var(--color-green-close);paint-order:stroke;stroke:var(--color-cream);stroke-width:3px;stroke-linejoin:round}
 .arch-map__actions{display:grid;gap:4px;margin-top:auto;padding-top:12px}
@@ -50,13 +50,13 @@
 .arch-map__empty svg{color:var(--color-green);width:100px;margin-bottom:14px}
 .arch-map__empty-copy{font-size:13px;line-height:1.6;color:var(--color-green-close);margin:10px 0;max-width:27ch}
 .arch-map :is(a,button,select,summary):focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
-@keyframes arch-sheet-in{from{opacity:.62;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes arch-sheet-in{from{opacity:.01;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes arch-fade-in{from{opacity:0}to{opacity:1}}
 @keyframes arch-stroke{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes arch-cota{from{opacity:0}to{opacity:1}}
 @media(max-width:960px){.arch-map__workspace{grid-template-columns:minmax(0,1fr) minmax(260px,310px)}.arch-map__wrap{padding-inline:clamp(18px,3vw,32px)}}
 @media(max-width:767px){.arch-map__heading{align-items:stretch;flex-direction:column;gap:13px}.arch-map__selector{width:100%}.arch-map__workspace{grid-template-columns:minmax(0,1fr);gap:10px}.arch-map__master{height:min(84vw,390px);padding:4px}.arch-map__legend{gap:4px 11px;padding:9px}.arch-map__sheet{min-height:0}.arch-map__empty{padding:20px 5px}.arch-map__empty svg{width:76px}.arch-map__drawing{height:200px}}
-@media(prefers-reduced-motion:reduce){.arch-map__selected,.arch-map__drawing-outline,.arch-map__cota{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}.arch-map__parcel{transition:none}}
-@media(prefers-reduced-motion:reduce){.arch-map__drawing-outline{stroke-dasharray:none}}
+@media(prefers-reduced-motion:reduce){.arch-map__selected,.arch-map__drawing-fill,.arch-map__drawing-outline,.arch-map__drawing-number,.arch-map__cota,.arch-map__mobile-access--map{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0}.arch-map__parcel{transition:none}.arch-map__drawing-outline{stroke-dasharray:none}}
 .arch-map__legend-title{font-weight:600;color:var(--color-ink)}
 .arch-map__pending{font-size:12px;color:var(--color-green-close);margin:8px 0 0}
 @media(max-width:767px){.arch-map__selected{flex:0}.arch-map__drawing{height:210px}.arch-map__actions{margin-top:0}}
@@ -83,4 +83,4 @@
 @media(max-width:767px){
   .arch-map__number{font-size:calc(var(--arch-map-number-size) * 1.12);font-weight:700;letter-spacing:-.035em}
 }
-@media(max-width:960px){.arch-map__mobile-access--map{padding-inline:9px;border-top:1px solid var(--color-line)}}
+@media(max-width:960px){.arch-map__mobile-access--map{padding-inline:9px;border-top:1px solid var(--color-line);animation:arch-sheet-in 220ms var(--ease-editorial) both}.arch-map__mobile-access button{touch-action:manipulation}}

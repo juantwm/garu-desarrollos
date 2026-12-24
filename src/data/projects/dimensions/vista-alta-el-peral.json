@@ -286,13 +286,13 @@
       "surfaceM2": "371",
       "sides": [
         null,
-        null,
+        "12.40",
         null,
         null,
         null
       ],
       "notes": [
-        "Lateral este: 12,40 m según el PDF. No se asigna a una arista SVG porque la esquina en el vértice 2 añade un tramo en el trazado."
+        "Lateral este: 12,40 m según el PDF, asignado a la arista 1 (el tramo corto de esquina en la arista 2 permanece sin cota individual)."
       ]
     },
     "peral-b-04": {

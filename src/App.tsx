@@ -83,11 +83,6 @@ function restoreCardPosition(point: CardActivation) {
 function ScrollManager() {
   const { pathname, hash, search, key } = useLocation();
   const navigationType = useNavigationType();
-  const localPreviewNavigation =
-    import.meta.env.DEV &&
-    typeof window !== 'undefined' &&
-    window.location.port === '5178' &&
-    ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname);
   const previousEntry = useRef({ pathname, hash, key });
   const previousScroll = useRef<(typeof previousEntry.current & { search: string }) | null>(null);
   const restoredKey = useRef<string | null>(null);
@@ -145,8 +140,7 @@ function ScrollManager() {
 
     const isDevelopmentsAnchor = pathname === '/' && hash === '#desarrollos';
     const isHomeAnchor = pathname === '/' && ['#desarrollos', '#nuestra-desarrolladora', '#del-camino-a-la-parcela', '#momentos-compartidos'].includes(hash);
-    const isProjectPlanAnchor = projectPaths.includes(pathname) && hash === '#plano-' + pathname.slice(1);
-    if (isHomeAnchor || (localPreviewNavigation && isProjectPlanAnchor)) {
+    if (isHomeAnchor) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
         const frame = window.requestAnimationFrame(() => {
@@ -161,39 +155,11 @@ function ScrollManager() {
         });
         return () => window.cancelAnimationFrame(frame);
       }
-      // A direct local project hash may arrive before its route chunk has
-      // mounted. Preserve the anchor, without polling or changing Home.
-      if (isProjectPlanAnchor && typeof MutationObserver !== 'undefined') {
-        const main = document.getElementById('contenido-principal');
-        if (main) {
-          let frame = 0;
-          const observer = new MutationObserver(() => {
-            const delayedTarget = document.getElementById(hash.slice(1));
-            if (!delayedTarget) return;
-            observer.disconnect();
-            frame = window.requestAnimationFrame(() => {
-              delayedTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
-            });
-          });
-          observer.observe(main, { childList: true, subtree: true });
-          // Also check after registration in case the route just committed.
-          if (document.getElementById(hash.slice(1))) {
-            observer.disconnect();
-            frame = window.requestAnimationFrame(() => {
-              document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' });
-            });
-          }
-          return () => {
-            observer.disconnect();
-            window.cancelAnimationFrame(frame);
-          };
-        }
-      }
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     return undefined;
-  }, [pathname, hash, key, search, navigationType, localPreviewNavigation]);
+  }, [pathname, hash, key, search, navigationType]);
 
   useEffect(() => {
     if (pathname !== '/') return;

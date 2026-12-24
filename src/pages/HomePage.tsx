@@ -11,21 +11,25 @@ export interface HomePageProps {
   readonly contactSection?: ReactNode;
 }
 
+const HOME_SECTION_HASHES = new Set([
+  '#desarrollos',
+  '#nuestra-desarrolladora',
+  '#del-camino-a-la-parcela',
+  '#momentos-compartidos',
+]);
+
 export function HomePage({ contactSection }: HomePageProps) {
-  const compactPreviewProjects = import.meta.env.DEV && import.meta.env.VITE_GARU_HERO_VARIANT === 'A';
-  const originalLocal = import.meta.env.DEV && typeof window !== 'undefined' &&
-    window.location.port === '5178' && ['127.0.0.1', 'localhost'].includes(window.location.hostname);
   const contactHeadingId = useId();
 
   useEffect(() => {
     document.title = `${SITE_COPY.brandName} — ${SITE_COPY.locationShort}`;
   }, []);
 
-  // The app's initial scroll reset runs before the preview's requested fragment.
+  // Re-alinear el desplazamiento inicial si la carga de fuentes altera la altura
+  // previa al ancla solicitada en Inicio.
   useEffect(() => {
     const target = window.location.hash;
-    if (target !== '#momentos-compartidos' && !(compactPreviewProjects && target === '#desarrollos') &&
-        !(originalLocal && (target === '#nuestra-desarrolladora' || target === '#del-camino-a-la-parcela'))) return;
+    if (!HOME_SECTION_HASHES.has(target) || !document.fonts) return;
     let active = true;
     void document.fonts.ready.then(() => {
       if (active && window.scrollY === 0 && window.location.hash === target) {
@@ -33,7 +37,7 @@ export function HomePage({ contactSection }: HomePageProps) {
       }
     });
     return () => { active = false; };
-  }, [compactPreviewProjects, originalLocal]);
+  }, []);
 
   return (
     <>

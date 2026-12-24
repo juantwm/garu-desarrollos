@@ -98,27 +98,51 @@
   overflow-wrap: break-word;
 }
 
-/* One authored reading sequence: the ruled register draws, then its entries arrive. */
+/* One authored reading sequence: intro settles, ruled register draws, then entries arrive. */
 @media (prefers-reduced-motion: no-preference) {
   .development-info[data-reveal="pending"] .development-info__intro::after {
     transform: scaleX(0);
   }
+  .development-info[data-reveal="pending"] :is(.development-info__intro .development-title, .development-info__intro .development-body, .development-info__heading) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
   .development-info[data-reveal="pending"] :is(.development-info__diagram, .development-info__service h4) {
     opacity: 0;
   }
+  .development-info[data-reveal="pending"]:focus-within .development-info__intro::after {
+    transform: scaleX(1);
+  }
+  .development-info[data-reveal="pending"]:focus-within :is(.development-info__intro .development-title, .development-info__intro .development-body, .development-info__heading, .development-info__diagram, .development-info__service h4) {
+    opacity: 1;
+    transform: none;
+  }
+  .development-info[data-reveal="entered"] .development-info__intro .development-title {
+    animation: development-arrive-up 500ms var(--ease-editorial) both;
+  }
+  .development-info[data-reveal="entered"] .development-info__intro .development-body {
+    animation: development-arrive-up 500ms var(--ease-editorial) 80ms both;
+  }
   .development-info[data-reveal="entered"] .development-info__intro::after {
-    animation: development-info-rule 300ms var(--ease-editorial) both;
+    animation: development-info-rule 420ms var(--ease-editorial) 100ms both;
+  }
+  .development-info[data-reveal="entered"] .development-info__heading {
+    animation: development-arrive-up 480ms var(--ease-editorial) 160ms both;
   }
   .development-info[data-reveal="entered"] .development-info__diagram {
-    animation: development-info-entry 320ms var(--ease-editorial) calc(220ms + var(--service-delay)) both;
+    animation: development-info-entry 340ms var(--ease-editorial) calc(220ms + var(--service-delay)) both;
   }
   .development-info[data-reveal="entered"] .development-info__service h4 {
-    animation: development-info-entry 330ms var(--ease-editorial) calc(300ms + var(--service-delay)) both;
+    animation: development-info-entry 360ms var(--ease-editorial) calc(290ms + var(--service-delay)) both;
   }
 }
 @keyframes development-info-rule {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+@keyframes development-arrive-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes development-info-entry {
   from { opacity: 0; transform: translateX(-5px); }
@@ -158,8 +182,18 @@
   font: 400 13px/1.4 var(--font-sans);
 }
 .development-location {
+  position: relative;
   background: var(--color-cream);
   padding-block: clamp(28px, 3.5vw, 50px);
+}
+.development-location::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-input-line);
+  transform-origin: left center;
+  pointer-events: none;
 }
 .development-location__inner {
   display: flex;
@@ -179,9 +213,63 @@
   min-height: 48px;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.development-location__link svg {
+  transition: transform 180ms var(--ease-editorial);
 }
 .development-location__link:hover { color: var(--color-ink); }
+@media (hover: hover) {
+  .development-location__link:hover svg { transform: translate3d(2px, -2px, 0); }
+}
 .development-location__link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .development-location[data-reveal="pending"]::before {
+    transform: scaleX(0);
+  }
+  .development-location[data-reveal="pending"] :is(.development-location__copy, .development-location__link) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .development-location[data-reveal="pending"]:focus-within::before {
+    transform: scaleX(1);
+  }
+  .development-location[data-reveal="pending"]:focus-within :is(.development-location__copy, .development-location__link) {
+    opacity: 1;
+    transform: none;
+  }
+  .development-location[data-reveal="entered"]::before {
+    animation: development-info-rule 460ms var(--ease-editorial) both;
+  }
+  .development-location[data-reveal="entered"] .development-location__copy {
+    animation: development-arrive-up 500ms var(--ease-editorial) both;
+  }
+  .development-location[data-reveal="entered"] .development-location__link {
+    animation: development-arrive-up 480ms var(--ease-editorial) 110ms both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.development-info, .development-location) :is(
+    .development-info__intro::after,
+    .development-info__intro .development-title,
+    .development-info__intro .development-body,
+    .development-info__heading,
+    .development-info__diagram,
+    .development-info__service h4,
+    .development-location__copy,
+    .development-location__link
+  ),
+  .development-location::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .development-location__link,
+  .development-location__link svg {
+    transition: none !important;
+    transform: none !important;
+  }
+}
 @media (max-width: 950px) {
   .development-info__register { grid-template-columns: 1fr; }
   .development-info__heading .development-body { max-width: 70ch; }

@@ -1,9 +1,13 @@
 import { useEffect, useId, useRef } from 'react';
+import { useEditorialReveal } from '../lib/useEditorialReveal';
 import './HomeInstitutional.css';
 
 export function HomeInstitutional() {
   const headingId = useId();
   const introRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  useEditorialReveal(bodyRef);
 
   useEffect(() => {
     const intro = introRef.current;
@@ -37,7 +41,7 @@ export function HomeInstitutional() {
           <p className="home-institutional__label">Nuestra desarrolladora</p>
           <h2 id={headingId}>Desarrollamos loteos.<br /><em>Construimos oportunidades.</em></h2>
         </div>
-        <div className="home-institutional__body">
+        <div ref={bodyRef} className="home-institutional__body">
           <figure className="home-institutional__team">
             <picture>
               <source media="(max-width: 639px)" srcSet="/institutional/equipo-garu-400.webp 400w, /institutional/equipo-garu-800.webp 800w, /institutional/equipo-garu-hd.webp 1200w" sizes="calc(100vw - 40px)" />

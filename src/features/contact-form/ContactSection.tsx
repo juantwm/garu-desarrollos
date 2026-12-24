@@ -3,9 +3,11 @@ import { useLocation } from 'react-router-dom';
 import { getButtonClasses } from '../../components/ui/Button';
 import { getProjectBySlug } from '../../data/projects';
 import { WHATSAPP_CONFIG } from '../../data/whatsapp';
+import { useEditorialReveal } from '../../lib/useEditorialReveal';
 import { buildContextWhatsAppUrl } from '../../lib/whatsappUrl';
 import type { ProjectSlug } from '../../types/project';
 import { ContactForm } from './ContactForm';
+import './ContactSection.css';
 import villaSource from '../lot-map/source-plans/vista-alta-i.json';
 import peralSource from '../lot-map/source-plans/vista-alta-el-peral.json';
 
@@ -17,7 +19,9 @@ export function ContactSection() {
   const headingId = useId();
   const selectorId = useId();
   const location = useLocation();
+  const sectionRef = useRef<HTMLElement>(null);
   const contextControl = useRef<HTMLElement>(null);
+  useEditorialReveal(sectionRef);
   const [projectChoice, setProjectChoice] = useState<{
     readonly locationKey: string;
     readonly project: ProjectSlug | null;
@@ -32,7 +36,7 @@ export function ContactSection() {
   const lotEntries = params?.getAll('parcela') ?? [];
   const requestedLotId = lotEntries.length === 1 ? lotEntries[0] : undefined;
   const incomingLot = incomingProject && requestedLotId
-    ? ((incomingProject === 'vista-alta-i' ? villaSource : peralSource).parcels.find((parcel) => parcel.id === requestedLotId)) ?? getProjectBySlug(incomingProject).lots.find((lot) => lot.id === requestedLotId)
+    ? (incomingProject === 'vista-alta-i' ? villaSource : peralSource).parcels.find((parcel) => parcel.id === requestedLotId)
     : undefined;
   const hasProjectChoice = projectChoice?.locationKey === location.key;
   const selectedProject = incomingProject && hasProjectChoice
@@ -52,12 +56,13 @@ export function ContactSection() {
   return (
     <section
       id="contacto"
+      ref={sectionRef}
       tabIndex={-1}
       aria-labelledby={headingId}
-      className="bg-sand py-9 outline-none md:py-12 lg:py-16"
+      className="contact-section bg-sand py-9 outline-none md:py-12 lg:py-16"
     >
       <div className="mx-auto grid max-w-editorial grid-cols-1 gap-5 px-5 sm:px-6 md:gap-8 lg:grid-cols-12 lg:items-start lg:gap-14 lg:px-10">
-        <div className="min-w-0 lg:col-span-5 lg:pt-3">
+        <div className="contact-section__intro min-w-0 lg:col-span-5 lg:pt-3">
           <h2
             id={headingId}
             className="font-display text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.02] tracking-[-0.025em] text-ink text-balance max-w-[13ch]"
@@ -74,10 +79,10 @@ export function ContactSection() {
                 href={whatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={getButtonClasses({ variant: 'primary', className: 'w-full sm:w-fit text-center leading-[1.25] focus-visible:outline-green-close' })}
+                className={getButtonClasses({ variant: 'primary', className: 'contact-section__wa-cta w-full sm:w-fit text-center leading-[1.25] focus-visible:outline-green-close' })}
               >
                 Consultar por WhatsApp
-                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" className="shrink-0"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" className="contact-section__wa-arrow shrink-0"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </a>
             ) : (
               <p className="font-sans text-[13px] leading-snug text-ink/75">WhatsApp pendiente de confirmar</p>
@@ -142,7 +147,7 @@ export function ContactSection() {
           ) : null}
         </div>
 
-        <div className="min-w-0 lg:col-span-7">
+        <div className="contact-section__form min-w-0 lg:col-span-7">
           <ContactForm preview={{ projectName, lotLabel }} />
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { PROJECTS_LIST } from '../data/projects';
+import { useEditorialReveal } from '../lib/useEditorialReveal';
 import './HomeDevelopments.css';
 
 type HomeDevelopment = (typeof PROJECTS_LIST)[number];
@@ -41,6 +42,7 @@ export function HomeDevelopments() {
   const sectionRef = useRef<HTMLElement>(null);
   const mastRef = useRef<HTMLDivElement>(null);
   const spreadRef = useRef<HTMLDivElement>(null);
+  useEditorialReveal(mastRef);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;

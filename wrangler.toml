@@ -2,13 +2,39 @@ name = "garu-desarrollos"
 compatibility_date = "2025-04-01"
 pages_build_output_dir = "dist"
 
+# Valores por defecto para desarrollo local (`npm run pages:dev`).
+# Nota: el Worker permite automáticamente el mismo origen del request (`requestUrl.origin`)
+# además de los orígenes adicionales listados en `ALLOWED_ORIGIN` (separados por coma).
+# El fallback de rate-limit en memoria opera exclusivamente en localhost; fuera de localhost
+# el endpoint `/api/contactos` responde 503 (fail-closed) si `RATE_LIMIT_KV` no está enlazado.
 [vars]
 GOOGLE_SHEET_TAB = "Consultas"
-ALLOWED_ORIGIN = "http://localhost:8788"
+ALLOWED_ORIGIN = "http://localhost:8788,http://127.0.0.1:8788"
 
-# Configurar KV Namespace de producción en el dashboard de Cloudflare Pages
-# o completar el ID real antes del deploy de Hito B:
-# [[kv_namespaces]]
+# ---------------------------------------------------------------------------
+# Configuración de Producción / Preview en Cloudflare Pages:
+# 1. En Cloudflare Dashboard → Pages → garu-desarrollos → Settings → Environment variables:
+#    - Secrets (Production & Preview):
+#        GOOGLE_SHEET_ID
+#        GOOGLE_SERVICE_ACCOUNT_EMAIL
+#        GOOGLE_PRIVATE_KEY
+#    - Variables de texto:
+#        GOOGLE_SHEET_TAB = "Consultas"
+#        ALLOWED_ORIGIN   = "https://garudesarrollos.com.ar,https://www.garudesarrollos.com.ar"
+# 2. En Settings → Functions → KV namespace bindings:
+#    - Variable name: RATE_LIMIT_KV → enlazar al namespace KV de producción/preview.
+#    (Alternativamente, si gestionás el deploy por CLI con Wrangler, descomentar abajo
+#    y completar los IDs reales del KV Namespace):
+#
+# [env.production.vars]
+# GOOGLE_SHEET_TAB = "Consultas"
+# ALLOWED_ORIGIN = "https://garudesarrollos.com.ar,https://www.garudesarrollos.com.ar"
+#
+# [[env.production.kv_namespaces]]
 # binding = "RATE_LIMIT_KV"
 # id = "REPLACE_WITH_PRODUCTION_KV_ID"
-# preview_id = "REPLACE_WITH_PREVIEW_KV_ID"
+#
+# [[env.preview.kv_namespaces]]
+# binding = "RATE_LIMIT_KV"
+# id = "REPLACE_WITH_PREVIEW_KV_ID"
+# ---------------------------------------------------------------------------

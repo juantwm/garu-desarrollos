@@ -1,0 +1,93 @@
+/* Editorial reveal and divider accent scoped strictly to ContactSection. */
+.contact-section {
+  position: relative;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-input-line);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.contact-section__wa-arrow {
+  transition: transform 180ms var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .contact-section__wa-cta:hover .contact-section__wa-arrow {
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-section[data-reveal="pending"]::before {
+    transform: scaleX(0);
+  }
+
+  .contact-section[data-reveal="pending"] .contact-section__intro,
+  .contact-section[data-reveal="pending"] .contact-section__form {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .contact-section[data-reveal="pending"]:focus-within::before {
+    transform: scaleX(1);
+  }
+
+  .contact-section[data-reveal="pending"]:focus-within .contact-section__intro,
+  .contact-section[data-reveal="pending"]:focus-within .contact-section__form {
+    opacity: 1;
+    transform: none;
+  }
+
+  .contact-section[data-reveal="entered"]::before {
+    animation: contact-section-rule 480ms var(--ease-editorial) both;
+  }
+
+  .contact-section[data-reveal="entered"] .contact-section__intro {
+    animation: contact-section-arrive 520ms var(--ease-editorial) both;
+  }
+
+  .contact-section[data-reveal="entered"] .contact-section__form {
+    animation: contact-section-arrive 540ms var(--ease-editorial) 110ms both;
+  }
+}
+
+@keyframes contact-section-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes contact-section-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-section::before,
+  .contact-section__intro,
+  .contact-section__form {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .contact-section__wa-arrow {
+    transition: none !important;
+    transform: none !important;
+  }
+}
